@@ -10,7 +10,7 @@ stored, so there's no cookie or localStorage, and a reload can show a different 
 counted with its variant id.
 
     ```variants
-    # id | weight | headline | subhead | cta | note | hero        (empty field = keep A's text / A's hero)
+    # id | weight | headline | subhead | cta | note | hero | price   (empty field = keep A's text / A's hero; A has no price line)
     A | 1
     B | 1 | Find time in the margins of your day. | | |
     TOUR | 0 | | | | | tour
@@ -23,6 +23,9 @@ badge and are never counted (window.__abPreview: the beacon and the signup form 
 hero: swaps the hero visual. Empty keeps A's static window. `tour` keeps A's markup in the HTML (the first paint, LCP,
 crawlers and no-JS visitors), then loads /motion/tour.css and /motion/tour.js for that view only and plays the product
 tour inside the same window box (assets/motion/tour.*; chapter copy in copy_home.TOUR). Known values: HEROES.
+
+price: a line under the subhead (the hero's empty <p class="price" data-ab="price">, hidden while empty), so a variant can
+show a price that A doesn't. <html data-ab-v="<id>"> names the drawn variant for CSS (A's layout never depends on it).
 """
 import datetime
 import hashlib
@@ -35,7 +38,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 LOG = os.path.join(ROOT, 'content', 'versions.md')
 STATE = os.path.join(ROOT, 'content', '.versions.json')
-FIELDS = ('headline', 'subhead', 'cta', 'note', 'hero')
+FIELDS = ('headline', 'subhead', 'cta', 'note', 'hero', 'price')
 HEROES = ('tour',)
 
 
@@ -138,7 +141,7 @@ class Variants:
                 ',t=0,i,r,v="A";for(i=0;i<w.length;i++)t+=w[i][1];r=Math.random()*t;for(i=0;i<w.length;i++)if(w[i][1]>0){v=w[i][0];r-=w[i][1];if(r<0)break}'
                 'var f=(new URLSearchParams(location.search).get("ab")||"").toUpperCase();'
                 'for(i=0;i<w.length;i++)if(w[i][0]===f){v=f;window.__abPreview=1}'
-                'window.__ab=v;if(v!=="A")document.documentElement.classList.add("ab-pending");'
+                'window.__ab=v;document.documentElement.setAttribute("data-ab-v",v);if(v!=="A")document.documentElement.classList.add("ab-pending");'
                 'setTimeout(function(){document.documentElement.classList.remove("ab-pending")},1500)})()</script>\n')
 
     def apply_script(self):
@@ -156,6 +159,8 @@ class Variants:
                 d['cta'] = html.escape(r['cta'], quote=False)
             if r['note']:
                 d['note'] = html.escape(r['note'], quote=False)
+            if r['price']:
+                d['price'] = html.escape(r['price'], quote=False)
             if r['hero'] and self.hero_config:
                 d['hero'] = self.hero_config(r['hero'])
             m[r['id']] = d

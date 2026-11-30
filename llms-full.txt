@@ -118,7 +118,7 @@ When you’re waiting on a reply, MarginMail notices and writes a note in the re
 No. MarginMail never adds read receipts or open tracking to the mail you send. It also blocks remote images in mail you receive by default, so senders’ tracking pixels don’t load unless you allow images for that sender.
 
 **How much does MarginMail cost?**
-MarginMail is free during the beta. After that, it’s $49 a year, or $4.99 a month, with everything included and no tiers. Joining the beta only needs your email address, and the only email we’ll send is your invite.
+MarginMail is free during the beta. Pricing will be announced before the beta ends, well before anything changes for you. Joining the beta only needs your email address, and the only email we’ll send is your invite.
 
 **Is there a MarginMail app for iPhone?**
 Not yet. MarginMail starts on the Mac, where your mail, calendar and people share one window. An iPhone companion app is planned for later. Until then, your mail stays with Google or Microsoft as usual, so you can keep using Gmail or Outlook on your phone.
