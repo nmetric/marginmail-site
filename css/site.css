@@ -176,6 +176,7 @@ code{font:.92em/1 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--s
 .hero-arrow{position:absolute;left:0;top:0;width:640px;height:200px;overflow:visible;pointer-events:none}
 .hero .lead{max-width:600px;margin-top:30px}
 .hero .joinbox{margin-top:34px}
+.hero .price{max-width:600px;margin-top:14px;font-size:17px;line-height:26px;font-weight:600;color:var(--ink)}
 .hero-shot{position:relative;margin:76px 0 0}
 .win{position:relative;border-radius:14px;background:#F4EFE8;box-shadow:0 0 0 1px rgba(60,40,20,.10),0 2px 6px rgba(60,40,20,.06),0 30px 70px -20px rgba(60,40,20,.28)}
 .win .bar{height:28px;display:flex;align-items:center;gap:7px;padding:0 12px;border-bottom:1px solid rgba(60,40,20,.07)}
@@ -188,12 +189,13 @@ code{font:.92em/1 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--s
   .hero-arrow{display:none}
   .hero-up{display:block;position:absolute;left:12px;bottom:4px;width:60px;height:46px;overflow:visible}
 }
-@media (min-width:1200px){.hero-up{display:none}}
+@media (min-width:1200px){.hero-up{display:none}.hero .h1{max-width:590px}}  /* keeps any variant's headline clear of the margin note at left:608px */
 @media (max-width:767px){
   .hero>.in{padding:100px 0 56px}
   .hero .lbl{margin-bottom:16px!important}
   .hero-note{font-size:24px;margin-top:22px}
   .hero .lead{margin-top:10px}
+  .hero .price{font-size:16px;line-height:24px;margin-top:10px}
   .hero .joinbox{margin-top:24px}
   .hero-shot{margin-top:40px}
   .win{border-radius:12px}.win .bar{height:22px}.win .bar i{width:8px;height:8px}.win img{border-radius:0 0 12px 12px}

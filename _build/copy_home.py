@@ -5,10 +5,11 @@ Lachlan -> Marco Reyes (Tidewater Print), Tidewater onsite -> Saltmarsh shoot wa
 Oct 17: the positioning review's quick wins (content/positioning-review-2026-10.md §5), the new Split-view section (R2),
 People moved to third and rewritten (R3), two new FAQs (R7). content/homepage.md mirrors this file."""
 
-HERO_H = 'Mail that knows what needs you.'
+HERO_H = 'Your inbox, with room to think.'  # Nov 30: test 4 arm A (Ben's pick); was 'Mail that knows what needs you.'
 HERO_NOTE = 'Give your inbox some margin'
-HERO_SUB = ('A native Mac email app for your Google and Microsoft accounts, together in one inbox. '
-            'MarginMail notes what needs you and helps you find a meeting time as you type. It works fully with AI off, and AI never sends.')  # v3; Nov 6: first sentence approved by Ben
+HERO_SUB = ('Email with room in the margins: for the follow-ups, people, files and dates around every conversation. '
+            'One fair price. No chatbot, no upsell.')  # Nov 30: test 4 arm A (Ben, "let's run with that")
+PRICE_LINE = '$49 a year, or $4.99 a month. Everything included. No tiers.'  # Nov 30: Ben, "perfect !"; shown in every arm
 PRIV_LINE = 'Just your email. No tracking.'
 SMALL_LINE = 'Free during the beta · macOS 26 or later · Google and Microsoft accounts'  # v3; Nov 6: Microsoft accounts shipped
 
@@ -129,7 +130,7 @@ FAQ = [  # v3: 14 questions as people ask them (follow-up example uses Ava, EDIT
  ('Can I see my email and calendar in one window on Mac?', 'Yes. MarginMail’s Split view shows your inbox, the message and today’s calendar side by side. Click a name to see that person’s page. Answer invites with A, M or D, and their email files itself. It works with several Google and Microsoft accounts and calendars at once.'),
  ('How do follow-up reminders work in MarginMail?', 'When you’re waiting on a reply, MarginMail notices and writes a note in the reply bar, like “You asked Ava on Oct 9. No reply in 6 days.” The note joins your Margins stack so you can nudge, mark it Done or send it to the back of the stack. It works on rules, with AI off.'),
  ('Does MarginMail use read receipts or tracking pixels?', 'No. MarginMail never adds read receipts or open tracking to the mail you send. It also blocks remote images in mail you receive by default, so senders’ tracking pixels don’t load unless you allow images for that sender.'),
- ('How much does MarginMail cost?', 'MarginMail is free during the beta. Pricing will be announced before the beta ends, well before anything changes for you. Joining the beta only needs your email address, and the only email we’ll send is your invite.'),
+ ('How much does MarginMail cost?', 'MarginMail is free during the beta. After that, it’s $49 a year, or $4.99 a month, with everything included and no tiers. Joining the beta only needs your email address, and the only email we’ll send is your invite.'),
  ('Is there a MarginMail app for iPhone?', 'Not yet. MarginMail starts on the Mac, where your mail, calendar and people share one window. An iPhone companion app is planned for later. Until then, your mail stays with Google or Microsoft as usual, so you can keep using Gmail or Outlook on your phone.'),
  ('Is MarginMail the same as the Margin app for iPhone?', 'No. MarginMail is our own Apple-native email app for the Mac, built for Google and Microsoft accounts, with an iPhone companion app planned for later. It isn’t affiliated with other apps named Margin. Everything about MarginMail is on marginmail.ai, and the beta is free to join.'),
  ('What Mac do I need for MarginMail?', 'MarginMail needs macOS 26 or later. Request notes use Apple Intelligence, so they need a Mac where Apple Intelligence is available and turned on. Everything else, including the calendar, follow-up notes, live words and People, works without it.'),
