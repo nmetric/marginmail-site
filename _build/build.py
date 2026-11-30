@@ -482,9 +482,9 @@ def home():
     marker = svg_box(W, IH, M.marker(.352 * W, .621 * W, .729 * IH, .019 * IH, delay=2200, op=.42), cls='ov t-up')
     P.append('<section class="sec hero" id="top"><div class="in">' + hero_sun + hero_sun_m +
              '<p class="lbl" style="margin-bottom:22px">Free during the beta · For Mac</p>'
-             '<div class="h1wrap" data-seen><h1 class="h1" data-ab="headline">Mail that knows <span class="ul">what needs you.' + underline_svg(462, sw=3, delay=900) + '</span></h1>'
+             '<div class="h1wrap" data-seen><h1 class="h1" data-ab="headline">' + render_headline(C.HERO_H) + '</h1>'
              f'<p class="hero-note write" data-ab="note" style="animation-delay:1300ms">{C.HERO_NOTE}</p>{hero_arrow}{hero_up}</div>'
-             f'<p class="lead" data-ab="subhead">{C.HERO_SUB}</p>' + joinform('join', facts=True) +
+             f'<p class="lead" data-ab="subhead">{C.HERO_SUB}</p><p class="price">{esc(C.PRICE_LINE)}</p>' + joinform('join', facts=True) +
              '<figure class="hero-shot" data-seen style="margin-left:0;margin-right:0"><div class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="pic">'
              + pic('margin-mac-email-app-gmail-calendar', 'margin-message-reply-bar-note', hero_alt,
                    '(min-width: 1200px) min(1140px, 100vw - 300px), calc(100vw - 112px)', 'calc(100vw - 32px)', eager=True)
