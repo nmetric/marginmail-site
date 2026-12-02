@@ -1,72 +1,70 @@
 # MarginMail
 
-> MarginMail is a native Mac email app for Google and Microsoft accounts, with a calendar and a personal CRM built in. It notes what needs you, keeps your calendar beside your inbox, and gives everyone you write to a page. AI is optional: Apple Intelligence on your Mac, or your own Claude if you opt in, only on click (that conversation goes to Anthropic under your own plan). There is no MarginMail server for your mail, no analytics in the app, and AI never sends. It is in beta and free during the beta.
+> Your inbox, with room to think. MarginMail is an email and calendar app for Mac, iPhone and iPad, for Google and Microsoft accounts, with margins that keep track of what you owe, what you’re waiting on and what’s coming up. It keeps your calendar beside your inbox and gives everyone you write to a page. It is not an AI assistant: rules work with AI off, Apple Intelligence helps on the device, and the user's own AI can connect over MCP on the Mac. No MarginMail server holds mail, there are no analytics in the app, and AI never sends. It is in beta and free during the beta.
 
 Key facts:
-- Platform: macOS 26 or later, native SwiftUI app. iPhone companion app later.
-- Accounts: Gmail, Google Workspace, Microsoft 365 (work or school) and personal Microsoft accounts (Outlook.com, Hotmail, Live), on their own or together, multiple accounts in one unified inbox. Microsoft accounts sign in with "Continue with Microsoft"; mail, calendar (RSVP; new events go to Outlook), contacts and attachments come through Microsoft Graph. iCloud and other providers later.
+- Platforms: native Mac app (macOS 26 or later); iPhone, iPhone Duo and iPad apps (iOS 26 or later) in beta. One purchase covers Mac and iPhone.
+- Accounts: Gmail, Google Workspace, Microsoft 365 (work or school) and personal Microsoft accounts (Outlook.com, Hotmail, Live), on their own or together in one inbox. iCloud and other providers later.
 - Price: free during the beta. Pricing not yet announced.
-- Privacy: MarginMail talks directly to Google or Microsoft from the Mac. No MarginMail server holds mail, credentials or usage data. No analytics in the app. No read receipts or open tracking.
-- Data and sync: MarginMail's own information (settings, colors, rules and templates, signatures, notes, snoozes, follow-ups, Screener decisions, People and companies, and the list of the user's devices) stays in step across the user's Macs. It is encrypted on the Mac before it leaves, so only the user's own devices can read it; the key is created on the first device and shared only with devices the user approves. The encrypted files are kept in the user's own account: Google Drive's hidden app folder, or for a Microsoft account its OneDrive app folder (or a hidden mail folder when OneDrive isn't available). No MarginMail server is involved. Not encrypted by MarginMail: mail, drafts, calendar and contacts, which the provider stores and protects as usual. Triage marks (Needs you, Later, Introductions, pinned, Done) are stored with each message so every device sees them: Gmail labels on Google, private message properties on Microsoft.
-- AI: optional. Tier 1 rules (no AI), Tier 2 Apple on-device (Request notes), Tier 3 the user's own Claude, signed in on the Mac, only on click (Write it, What's been decided); only that one conversation goes to Anthropic, under the user's own plan. AI never sends email.
-- Shipped features: margin notes (Follow-ups, Meetings, Requests) shown in the reply bar; the Margins stack (drag right for Done, left for the back of the stack; "Why this?" on every card; a sunrise or another quiet scene when empty); live words (dates, people, files and promises become actions as you type, rules only); Write it (drafts from your notes and the thread, flags anything new); What's been decided (long-thread summary); in-window composer (docked, floating, expanded); Split view (inbox, message and today's calendar side by side; click a name for the person's page); calendar built in (unanswered invites marked, accept with A/M/D, answering files the email, Needs your answer list, find a time with holds); People and Companies, a private personal CRM (a page per person with conversations, meetings, notes, tasks that close themselves and local time; who's waiting on you; companies by domain; what the user adds syncs encrypted so only the user's own devices can read it); menu bar agenda with Join; notifications per account (everything, needs you + VIPs, or nothing; quiet hours, Focus filters); Done instead of Archive.
-- Not for: Windows, Android, iPhone (an iPhone app comes later), iCloud, Yahoo or IMAP accounts (later), shared team inboxes, open tracking.
+- Margins (in beta): asks to you, promises by you, things you're waiting on, and dates are found by rules (AI off) with an on-device second look, underlined in the message, and marked with one click. Marks gather under You owe, Waiting on and Coming up, by person and day, and close themselves when the reply, file or acceptance arrives; quiet items ask "Let go?" once; every close has Undo. Nothing is marked without the user. Meeting prep shows the invite, everyone in it and what's owed either way. On iPhone, Now puts the next meeting first.
+- Your own AI (in beta): MarginMail is not an AI assistant. A local MCP server on the Mac lets the user's own agent (for example Claude or ChatGPT) read marks, meetings and people and add summaries, notes and marks, each labeled with its source and undoable. It can't send, delete or create rules.
+- Shipped: Split view (inbox, message and today's calendar); calendar with A/M/D invite answers and Find a time with holds; live words; People and Companies (a page per person with local time and tasks that close themselves); Introductions (Welcome / Not for me); Done instead of Archive; notifications per account; trackers kept out; no read receipts.
+- Privacy: mail goes directly between the user's devices and Google or Microsoft. The one MarginMail server, an optional relay for instant iPhone alerts, only learns that something new arrived. No analytics in the app. MarginMail's own data (settings, notes, marks, People) syncs encrypted in the user's own Google or Microsoft account, readable only by the user's devices.
+- AI never sends email. Exception: Siri on iPhone sends a message the user asked for only after reading it back and hearing an explicit yes.
+- Not for: Windows, Android, iCloud, Yahoo or IMAP accounts (later), shared team inboxes, open tracking.
 - Contact: hello@marginmail.ai
 
 ## Home (https://marginmail.ai/)
 
 ### What is MarginMail?
 
-MarginMail is a native Mac email app for Google and Microsoft accounts, with a calendar and a personal CRM built in. It notes what needs you (follow-ups, meeting invites and requests), helps you find a meeting time as you type, and gives everyone you write to a page. Its AI is optional: Apple Intelligence on your Mac, or your own Claude when you click. There’s no MarginMail server, and the AI never sends email for you.
+MarginMail is an email and calendar app for Mac, iPhone and iPad. It works with Google and Microsoft accounts. It looks like the inbox you already use. The difference is the margins: when Keith asks for the churn numbers by Friday, that goes on a list with his name and the day, and it comes off when you send them. We don’t have to be your AI. We just have to be the source.
 
-### What the margin is for
+### Margins · in beta: You said you’d send the deck Friday. It’s Monday.
 
-When you read something carefully, you write in the margin: a time that works, a fact worth keeping, the line that needs an answer. MarginMail does that for your mail. It notes what needs you, finds time on your calendar, and keeps a page for everyone you write to.
+Asks and promises get buried in threads. MarginMail underlines them as they come in. One click marks one, and it stays in Margins, next to the mail it came from, until it’s done.
 
-### Follow-up reminders, requests and meeting invites: Only what needs you.
+- You owe Pricing for the 2027 renewal Leo Park · you said Wednesday
+- Waiting on Signed W-9 Erin Shaw · today
+- Coming up Jordan Lee is free Wed 7–11 Hold it, AM or PM
 
-MarginMail writes a short note in the margin when someone's waiting on you, when you're waiting on a reply, or when a meeting invite needs an answer. Open the stack and work through them like cards: drag right for Done, left for the back of the stack.
+You only see what’s due today or late. If a thread has gone quiet for two weeks, you get one Let go? instead of a list that never ends.
 
-### Email, calendar and contacts in one Mac window: Your mail, your calendar and your people, side by side.
+### Your own AI · in beta: A better way to work with your agents.
 
-Open Split view and your whole day is in one window. Read Imogen’s message, and her page is a click away: what you last talked about and the time where she is. Today’s calendar sits beside it. An invite you haven’t answered looks different. Press A, M or D, and its email files itself.
+Every app wants its AI to do the work for you: write your email, run your inbox, take your meeting notes. We think that’s backwards. You already have an agent, and it’s already connected to your other tools. Connect it to MarginMail too, and it keeps your margins up to date as you go. MarginMail is where you see it all, keep track of it, and decide what happens next.
 
-### A private personal CRM, built from your mail and calendar: Everyone you write to has a page.
+- Reads: Marks, meetings, people, and the threads you allow.
+- Writes: Summaries, notes and marks, labeled with where they came from.
+- Never: Sends, deletes or makes rules. Sending is yours.
 
-Before a meeting, open their page: what you last talked about, what you promised, who’s waiting on whom, and the time where they are. Tasks close themselves when the reply, the file or the yes arrives. Companies group themselves by email domain. It’s all built from the mail and calendar you already have. What you add syncs between your Macs, encrypted so only your own devices can read it. There’s nothing to import, and nothing goes to a CRM service.
+- Rules: Spot asks and dates with AI off.
+- Apple Intelligence: Double-checks on your Mac or iPhone. Your data never leaves the device.
+- Your agent: Connects over MCP to keep your calendar, inbox and to-dos up to date. Your context, your agent, and a better view of what’s next.
 
-### Your calendar built in, with Find a time: Find time in the margins of your day.
+### Mail and calendar: Scheduling shouldn’t take twelve emails and three tabs.
 
-The full calendar is one click away. Meeting invites you haven’t answered look different, and a Needs your answer list keeps them together, each answered with one key. When you schedule a meeting, Find a time shows both calendars side by side when the other person’s calendar is shared with you. Pick a time and the hold is placed.
+Your calendar sits right next to your email, in the same window. No switching apps. The thread you’re in shapes the calendar: who you’re meeting, when they’re free, the times you’ve already offered. Finding a time takes a glance instead of a dozen messages. Your inbox and your calendar, finally making sense together.
 
-### Schedule meetings and attach files as you type: Type a day and a name, and see when you’re both free.
+- Who is this again?: Everyone you email has a page: your last threads, what’s still open between you, and what time it is for them.
+- Where’s that PDF from last month?: Files keeps every attachment with who sent it, and you can search what’s inside.
+- Your inbox is mostly not people.: Newsletters and notifications wait in bundles, and new senders wait until you say Welcome.
+- Gmail at work, Outlook at home?: Google and Microsoft accounts share one inbox.
 
-As you write, MarginMail underlines days, people, files and promises and turns them into actions. Type “Tuesday with Ava” and both calendars’ free times appear. Type “the pricing deck” and the file is attached. It runs on rules, so it works with AI off.
+### Privacy: Your email is nobody else’s business.
 
-### Email summaries and highlighted asks: What was asked, and what was decided.
+Plenty of mail apps run your mail through their own servers. MarginMail talks to Google or Microsoft straight from your devices, and there are no analytics in the app, so we couldn’t tell how you use it if we wanted to.
 
-When someone asks you for something, MarginMail highlights the exact sentence and marks the row in the margin. Every card says why it’s there. On a long thread, What’s been decided sums it up: what’s settled, what’s still open and who’s waiting on whom.
+- No analytics.: Nothing in the app reports back. This site has no cookies and counts visits anonymously.
+- Trackers kept out.: Remote images are off by default, and tracking pixels get stripped either way.
+- No read receipts.: We never add them to mail you send.
+- Our one server never sees your mail.: It sends instant alerts to your iPhone and only knows that something arrived. You can turn it off.
+- AI on your terms.: It all works with AI off, and AI never sends. Siri on iPhone sends only after reading your message back and hearing you say yes.
+- Your data, your account.: Your notes and marks sync encrypted through your own Google or Microsoft account.
 
-### Private AI email replies you send yourself: A draft from your notes. Sent by you.
+### Price: Every feature, one price. No tiers, no nags, no upsells.
 
-Jot a few notes and press Write it. MarginMail drafts the reply from your notes and the thread, right in front of you, and flags anything it added that the thread didn’t have. You read the draft and send it yourself.
-
-Write it uses your own Claude, signed in on this Mac, only when you click. Only that conversation goes to Anthropic, under your plan. Request notes use Apple Intelligence, on-device. MarginMail works fully with AI off.
-
-### Private email with no MarginMail server and no tracking: Made for the Mac. Made for privacy.
-
-MarginMail is a native Mac app with no MarginMail server in the middle, so we can’t read your mail. The app has no analytics, so we can’t see how you use it.
-
-- No usage tracking. No analytics or telemetry in the app, so we can’t see how you use it. This site sets no cookies and doesn’t track you: we count visits anonymously on our own server, with no ads or third parties, and we honor Do Not Track.
-- Tracking pixels blocked. Remote images are blocked by default. Load them for one message, or always for a sender you trust. Hidden 1×1 tracking pixels are stripped even when you load images, and the images MarginMail does load are fetched without cookies or referrer.
-- No read receipts. MarginMail never adds read receipts or open tracking to the mail you send.
-- No MarginMail server. Your mail goes between your Mac and Google or Microsoft, and nowhere else.
-- AI only if you want it. Apple Intelligence on your Mac first. Your own Claude only if you opt in, and only when you click. AI never sends.
-- Your data, your account. MarginMail’s own settings, notes, snoozes and People sync between your Macs, encrypted so only your own devices can read them. They’re kept in MarginMail’s own folder in your Google or Microsoft account. Your mail stays with your provider, as always.
-
-### When the Margins stack is empty: An empty stack ends with a sunrise.
-
-Clear the stack and you’ll see a sunrise, or another quiet scene that suits the time of day.
+We haven’t set the price yet, and we’d rather ask than guess.
 
 ### Video: MarginMail in two minutes (https://marginmail.ai/tour/)
 
@@ -79,58 +77,49 @@ This is MarginMail. Your mail, your calendar and the people you work with, in on
 ### FAQ
 
 **What is MarginMail?**
-MarginMail is a native Mac email app for Google and Microsoft accounts, with a calendar and a personal CRM built in. It notes what needs you, helps you find meeting times as you type, and gives everyone you write to a page. Its optional AI uses Apple Intelligence on your Mac or your own Claude, and never sends email.
+An email and calendar app for Mac, iPhone and iPad, for Google and Microsoft accounts. It keeps track of what you owe people and what you’re waiting on, right next to your mail. It works with AI off, your own AI can connect to it, and AI never sends.
 
-**Is there a native Gmail app for Mac?**
-Google doesn’t make a Gmail app for the Mac; Gmail runs in a browser. MarginMail is a native macOS app built on the Gmail API, so your Gmail and Google Workspace accounts get real Mac windows, notifications and keyboard shortcuts, with your calendar and the people you write to in the same window. It works with Microsoft 365 and Outlook.com accounts too.
+**What are Margins?**
+When someone asks you for something, or you promise something, MarginMail underlines it. Click and it’s marked. Marks show up in Margins under You owe, Waiting on or Coming up, and come off when the reply or the file arrives. Margins is in beta now.
 
-**Does MarginMail store my emails on its servers?**
-No. There is no MarginMail server for your mail. MarginMail connects directly to Google or Microsoft from your Mac, so your messages stay with you and your mail provider. MarginMail’s own settings, notes and snoozes sync between your Macs in MarginMail’s own folder in your Google or Microsoft account, encrypted so only your own devices can read them. Your mail is stored and protected by your provider, as it always is. There are no analytics in the app, so we can’t see how you use it.
-
-**Does MarginMail have a built-in personal CRM?**
-Yes. Everyone you write to gets a page built from your mail and calendar: past conversations, meetings, notes, tasks and their local time, grouped by company. Tasks close themselves when the reply or file arrives. What you add syncs between your Macs, encrypted so only your own devices can read it. Nothing goes to a CRM service, and there’s nothing to import.
-
-**Is MarginMail’s AI private?**
-Yes. Request notes use Apple Intelligence on your Mac, so nothing leaves it. If you choose, Write it and What’s been decided use your own Claude, signed in on your Mac, only when you click. Only that one conversation goes to Anthropic, under your own plan. MarginMail never sees your Claude login, uses no API key, and runs no AI server.
-
-**Can I use MarginMail without AI?**
-Yes. MarginMail works fully with AI off. Follow-up and meeting notes, live words, the calendar, Find a time, People and Companies all run on plain rules. Turning AI on adds Request notes, which are found on your Mac, and Write it, which drafts replies with your own Claude.
+**Does MarginMail have its own AI?**
+No, and that’s on purpose. Rules spot asks and dates with AI off, and Apple Intelligence double-checks on your device. If you use Claude, ChatGPT or another agent, it can connect over MCP on your Mac, read your marks and meetings, and add summaries and notes. You can undo anything it adds.
 
 **Can MarginMail’s AI send emails for me?**
-No, never. MarginMail’s AI can draft a reply, but only you can send it. Before you do, MarginMail flags anything the draft added that the thread didn’t have, such as a new recipient, a link, a number or a code, and labels which AI wrote it.
-
-**Does MarginMail work with multiple Gmail accounts?**
-Yes. Add several Gmail and Google Workspace accounts, and Microsoft 365 or Outlook.com accounts too, and see them all in one unified inbox with your calendars together beside it. iCloud and other providers come later.
-
-**Does MarginMail work with Outlook and Microsoft 365?**
-Yes. Choose Continue with Microsoft to add a Microsoft 365 work or school account, or a personal Outlook.com, Hotmail or Live account. Your mail, calendar, contacts and attachments come straight from Microsoft to your Mac. You answer invites with A, M or D, and new events go to your Outlook calendar. Microsoft accounts work on their own or beside your Google accounts in one inbox.
-
-**Does MarginMail have a calendar?**
-Yes. Your Google or Outlook calendar sits beside your inbox. Invitations you haven’t answered look different and gather in a Needs your answer list. Press A, M or D to accept, maybe or decline, and the invite’s email files itself. Find a time shows both calendars side by side when the other person’s calendar is shared with you, and places the hold.
-
-**Can I see my email and calendar in one window on Mac?**
-Yes. MarginMail’s Split view shows your inbox, the message and today’s calendar side by side. Click a name to see that person’s page. Answer invites with A, M or D, and their email files itself. It works with several Google and Microsoft accounts and calendars at once.
-
-**How do follow-up reminders work in MarginMail?**
-When you’re waiting on a reply, MarginMail notices and writes a note in the reply bar, like “You asked Ava on Oct 9. No reply in 6 days.” The note joins your Margins stack so you can nudge, mark it Done or send it to the back of the stack. It works on rules, with AI off.
-
-**Does MarginMail use read receipts or tracking pixels?**
-No. MarginMail never adds read receipts or open tracking to the mail you send. It also blocks remote images in mail you receive by default, so senders’ tracking pixels don’t load unless you allow images for that sender.
-
-**How much does MarginMail cost?**
-MarginMail is free during the beta. Pricing will be announced before the beta ends, well before anything changes for you. Joining the beta only needs your email address, and the only email we’ll send is your invite.
+No. Your agent can add notes, marks and summaries, but it can’t send, delete or make rules. The one exception is Siri on iPhone, which sends a message you asked for only after reading it back and hearing you say yes.
 
 **Is there a MarginMail app for iPhone?**
-Not yet. MarginMail starts on the Mac, where your mail, calendar and people share one window. An iPhone companion app is planned for later. Until then, your mail stays with Google or Microsoft as usual, so you can keep using Gmail or Outlook on your phone.
+Yes. The iPhone, iPhone Duo and iPad apps are in beta along with the Mac app. On iPhone, Now shows your next meeting first, with what you owe the people in it.
+
+**How much does MarginMail cost?**
+It’s free during the beta. We’ll share pricing before the beta ends, well before anything changes for you.
+
+**Does MarginMail store my emails on its servers?**
+No. Your devices talk to Google or Microsoft directly. The one server we run sends instant alerts to your iPhone. It only knows that something arrived, never what, and you can turn it off. Your notes and marks sync encrypted through your own Google or Microsoft account.
+
+**Is there a native Gmail app for Mac?**
+Google doesn’t make one; Gmail runs in a browser. MarginMail is a native Mac app built on the Gmail API, with real Mac windows and notifications, and your calendar in the same window. It does Microsoft 365 and Outlook.com too.
+
+**Does MarginMail work with Outlook and Microsoft 365?**
+Yes. Choose Continue with Microsoft for a work or school account, or a personal Outlook.com, Hotmail or Live account. It works on its own or next to your Google accounts in one inbox.
+
+**Can I see my email and calendar in one window?**
+Yes. Split view puts your inbox, the message and today’s calendar side by side, so you can answer an invite without leaving the thread. Find a time shows when you’re both free if the other person shares their calendar.
+
+**Does MarginMail use read receipts or tracking pixels?**
+No. It never adds read receipts to what you send, and it blocks remote images and strips tracking pixels in what you get.
+
+**What’s ready now, and what’s in beta?**
+Ready in the beta builds: mail and calendar for Google and Microsoft, Split view, invites answered in place, Find a time, People, Files, Introductions, Done, and the iPhone, iPhone Duo and iPad apps. Still being built: Margins (marks, You owe, Waiting on, Coming up, meeting prep, Now on iPhone) and agents writing back over MCP. The Margins pictures here come from the design and are labeled in beta.
+
+**What do I need to run MarginMail?**
+A Mac on macOS 26 or later, and an iPhone or iPad on iOS 26 or later. Apple Intelligence features need a device that has it turned on. Everything else works without it.
 
 **Is MarginMail the same as the Margin app for iPhone?**
-No. MarginMail is our own Apple-native email app for the Mac, built for Google and Microsoft accounts, with an iPhone companion app planned for later. It isn’t affiliated with other apps named Margin. Everything about MarginMail is on marginmail.ai, and the beta is free to join.
+No. MarginMail is our own email and calendar app, and it isn’t related to other apps called Margin.
 
-**What Mac do I need for MarginMail?**
-MarginMail needs macOS 26 or later. Request notes use Apple Intelligence, so they need a Mac where Apple Intelligence is available and turned on. Everything else, including the calendar, follow-up notes, live words and People, works without it.
-
-**When can I join the MarginMail beta?**
-Join the list on this page and we’ll email you when your invite is ready. We’re letting people in a few at a time so we can listen closely to each wave. Your email address is all we ask for. This site sets no cookies and doesn’t track you; we only count visits anonymously on our own server.
+**How do I join the beta?**
+Put your email in above and we’ll write when your invite is ready. We’re letting people in a few at a time. Your invite is the only email we’ll send.
 
 ## Compare MarginMail with other mail apps (https://marginmail.ai/compare/)
 
@@ -165,7 +154,7 @@ Join the list on this page and we’ll email you when your invite is ready. We�
 ### MarginMail isn't the right choice (yet) when
 
 - You need **iCloud or IMAP** accounts.
-- You need **Windows, Android or a full iPhone app** today.
+- You need **Windows or Android**, or a finished iPhone app, today.
 - Your **team shares an inbox**.
 - You rely on **read receipts or open tracking** (MarginMail never offers them).
 
@@ -180,10 +169,10 @@ Join the list on this page and we’ll email you when your invite is ready. We�
 | | **MarginMail** | **Airmail** |
 |---|---|---|
 | Price | Free during the beta | Free for one account; Pro $49.99/yr or $7.99/mo (US). Apple notified yearly subscribers of a change from $9.99 to $49.99 (Sept 2026) |
-| Platforms | Native Mac (macOS 26+); iPhone companion later | Mac, iPhone, iPad, Apple Watch, Vision Pro |
+| Platforms | Native Mac (macOS 26+); iPhone, iPhone Duo and iPad apps in beta | Mac, iPhone, iPad, Apple Watch, Vision Pro |
 | Accounts | Gmail, Google Workspace, Microsoft 365 and Outlook.com, several in one unified inbox | Gmail, Workspace, iCloud, Exchange (EWS), Office 365, Outlook, IMAP, POP3 |
 | Calendar | Built in: unanswered invites marked, A / M / D, find a time with holds | None built in; send mail to Fantastical or Calendar 5 |
-| What needs you | Margin notes (Follow-ups, Meetings, Requests) and the Margins stack | Smart Inbox, rules and actions, snooze, custom swipes |
+| What needs you | Margin notes (Follow-ups, Meetings, Requests); Margins (You owe, Waiting on, Coming up), in beta | Smart Inbox, rules and actions, snooze, custom swipes |
 | People | A page per person; companies by domain | Not a feature |
 | AI | Optional: Apple Intelligence on your Mac; your own Claude, on click (Write it) | Airmail MCP server: connect Claude, Codex or other MCP clients; runs locally on your Mac |
 | AI sends mail | Never | Per-capability permissions you choose |
@@ -224,7 +213,7 @@ Yes, through the Airmail MCP server, which runs on your Mac and lets Claude or o
 MarginMail supports Gmail, Google Workspace, Microsoft 365 and Outlook.com accounts today, with iCloud and others later. Airmail supports nearly every provider.
 
 **Is MarginMail free?**
-Yes, during the beta. Pricing will be shared before the beta ends.
+Yes, during the beta. We'll share pricing before the beta ends.
 
 ### Sources
 
@@ -245,10 +234,10 @@ Yes, during the beta. Pricing will be shared before the beta ends.
 | | **MarginMail** | **Apple Mail (macOS 27)** |
 |---|---|---|
 | Price | Free during the beta | Free with macOS |
-| Platforms | Native Mac (macOS 26+); iPhone companion later | Mac, iPhone, iPad |
+| Platforms | Native Mac (macOS 26+); iPhone, iPhone Duo and iPad apps in beta | Mac, iPhone, iPad |
 | Accounts | Gmail, Google Workspace, Microsoft 365 and Outlook.com, several in one unified inbox | iCloud, Gmail, Exchange/Outlook, Yahoo, any IMAP |
 | Gmail specifics | Uses the Gmail API: real threads, labels, Done, aliases, signatures from Gmail | Uses IMAP for Gmail |
-| What needs you | Margin notes (Follow-ups, Meetings, Requests); the Margins stack with "Why this?" | Categories, Priority Messages, summaries |
+| What needs you | Margin notes (Follow-ups, Meetings, Requests) with "Why this?"; Margins (You owe, Waiting on, Coming up), in beta | Categories, Priority Messages, summaries |
 | Calendar | Built in: unanswered invites marked, A / M / D, Needs your answer list, find a time with holds | Separate Calendar app; suggestions can create an event from a message |
 | People | A page per person (conversations, meetings, tasks, local time); companies by domain | Contacts app |
 | AI | Optional. Apple Intelligence on your Mac (Requests); your own Claude on click (Write it, What's been decided) | Apple Intelligence: summaries, Smart Replies in your style, Write with Siri, relevance search |
@@ -291,7 +280,7 @@ Relevance-ranked search, Smart Replies in your style, Write with Siri for drafti
 Yes. MarginMail uses Apple Intelligence on your Mac to find Requests (someone asked you for something). Nothing leaves the Mac. MarginMail also works fully with AI off.
 
 **Is MarginMail free like Apple Mail?**
-MarginMail is free during the beta. Pricing will be shared before the beta ends.
+MarginMail is free during the beta. We'll share pricing before the beta ends.
 
 **Which macOS do I need?**
 MarginMail needs macOS 26 or later.
@@ -314,9 +303,9 @@ MarginMail needs macOS 26 or later.
 | | **MarginMail** | **Canary Mail** |
 |---|---|---|
 | Price | Free during the beta | Free; Growth $36/yr; Pro+ $100/yr; lifetime option; no monthly plans |
-| Platforms | Native Mac (macOS 26+); iPhone companion later | Mac, iPhone/iPad, Windows, Android |
+| Platforms | Native Mac (macOS 26+); iPhone, iPhone Duo and iPad apps in beta | Mac, iPhone/iPad, Windows, Android |
 | Accounts | Gmail, Google Workspace, Microsoft 365 and Outlook.com, several in one unified inbox | Gmail, Outlook, iCloud, Exchange, IMAP |
-| What needs you | Margin notes (Follow-ups, Meetings, Requests); the Margins stack | AI priority inbox, VIP and Flagged views, Mark as Done |
+| What needs you | Margin notes (Follow-ups, Meetings, Requests); Margins (You owe, Waiting on, Coming up), in beta | AI priority inbox, VIP and Flagged views, Mark as Done |
 | Calendar | Built in: unanswered invites marked, A / M / D, find a time with holds | Built in: view events, accept invites, suggest times (Copilot Schedule); not on Android |
 | People | A page per person; companies by domain | Not a feature |
 | AI | Optional. Apple Intelligence on your Mac (Requests); your own Claude on click (Write it, What's been decided) | Prioritization on device (Free); AI Copilot for writing, summaries and search (Growth, Pro+) |
@@ -359,7 +348,7 @@ MarginMail uses Google's and Microsoft's standard encrypted connections. It does
 Gmail, Google Workspace, Microsoft 365 and Outlook.com today; iCloud and other providers come later.
 
 **Is MarginMail free?**
-Yes, during the beta. Pricing will be shared before the beta ends.
+Yes, during the beta. We'll share pricing before the beta ends.
 
 ### Sources
 
@@ -382,7 +371,7 @@ Yes, during the beta. Pricing will be shared before the beta ends.
 | Price | Free during the beta | Free; Gemini extras with Google AI Plus $9.99/mo, AI Pro $19.99/mo; Workspace from $7/user/mo |
 | Mac app | Native (SwiftUI), macOS 26+ | None; browser tab |
 | Accounts | Gmail, Google Workspace, Microsoft 365 and Outlook.com, several in one unified inbox | One account per tab or account switcher |
-| What needs you | Margin notes (Follow-ups, Meetings, Requests); the Margins stack with "Why this?" | Category tabs; AI Inbox with suggested to-dos (paid plans) |
+| What needs you | Margin notes (Follow-ups, Meetings, Requests) with "Why this?"; Margins (You owe, Waiting on, Coming up), in beta | Category tabs; AI Inbox with suggested to-dos (paid plans) |
 | Calendar | Built in: unanswered invites marked, A / M / D, Needs your answer list, find a time with holds | Calendar side panel; "Help me schedule" for one-on-one meetings |
 | People | A page per person (conversations, meetings, tasks, local time); companies by domain | Google Contacts |
 | AI drafting | Write it: from your notes, on click, with your own Claude; flags anything new | Help Me Write and Suggested Replies (free) |
@@ -430,7 +419,7 @@ Yes. Add several Gmail and Workspace accounts; they share one unified inbox.
 Your mail stays with Google as it always has. MarginMail adds no server of its own. Its optional AI uses Apple Intelligence on your Mac, or your own Claude when you click.
 
 **How much does MarginMail cost?**
-MarginMail is free during the beta. Pricing will be shared before the beta ends.
+MarginMail is free during the beta. We'll share pricing before the beta ends.
 
 ### Sources
 
@@ -454,9 +443,9 @@ MarginMail is free during the beta. Pricing will be shared before the beta ends.
 | What it is | A Mac app for your existing Google and Microsoft accounts | An email service with its own addresses and hosting |
 | Price | Free during the beta | HEY for You $99/yr (includes HEY Calendar); HEY for Domains $12/user/mo; no free plan, 30-day trial |
 | Your address | Keep your Gmail, Workspace, Microsoft 365 or Outlook.com address | @hey.com or your domain hosted at HEY; Gmail only by forwarding plus send-as; no import of old mail |
-| Platforms | Native Mac (macOS 26+); iPhone companion later | Web, Mac, Windows, Linux, iOS, Android |
+| Platforms | Native Mac (macOS 26+); iPhone, iPhone Duo and iPad apps in beta | Web, Mac, Windows, Linux, iOS, Android |
 | Screening new senders | New faces: welcome first-time senders or mark them Not for me | The Screener (HEY's signature feature) |
-| What needs you | Margin notes (Follow-ups, Meetings, Requests); the Margins stack | Imbox, The Feed, Paper Trail, Reply Later, Set Aside |
+| What needs you | Margin notes (Follow-ups, Meetings, Requests); Margins (You owe, Waiting on, Coming up), in beta | Imbox, The Feed, Paper Trail, Reply Later, Set Aside |
 | Calendar | Built in, two-way with Google Calendar: A / M / D, find a time with holds | HEY Calendar; Google/Apple/Outlook calendars only as read-only subscriptions |
 | People | A page per person; companies by domain | Contact Notes |
 | AI | Optional. Apple Intelligence on your Mac; your own Claude on click | No built-in AI; HEY CLI and MCP let your own agent (e.g. Claude Code) access your account |
@@ -520,11 +509,11 @@ HEY for You is $99 a year as of October 2026. MarginMail is free during its beta
 |---|---|---|
 | Price | Free during the beta | $49.99/yr or $4.99/mo; 14-day trial; no free plan |
 | Mac app | Native (SwiftUI), macOS 26+ | Native, macOS 12+ |
-| iPhone | Companion app later | Limited TestFlight beta (iOS 26+) for subscribers |
+| iPhone | iPhone, iPhone Duo and iPad apps in beta | Limited TestFlight beta (iOS 26+) for subscribers |
 | Accounts | Gmail, Google Workspace, Microsoft 365 and Outlook.com, several in one unified inbox | Gmail and Google Workspace; Outlook, IMAP and JMAP "planned" |
 | How it syncs | Directly with Google (or Microsoft) from your Mac; no MarginMail server | Directly with the Gmail API; data and tokens only on your device |
 | Calendar | Built in: Split view, unanswered invites marked, A / M / D, find a time with holds | No calendar view; an availability banner beside invites, accept/decline, one-click join |
-| What needs you | Margin notes (Follow-ups, Meetings, Requests) and the Margins stack | Gmail categories, labels, filters, snooze |
+| What needs you | Margin notes (Follow-ups, Meetings, Requests); Margins (You owe, Waiting on, Coming up), in beta | Gmail categories, labels, filters, snooze |
 | People | A page per person (conversations, meetings, tasks, local time); companies by domain | Contact photos; no people view |
 | AI | Optional: Apple Intelligence on your Mac; your own Claude on click | None |
 | AI sends mail | Never | n/a |
@@ -562,10 +551,10 @@ Both talk directly to Google from your Mac with no sync server in between. Margi
 No AI features are listed on Mimestream's site as of October 2026. MarginMail's AI is optional: Request notes on-device, and Write it with your own Claude.
 
 **Does Mimestream have an iPhone app?**
-It's in a limited TestFlight beta for subscribers, requiring iOS 26. MarginMail's iPhone companion comes later.
+It's in a limited TestFlight beta for subscribers, requiring iOS 26. MarginMail's iPhone, iPhone Duo and iPad apps are in beta too.
 
 **Which costs less?**
-MarginMail is free during its beta; pricing comes later. Mimestream is $49.99 a year or $4.99 a month.
+MarginMail is free during its beta. Mimestream is $49.99 a year or $4.99 a month.
 
 **Can I use both?**
 Yes. Both read the same Gmail account, so you can try MarginMail without leaving Mimestream.
@@ -588,7 +577,7 @@ Yes. Both read the same Gmail account, so you can try MarginMail without leaving
 |---|---|---|
 | Built for | One person's mail, calendar and people | Teams sharing inboxes and channels |
 | Price | Free during the beta | Starter $14, Productive $24, Business $36 per user/mo billed yearly ($18 / $30 / $45 monthly); no free plan; 30-day trial |
-| Platforms | Native Mac (macOS 26+); iPhone companion later | Web, Mac, Windows, iOS, Android (desktop apps are web-based) |
+| Platforms | Native Mac (macOS 26+); iPhone, iPhone Duo and iPad apps in beta | Web, Mac, Windows, iOS, Android (desktop apps are web-based) |
 | Accounts | Gmail, Google Workspace, Microsoft 365 and Outlook.com, several in one unified inbox | Gmail, Outlook/M365, IMAP, plus SMS, WhatsApp, Messenger, Instagram, live chat |
 | Collaboration | None by design | Shared inboxes, assignment, comments, tasks |
 | Calendar | Built in: unanswered invites marked, A / M / D, find a time with holds | Built in, rebuilt Sept 2026 with teammate availability and time-zone columns |
@@ -658,16 +647,16 @@ If you still want an inbox to read in, MarginMail is a native Mac one for the sa
 | | **MarginMail** | **Notion Mail** (at closing, Sept 2026) |
 |---|---|---|
 | Status | In beta, free during the beta | Closed Sept 22, 2026 |
-| Platforms | Native Mac app (macOS 26+); iPhone companion later | Was web, Mac and iOS |
+| Platforms | Native Mac app (macOS 26+); iPhone, iPhone Duo and iPad apps in beta | Was web, Mac and iOS |
 | Accounts | Gmail, Google Workspace, Microsoft 365 and Outlook.com, several accounts in one unified inbox | Was Gmail (Outlook not supported) |
-| What needs you | Margin notes for Follow-ups, Meetings and Requests; the Margins stack (Done / back of the stack); "Why this?" on every card | AI auto-labels and custom views |
+| What needs you | Margin notes for Follow-ups, Meetings and Requests with "Why this?"; Margins (You owe, Waiting on, Coming up), in beta | AI auto-labels and custom views |
 | Calendar | Built in: unanswered invites marked, accept with A / M / D, find a time with holds | Separate (Notion Calendar) |
 | People | A page for everyone you write to; companies by domain | Not built in |
 | Writing help | Live words (rules); Write it with your own Claude, on click | Notion AI drafting |
 | Where AI runs | Apple Intelligence on your Mac; your own Claude plan only if you opt in, on click (that conversation goes to Anthropic under your account). No MarginMail server. | Notion's cloud |
 | AI sends mail by itself | Never | No (drafts) |
 | Works with AI off | Yes, fully | AI was central |
-| MarginMail/Notion servers hold your mail | No MarginMail server; Mac ↔ Google or Microsoft only | Processed in Notion's service |
+| MarginMail/Notion servers hold your mail | No MarginMail server for your mail; Mac ↔ Google or Microsoft (an optional iPhone alert relay only learns that something arrived) | Processed in Notion's service |
 | Analytics in the app | None | Standard product analytics |
 
 ### Who should choose which
@@ -701,7 +690,7 @@ Yes, but differently. MarginMail works fully with AI off. When you turn AI on, R
 Not directly today. MarginMail focuses on mail, calendar and people on your Mac.
 
 **How much does MarginMail cost?**
-MarginMail is free during the beta. Pricing will be shared before the beta ends.
+MarginMail is free during the beta. We'll share pricing before the beta ends.
 
 ### Sources
 
@@ -721,10 +710,10 @@ MarginMail is free during the beta. Pricing will be shared before the beta ends.
 | | **MarginMail** | **Outlook for Mac (new Outlook)** |
 |---|---|---|
 | Price | Free during the beta | App free (ad-supported without Microsoft 365); Copilot with M365 Personal $9.99/mo, Family $12.99/mo, Premium $19.99/mo; business Copilot licensing varies |
-| Platforms | Native Mac (macOS 26+); iPhone companion later | Mac, Windows, web, iOS, Android |
+| Platforms | Native Mac (macOS 26+); iPhone, iPhone Duo and iPad apps in beta | Mac, Windows, web, iOS, Android |
 | Accounts | Microsoft 365 (work or school), Outlook.com, Gmail and Google Workspace, several in one unified inbox | Outlook.com, Exchange/M365, Google, iCloud, Yahoo, IMAP |
 | Calendar | Built in: unanswered invites marked, A / M / D, Needs your answer list, find a time with holds | Built in, as its own module |
-| What needs you | Margin notes (Follow-ups, Meetings, Requests); the Margins stack | Focused Inbox, rules, categories; Copilot can prioritize |
+| What needs you | Margin notes (Follow-ups, Meetings, Requests); Margins (You owe, Waiting on, Coming up), in beta | Focused Inbox, rules, categories; Copilot can prioritize |
 | People | A page per person; companies by domain | People / contacts module |
 | AI | Optional. Apple Intelligence on your Mac; your own Claude on click (Write it, What's been decided) | Copilot: draft and edit conversationally, summarize, Copilot Chat window; agentic inbox and calendar features rolling out (Windows and web first) |
 | Where AI runs | Apple Intelligence on your Mac; your own Claude plan only if you opt in, on click (that conversation goes to Anthropic under your account). No MarginMail server. | Microsoft's cloud |
@@ -785,9 +774,9 @@ MarginMail's AI is optional and private: Apple Intelligence on your Mac finds re
 | | **MarginMail** | **Shortwave** |
 |---|---|---|
 | Price | Free during the beta | Business $30, Premier $45, Max $120 per seat/mo; 14-day trial; a limited free individual plan is reported by third parties |
-| Platforms | Native Mac (macOS 26+); iPhone companion later | Mac, Windows, web, iOS, Android |
+| Platforms | Native Mac (macOS 26+); iPhone, iPhone Duo and iPad apps in beta | Mac, Windows, web, iOS, Android |
 | Accounts | Gmail, Google Workspace, Microsoft 365 and Outlook.com, several in one unified inbox | Gmail and Google Workspace; Microsoft 365 not supported |
-| What needs you | Margin notes (Follow-ups, Meetings, Requests); the Margins stack | Bundles with delivery schedules, Splits, AI filters, todos from mail |
+| What needs you | Margin notes (Follow-ups, Meetings, Requests); Margins (You owe, Waiting on, Coming up), in beta | Bundles with delivery schedules, Splits, AI filters, todos from mail |
 | Calendar | Built in: unanswered invites marked, A / M / D, find a time with holds | Built-in Google Calendar; the AI can check availability and create events |
 | People | A page per person; companies by domain | HubSpot integration; no people view found |
 | AI | Optional. Apple Intelligence on your Mac; your own Claude on click (Write it, What's been decided) | Central. AI agent with search across up to 150 threads, drafts, AI filters, attachment analysis, web browsing, your own MCP servers |
@@ -853,15 +842,15 @@ Shortwave's paid plans are $30, $45 and $120 per seat a month as of October 2026
 | | **MarginMail** | **Spark** |
 |---|---|---|
 | Price | Free during the beta | Free; Plus $10/mo ($99/yr); Pro $20/mo ($199/yr); Enterprise on request |
-| Platforms | Native Mac (macOS 26+); iPhone companion later | Mac, Windows, iPhone, iPad, Apple Watch, Android |
+| Platforms | Native Mac (macOS 26+); iPhone, iPhone Duo and iPad apps in beta | Mac, Windows, iPhone, iPad, Apple Watch, Android |
 | Accounts | Gmail, Google Workspace, Microsoft 365 and Outlook.com, several in one unified inbox | Gmail, iCloud, Yahoo, Exchange/M365, Outlook, any IMAP |
-| What needs you | Margin notes (Follow-ups, Meetings, Requests); the Margins stack with "Why this?" | Smart Inbox (priority vs. the rest), bundles, Gatekeeper for new senders |
+| What needs you | Margin notes (Follow-ups, Meetings, Requests) with "Why this?"; Margins (You owe, Waiting on, Coming up), in beta | Smart Inbox (priority vs. the rest), bundles, Gatekeeper for new senders |
 | Calendar | Built in: unanswered invites marked, A / M / D, Needs your answer list, find a time with holds | Built in, with Meeting Notes |
 | People | A page per person (conversations, meetings, tasks, local time); companies by domain | Priority Sender; no people pages |
 | AI | Optional. Apple Intelligence on your Mac (Requests); your own Claude on click (Write it, What's been decided) | Spark +AI (write, summarize), AI Assistant over your mail, Meeting Notes; Auto-Drafts in closed beta (Pro) |
 | Where AI runs | Apple Intelligence on your Mac; your own Claude plan only if you opt in, on click (that conversation goes to Anthropic under your account). No MarginMail server. | On-device models and/or Azure OpenAI, OpenAI, Anthropic and Google Vertex AI, per Spark's privacy policy |
 | Agents | No outside agent access; AI never sends | Spark CLI for Claude Code and Codex; "Send" permission lets an agent send without per-message approval (Pro) |
-| Vendor servers | No MarginMail server; Mac ↔ Google or Microsoft only | Spark's servers handle shared mail, Send Later and push; recent mail kept up to 4 hours; login stored as a token |
+| Vendor servers | No MarginMail server for your mail; Mac ↔ Google or Microsoft (an optional iPhone alert relay only learns that something arrived) | Spark's servers handle shared mail, Send Later and push; recent mail kept up to 4 hours; login stored as a token |
 | Send later with the laptop closed | Needs a Mac awake | Yes (server-side) |
 | Teams | Not a team product | Shared inbox, shared drafts, assignments, comments |
 | Analytics in the app | None | See Spark's privacy policy |
@@ -904,7 +893,7 @@ Spark's privacy policy (Sept 10, 2026) says content is mostly processed on your 
 If you're on Gmail or Google Workspace and want privacy plus a calendar and people in one window, MarginMail is built for that. If you need iCloud, Yahoo or IMAP accounts, Spark is still the more complete choice today.
 
 **Does MarginMail have a free plan like Spark?**
-MarginMail is free during the beta. Pricing will be shared before the beta ends.
+MarginMail is free during the beta. We'll share pricing before the beta ends.
 
 **Does MarginMail have Spark's Gatekeeper?**
 Yes, in its own form: first-time senders go to New faces, where you choose Welcome or Not for me once for all their mail.
@@ -913,7 +902,7 @@ Yes, in its own form: first-time senders go to New faces, where you choose Welco
 Spark's Auto-Drafts never send automatically. But Spark CLI's Send permission, added in July 2026, lets an outside agent send without approving each message. MarginMail's AI can never send.
 
 **Does MarginMail work on Windows or iPhone?**
-MarginMail is a Mac app. An iPhone companion comes later. There are no plans for Windows.
+MarginMail is a Mac app, with iPhone, iPhone Duo and iPad apps in beta. There are no plans for Windows.
 
 ### Sources
 
@@ -935,9 +924,9 @@ MarginMail is a Mac app. An iPhone companion comes later. There are no plans for
 | | **MarginMail** | **Superhuman Mail** |
 |---|---|---|
 | Price | Free during the beta | Starter $30/mo ($25 yearly); Business $40/mo ($33 yearly); Enterprise custom. No free Mail plan |
-| Platforms | Native Mac (macOS 26+); iPhone companion later | Mac, Windows, web, iOS, Android |
+| Platforms | Native Mac (macOS 26+); iPhone, iPhone Duo and iPad apps in beta | Mac, Windows, web, iOS, Android |
 | Accounts | Gmail, Google Workspace, Microsoft 365 and Outlook.com, several in one unified inbox | Gmail/Workspace and Outlook/Microsoft 365 |
-| What needs you | Margin notes (Follow-ups, Meetings, Requests); the Margins stack with "Why this?" | Split Inbox, Auto Labels, Snooze, reminders |
+| What needs you | Margin notes (Follow-ups, Meetings, Requests) with "Why this?"; Margins (You owe, Waiting on, Coming up), in beta | Split Inbox, Auto Labels, Snooze, reminders |
 | Calendar | Built in: unanswered invites marked, A / M / D, find a time with holds | Built in, with scheduling |
 | People | A page per person (conversations, meetings, tasks, local time); companies by domain | Contact pane; HubSpot, Salesforce, Pipedrive on Business |
 | AI drafting | Write it: from your notes, on click, with your own Claude; flags anything the thread didn't have | Instant Reply (Starter); Auto Drafts in your tone with 2 alternatives (Business) |
@@ -1030,7 +1019,7 @@ Five questions that matter for Gmail on a Mac:
 
 #### MarginMail: best for mail, calendar and people in one private window (ours)
 A native Mac email app for Gmail and Google Workspace. It writes short notes about what needs you (follow-ups, meeting invites, requests), turns them into a stack you work through beside your calendar, and gives everyone you write to a page. Live words turn "Tuesday with Ava" into both calendars' free times. There's no MarginMail server and no analytics; AI is optional, on your Mac or your own Claude, and never sends.
-**Choose it if** you live in Gmail on a Mac and want your day in one window. **Skip it if** you need iCloud, Windows, or an iPhone app today. macOS 26+.
+**Choose it if** you live in Gmail on a Mac and want your day in one window. **Skip it if** you need iCloud, Windows or Android today. macOS 26+.
 
 #### Mimestream: best pure native Gmail client
 Fast, focused and faithful to Gmail's labels, filters and categories, talking straight to the Gmail API with data only on your device. No calendar view and no AI. iPhone app in a limited TestFlight beta.
@@ -1223,4 +1212,4 @@ Some can. Several apps let connected agents send mail, sometimes without approvi
 - Mimestream: https://mimestream.com/faqs (read Oct 16, 2026)
 
 ---
-Facts checked 2026-10-17. Source: https://marginmail.ai
+Facts checked 2026-12-02. Source: https://marginmail.ai

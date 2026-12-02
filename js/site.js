@@ -505,4 +505,274 @@
     addEventListener('resize', onScroll, { passive: true });
     frame();
   }
+
+  /* ---- Feature tabs (hero): WAI-ARIA tabs with arrow keys, Home and End. Rotates while in view (7 s a tab; a tab with a
+     clip holds for the clip, data-dwell), stops for good on any interaction, never rotates with Reduce Motion. A tab's clip
+     loads only when the tab first opens (each <source data-src> becomes src) and plays once while the tab is open and the
+     strip is on screen; then the strip moves on, or, once someone has taken over, the clip plays again. With Reduce Motion
+     nothing plays: the poster stays. The first tab's clip fades in over its still once it plays (tablets and up only). ---- */
+  doc.querySelectorAll('.ftabs').forEach(function (box) {
+    var tabs = Array.prototype.slice.call(box.querySelectorAll('[role=tab]'));
+    if (!tabs.length) return;
+    var rmq = matchMedia('(prefers-reduced-motion: reduce)'), wide = matchMedia('(min-width: 768px)');
+    var timer = null, stopped = rmq.matches, visible = false, cur = 0;
+    function panel(t) { return doc.getElementById(t.getAttribute('aria-controls')); }
+    function clip(p) {
+      var vd = p.querySelector('video');
+      return vd && (!vd.classList.contains('hero-clip') || wide.matches) ? vd : null;   // the first tab's: tablets and up
+    }
+    function start(p, vd) {
+      if (!vd.dataset.loaded) {
+        vd.dataset.loaded = '1';
+        vd.querySelectorAll('source[data-src]').forEach(function (s) { s.src = s.getAttribute('data-src'); });
+        vd.addEventListener('playing', function () { vd.classList.add('playing'); p.classList.add('clip-run'); });
+        vd.addEventListener('ended', function () {
+          if (panel(tabs[cur]) !== p) return;
+          if (rotating()) advance(); else { vd.currentTime = 0; play(p); }
+        });
+        vd.load();
+      }
+    }
+    function play(p) {
+      var vd = clip(p);
+      if (!vd) return;
+      if (visible && !rmq.matches) {
+        start(p, vd);
+        var pr = vd.play(); if (pr && pr.catch) pr.catch(function () {});
+      } else if (!vd.paused) vd.pause();
+    }
+    function select(i, focus) {
+      cur = (i + tabs.length) % tabs.length;
+      tabs.forEach(function (t, k) {
+        var on = k === cur, p = panel(t), vd = clip(p);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        t.classList.toggle('on', on);
+        p.classList.toggle('on', on);
+        if (vd) {
+          if (on) { if (vd.dataset.loaded) try { vd.currentTime = 0; } catch (e) {} play(p); }
+          else { if (!vd.paused) vd.pause(); p.classList.remove('clip-run'); }
+        }
+      });
+      if (focus) tabs[cur].focus();
+      box.style.setProperty('--dwell', dwell() + 'ms');
+      if (box.classList.contains('auto')) { box.classList.remove('auto'); void box.offsetWidth; box.classList.add('auto'); }
+    }
+    function dwell() {
+      var p = panel(tabs[cur]), d = Number(p.getAttribute('data-dwell'));
+      if (!(d > 0) || rmq.matches || !clip(p)) return 7000;
+      return d + 400;
+    }
+    function rotating() { return !stopped && visible && box.classList.contains('auto'); }
+    function advance() { clearTimeout(timer); timer = null; select(cur + 1, false); if (rotating()) schedule(); }
+    // A tab with a clip moves on when its clip is through (the ended handler); the timer is only a
+    // fallback for a clip that never plays. Other tabs: 7 s.
+    function schedule() {
+      var p = panel(tabs[cur]), wait = clip(p) && !rmq.matches ? dwell() + 8000 : dwell();
+      timer = setTimeout(function () { timer = null; advance(); }, wait);
+    }
+    function stop() { stopped = true; clearTimeout(timer); timer = null; box.classList.remove('auto'); }
+    function run() {
+      if (stopped || !visible || timer) return;
+      box.classList.add('auto');
+      schedule();
+    }
+    function pause() { clearTimeout(timer); timer = null; box.classList.remove('auto'); }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { stop(); select(i, false); });
+      t.addEventListener('keydown', function (e) {
+        var k = e.key, n = null;
+        if (k === 'ArrowRight') n = cur + 1; else if (k === 'ArrowLeft') n = cur - 1; else if (k === 'Home') n = 0; else if (k === 'End') n = tabs.length - 1;
+        if (n === null) return;
+        e.preventDefault(); stop(); select(n, true);
+      });
+    });
+    box.addEventListener('focusin', stop);
+    box.addEventListener('pointerdown', stop);
+    box.addEventListener('mouseenter', pause);
+    box.addEventListener('mouseleave', run);
+    var onMotion = function () { if (rmq.matches) stop(); play(panel(tabs[cur])); };
+    if (rmq.addEventListener) rmq.addEventListener('change', onMotion);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) {
+        visible = en[0].isIntersecting;
+        play(panel(tabs[cur]));
+        if (visible) run(); else pause();
+      }, { threshold: 0.4 }).observe(box);
+    } else { visible = true; }
+    select(0, false);
+  });
+
+  /* ---- Price survey: anonymous, explicit Send only, once per browser (localStorage flag, no cookie). Honors DNT/GPC. ---- */
+  (function () {
+    var f = doc.getElementById('price-survey');
+    if (!f) return;
+    var KEY = 'mm-price-sent', done = f.querySelector('.ps-done');
+    var sent = false;
+    try { sent = localStorage.getItem(KEY) === '1'; } catch (e) {}
+    f.hidden = false;
+    function finish(msg) { f.classList.add('sent'); done.textContent = msg; done.hidden = false; }
+    if (sent) { finish(done.getAttribute('data-thanks')); return; }
+    var range = f.querySelector('.ps-range'), out = f.querySelector('.ps-out'), btn = f.querySelector('button[type=submit]');
+    var big = f.querySelector('.ps-big'), small = f.querySelector('.ps-small'), per = 'year', touched = false;
+    var pers = Array.prototype.slice.call(f.querySelectorAll('[data-per]'));
+    function money(n) { return '$' + (n % 1 ? n.toFixed(2) : String(n)); }
+    function show() {
+      if (!touched) return;
+      var y = +range.value, m = Math.round(y / 12 * 100) / 100;
+      big.textContent = per === 'year' ? money(y) + ' a year' : money(m) + ' a month';
+      small.textContent = per === 'year' ? 'about ' + money(m) + ' a month' : money(y) + ' a year';
+      range.setAttribute('aria-valuetext', money(y) + ' a year, ' + money(m) + ' a month');
+    }
+    function touch() { if (!touched) { touched = true; range.classList.remove('unset'); out.classList.add('set'); btn.disabled = false; } show(); }
+    range.addEventListener('input', touch);
+    range.addEventListener('change', touch);
+    pers.forEach(function (b) {
+      b.addEventListener('click', function () {
+        per = b.getAttribute('data-per');
+        pers.forEach(function (o) { o.setAttribute('aria-checked', o === b ? 'true' : 'false'); });
+        show();
+      });
+    });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!touched || btn.disabled) return;
+      btn.disabled = true;
+      var n = navigator, q = new URLSearchParams(location.search);
+      var optedOut = n.doNotTrack == '1' || n.globalPrivacyControl;
+      if (!optedOut && !window.__abPreview) {
+        try {
+          fetch(f.getAttribute('data-endpoint'), { method: 'POST', mode: 'cors', keepalive: true, headers: { 'Content-Type': 'text/plain' },
+            body: JSON.stringify({ a: String(range.value), ps: per, x: window.__ab || '', t: q.has('mmtest') ? '1' : '' }) }).catch(function () {});
+        } catch (err) {}
+      }
+      try { localStorage.setItem(KEY, '1'); } catch (err) {}
+      finish(done.getAttribute(optedOut ? 'data-dnt' : 'data-thanks'));
+      done.focus();
+    });
+  })();
+
+  /* ==== Moments (Ben, Dec 2). One scroll handler (rAF) drives the pencil on the margin rule and the pinned Margins story.
+     Reduce Motion: no pencil, the story and the agent note show their end state, nothing moves. ==== */
+  (function () {
+    var still = reduce.matches;
+    var story = doc.querySelector('.story');
+    var pencil = doc.querySelector('.mpencil');
+    var pinMq = window.matchMedia ? matchMedia('(min-width: 768px)') : { matches: true };
+
+    // 1. The Margins story: n = 0..5 (s1..s5 are cumulative). Pinned and scroll-driven from tablet up; on phones it plays
+    // once, a step every ~1.1 s, when half of it is in view.
+    function setStep(n) {
+      if (!story || story.getAttribute('data-n') === String(n)) return;
+      story.setAttribute('data-n', String(n));
+      for (var i = 1; i <= 5; i++) story.classList.toggle('s' + i, i <= n);
+    }
+    var pinned = false;
+    if (story && !still) {
+      story.classList.add('live');
+      setStep(0);
+      if (pinMq.matches) {
+        pinned = true;
+        story.classList.add('pin');
+      } else if (hasIO) {
+        var played = false;
+        new IntersectionObserver(function (en, obs) {
+          if (played || !en[0].isIntersecting) return;
+          played = true; obs.disconnect();
+          var n = 0;
+          var t = setInterval(function () { n += 1; setStep(n); if (n >= 5) clearInterval(t); }, 1100);
+        }, { threshold: 0.5 }).observe(story);
+      } else setStep(5);
+    }
+    function storyFrame() {
+      var r = story.getBoundingClientRect();
+      var total = story.offsetHeight - innerHeight * 0.75;
+      var p = Math.max(0, Math.min(1, (innerHeight * 0.25 - r.top) / Math.max(1, total)));
+      setStep(p < 0.1 ? 0 : p < 0.24 ? 1 : p < 0.4 ? 2 : p < 0.56 ? 3 : p < 0.72 ? 4 : 5);
+    }
+
+    // 2. The pencil travels down the margin rule with the page's scroll progress.
+    var pencilOn = pencil && !still;
+    function pencilFrame() {
+      if (pencil.offsetParent === null && getComputedStyle(pencil).display === 'none') return;
+      var max = doc.documentElement.scrollHeight - innerHeight;
+      var p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+      var nav = parseFloat(getComputedStyle(doc.documentElement).getPropertyValue('--navh')) || 76;
+      pencil.style.setProperty('--mp', Math.round(38 + p * (innerHeight - nav - 60)) + 'px');
+    }
+
+    if (pinned || pencilOn) {
+      var ticking = false;
+      var frame = function () {
+        ticking = false;
+        if (pinned) storyFrame();
+        if (pencilOn) pencilFrame();
+      };
+      var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+      addEventListener('scroll', onScroll, { passive: true });
+      addEventListener('resize', onScroll, { passive: true });
+      frame();
+    }
+
+    // The Duo unfolds as soon as ~20% of it is in view (Ben, Dec 2: it should never sit folded).
+    doc.querySelectorAll('.duo').forEach(function (el) {
+      if (still || !hasIO) { el.classList.add('open'); return; }
+      new IntersectionObserver(function (en, obs) {
+        if (en[0].isIntersecting) { el.classList.add('open'); obs.disconnect(); }
+      }, { threshold: 0.2 }).observe(el);
+    });
+
+    // 4. Let go? on the quiet item, with Undo.
+    doc.querySelectorAll('.mrows li.quiet').forEach(function (li) {
+      var go = li.querySelector('.letgo'), undo = li.querySelector('.letgo-undo');
+      go.addEventListener('click', function () { li.classList.add('gone'); setTimeout(function () { undo.focus(); }, still ? 0 : 520); });
+      undo.addEventListener('click', function () { li.classList.remove('gone'); go.focus(); });
+    });
+
+    // 6. The agent's note types itself into the margin once it's in view (full text without JS or with Reduce Motion).
+    doc.querySelectorAll('.an-type').forEach(function (el) {
+      if (still || !hasIO) return;
+      var text = el.getAttribute('data-text') || el.textContent;
+      el.textContent = '';
+      new IntersectionObserver(function (en, obs) {
+        if (!en[0].isIntersecting) return;
+        obs.disconnect();
+        el.classList.add('typing');
+        var i = 0;
+        var t = setInterval(function () {
+          i += 1; el.textContent = text.slice(0, i);
+          if (i >= text.length) { clearInterval(t); setTimeout(function () { el.classList.remove('typing'); }, 1200); }
+        }, 34);
+      }, { threshold: 0.6 }).observe(el);
+    });
+
+    // 7. Easter egg: type "margins" anywhere (not in a field), or triple-click the logo.
+    var eggNote = 'there’s always room', buf = '', eggOn = false;
+    function wob(x) { return 0.8 * Math.sin(x / 41) + 0.45 * Math.sin(x / 13); }
+    function line(h, seed) {
+      var d = 'M7 0', y;
+      for (y = 12; y <= h; y += 12) d += 'L' + (7 + wob(y + seed) * 1.6).toFixed(1) + ' ' + y;
+      return '<path d="' + d + '" pathLength="1" fill="none" stroke="#C2531F" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round"/>';
+    }
+    function egg() {
+      if (eggOn) return;
+      eggOn = true;
+      var h = innerHeight, box = doc.createElement('div');
+      box.className = 'egg-margins';
+      box.setAttribute('aria-hidden', 'true');
+      box.innerHTML = '<svg style="left:14px" viewBox="0 0 14 ' + h + '" preserveAspectRatio="none">' + line(h, 0) + '</svg>' +
+        '<svg style="right:14px" viewBox="0 0 14 ' + h + '" preserveAspectRatio="none">' + line(h, 97) + '</svg><p>' + eggNote + '</p>';
+      doc.body.appendChild(box);
+      setTimeout(function () { box.remove(); eggOn = false; }, 5000);
+    }
+    doc.addEventListener('keydown', function (e) {
+      var t = e.target, tag = t && t.tagName;
+      if (e.metaKey || e.ctrlKey || e.altKey || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+      if (!/^[a-z]$/i.test(e.key)) { buf = ''; return; }
+      buf = (buf + e.key.toLowerCase()).slice(-7);
+      if (buf === 'margins') { buf = ''; egg(); }
+    });
+    var logo = doc.querySelector('.nav .brand');
+    if (logo) logo.addEventListener('click', function (e) { if (e.detail === 3) egg(); });
+  })();
 })();
