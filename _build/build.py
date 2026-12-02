@@ -129,6 +129,7 @@ def build_images():
     image('marginmail-iphone-inbox', 'iphone-inbox-2026-12.png', [330, 660], q=74)
     image('marginmail-iphone-now', 'iphone-now-beta.png', [330, 660], q=74)
     image('marginmail-iphone-search', 'iphone-search-2026-12.png', [330, 660], q=74)
+    image('marginmail-duo-open-now', 'duo-open-now-beta.png', [520, 1040], q=72)
     # The comparison and guide pages' side picture: the message and its reply-bar note, cropped from the current split render.
     image('margin-message-reply-bar-note', 'mac-split-2026-12.png', [420, 716, 1040], crop=(1190, 110, 1060, 1754), q={420: 72, 716: 72, 1040: 66})
 
@@ -505,6 +506,18 @@ def clip_video(clip, alt, cls, w=1280, h=800):
             f'<source data-src="{v(base + ".webm")}" type="video/webm"><source data-src="{v(base + ".mp4")}" type="video/mp4"></video>')
 
 
+def duo_moment():
+    """The iPhone Duo, opened: a CSS-drawn device whose left page unfolds on the hinge when it scrolls in (css .duo).
+    The screen is one picture shown in two halves; Reduce Motion and no JS show it open."""
+    d = C.DUO
+    im = IMG['marginmail-duo-open-now']
+    sizes = '(min-width: 768px) 520px, calc(100vw - 56px)'
+    half = lambda side, alt: (f'<div class="duo-half {side}">' + pic('marginmail-duo-open-now', None, alt, sizes, '', cls='duo-img') + '</div>')
+    return (f'<figure class="duo" data-seen><div class="duo-dev" style="aspect-ratio:{im["w"]}/{im["h"]}">'
+            + half('l', d['alt']) + half('r', '') + '<i class="duo-hinge" aria-hidden="true"></i></div>'
+            f'<figcaption><b>{esc(d["line"])}</b>{beta_tag("In beta")}<span>{esc(d["sub"])}</span></figcaption></figure>')
+
+
 def feature_tabs():
     """The hero's feature tabs (Ben, Dec 2): real tab semantics, arrow keys, Home/End. Without JS every panel shows, stacked.
     js/site.js rotates the tabs every 7 s while the strip is in view, stops for good on any touch, and never rotates with
@@ -659,12 +672,12 @@ def home():
 
     # ---- The phone (Ben, Dec 2): its own short section, three screens rising in one after another
     d = C.S_PHONE
-    phones = ''.join(f'<figure class="ph" style="--i:{i}">' + pic(k, None, alt, '(min-width: 768px) 300px, 70vw', '', cls='ph-img')
+    phones = ''.join(f'<figure class="ph" style="--i:{i}">' + pic(k, None, alt, '(min-width: 768px) 210px, 52vw', '', cls='ph-img')
                      + f'<figcaption><b>{esc(cap)}</b>' + (beta_tag('In beta') if beta else '') + f'<span>{esc(line)}</span></figcaption></figure>'
                      for i, (k, cap, line, alt, beta) in enumerate(d['phones']))
     P.append('<section class="sec" id="phone"><div class="in">'
              f'<div class="head" data-seen style="max-width:640px"><p class="lbl">{d["lbl"]}</p><h2 class="h2">{d["h"]}</h2>'
-             f'<p class="lead">{d["body"]}</p></div><div class="phones" data-seen>{phones}</div></div></section>')
+             f'<p class="lead">{d["body"]}</p></div><div class="phones" data-seen>{phones}</div>' + duo_moment() + '</div></section>')
 
     # ---- Pillar 4a: privacy
     d = C.S_PRIV

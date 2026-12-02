@@ -118,6 +118,12 @@ S_PHONE = dict(lbl='iPhone and iPad · in beta', h='Away from your desk.',
             ('marginmail-iphone-search', 'Search', 'Emails, files and people from one box.',
              'Search in MarginMail on iPhone: recent searches, then people and files.', False)])
 
+# The iPhone Duo, opened (Ben, Dec 2; his line, his exclamation). The picture is the approved board's open-Duo Now (in beta).
+DUO = dict(line='Got a Duo? Unfold it and MarginMail is ready for you!',
+           sub='Now on the left, the meeting on the right.',
+           alt=('MarginMail on an open iPhone Duo, in beta: Now on the left page with Offsite planning and what’s due today; '
+                'the meeting on the right with what you owe Priya, Maya and Sam.'))
+
 S_PRIV = dict(lbl='Privacy', h='Your email is nobody else’s business.',
     body=('Plenty of mail apps run your mail through their own servers. MarginMail talks to Google or Microsoft straight from your '
           'devices, and there are no analytics in the app, so we couldn’t tell how you use it if we wanted to.'),

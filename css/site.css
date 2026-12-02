@@ -607,10 +607,10 @@ dl.can dd{margin:0;font-size:16px;line-height:24px;color:var(--graphite)}
 }
 
 /* The phone, in its own section (Ben, Dec 2): three screens side by side, rising in one after another; a swipe row on phones. */
-.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:56px;max-width:1000px}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,250px));gap:40px;margin-top:48px}
 .ph{margin:0}
-.ph-img{display:block;width:100%;max-width:300px;border-radius:30px;box-shadow:0 0 0 6px #1D1B18,0 0 0 7px rgba(60,40,20,.25),0 28px 46px -18px rgba(60,40,20,.38)}
-.ph figcaption{margin-top:26px;max-width:300px;font-size:15.5px;line-height:23px;color:var(--graphite)}
+.ph-img{display:block;width:100%;max-width:210px;border-radius:24px;box-shadow:0 0 0 6px #1D1B18,0 0 0 7px rgba(60,40,20,.25),0 28px 46px -18px rgba(60,40,20,.38)}
+.ph figcaption{margin-top:20px;max-width:230px;font-size:15.5px;line-height:23px;color:var(--graphite)}
 .ph figcaption b{display:block;font:600 17px/24px var(--sans);color:var(--ink)}
 .ph figcaption .beta-tag{position:static;display:inline-block;margin:6px 0 4px}
 .ph figcaption span:last-child{display:block}
@@ -620,11 +620,31 @@ dl.can dd{margin:0;font-size:16px;line-height:24px;color:var(--graphite)}
 @media (max-width:767px){
   .phones{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;margin:36px -16px 0;padding:8px 16px 18px;scrollbar-width:none}
   .phones::-webkit-scrollbar{display:none}
-  .ph{flex:0 0 68%;scroll-snap-align:start}
+  .ph{flex:0 0 52%;scroll-snap-align:start}
   .ph-img{border-radius:24px;box-shadow:0 0 0 5px #1D1B18,0 18px 30px -12px rgba(60,40,20,.35)}
   .ph figcaption{margin-top:18px}
 }
 @media (prefers-reduced-motion:reduce){.js .phones .ph,.js .phones.seen .ph{opacity:1;transform:none;animation:none}}
+
+/* The iPhone Duo, opened: drawn in CSS (no product imagery); the left page unfolds on the hinge as it scrolls in. */
+.duo{display:flex;align-items:center;gap:48px;margin:72px 0 0}
+.duo-dev{position:relative;flex:0 0 auto;width:min(520px,100%);display:flex;padding:9px;border-radius:30px;background:#1D1B18;perspective:1400px;
+  box-shadow:0 0 0 1px rgba(60,40,20,.25),0 30px 50px -22px rgba(60,40,20,.4)}
+.duo-half{position:relative;width:50%;height:100%;overflow:hidden}
+.duo-half.l{border-radius:22px 0 0 22px;transform-origin:right center}
+.duo-half.r{border-radius:0 22px 22px 0}
+.duo-img{display:block;width:200%;height:100%;max-width:none;object-fit:cover}
+.duo-half.r .duo-img{margin-left:-100%}
+.duo-hinge{position:absolute;left:50%;top:9px;bottom:9px;width:2px;margin-left:-1px;background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.08),rgba(0,0,0,.25))}
+.duo figcaption{max-width:340px;font-size:16px;line-height:25px;color:var(--graphite)}
+.duo figcaption b{display:block;font:500 26px/32px var(--serif);color:var(--ink)}
+.duo figcaption .beta-tag{position:static;display:inline-block;margin:10px 0 6px}
+.duo figcaption span:last-child{display:block}
+.js .duo .duo-half.l{transform:rotateY(-78deg);filter:brightness(.7)}
+.js .duo.seen .duo-half.l{animation:duo-open 1100ms cubic-bezier(.25,.8,.25,1) 250ms forwards}
+@keyframes duo-open{to{transform:none;filter:none}}
+@media (max-width:767px){.duo{flex-direction:column;align-items:flex-start;gap:24px;margin-top:48px}.duo-dev{padding:7px;border-radius:24px}.duo-half.l{border-radius:17px 0 0 17px}.duo-half.r{border-radius:0 17px 17px 0}.duo figcaption b{font-size:22px;line-height:28px}}
+@media (prefers-reduced-motion:reduce){.js .duo .duo-half.l,.js .duo.seen .duo-half.l{transform:none;filter:none;animation:none}}
 
 /* ---- Footer ---- */
 .foot{position:relative;z-index:2;background:var(--warm);border-top:1px solid var(--rule)}
