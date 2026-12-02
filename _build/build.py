@@ -125,6 +125,8 @@ def build_images():
     image('marginmail-margins-marks-reader', 'margins-reader-beta.png', [720, 1000, 1440], q=72)
     image('marginmail-margins-meeting-prep', 'margins-meeting-prep-beta.png', [720, 1140, 1710], q=70)
     image('marginmail-mac-email-calendar-split-view', 'mac-split-2026-11.png', [900, 1350, 1800], q={900: 70, 1350: 64, 1800: 56})
+    image('marginmail-people-person-page', 'people-person-2026-11.png', [900, 1350, 1800], q={900: 72, 1350: 64, 1800: 56})
+    image('marginmail-files-view', 'files-page-2026-11.png', [900, 1350, 1800], q={900: 72, 1350: 64, 1800: 56})
     image('marginmail-iphone-inbox', 'iphone-inbox-2026-12.png', [330, 660], q=74)
     # The comparison and guide pages' side picture: the message and its reply-bar note, cropped from the current split render.
     image('margin-message-reply-bar-note', 'mac-split-2026-11.png', [420, 716, 1074, 1368], crop=(850, 110, 1400, 1754), q={420: 72, 716: 72, 1074: 66, 1368: 58})
@@ -475,6 +477,33 @@ def bracket_mark():
             'c0 2.6 1.4 3.8 4.9 3.5" fill="none" stroke="#C2531F" stroke-width="1.8" stroke-linecap="round"/></svg>')
 
 
+def feature_tabs(phone):
+    """The hero's feature tabs (Ben, Dec 2): real tab semantics, arrow keys, Home/End. Without JS every panel shows, stacked.
+    js/site.js rotates the tabs every 7 s while the strip is in view, stops for good on any touch, and never rotates with
+    Reduce Motion. Only the first picture loads eagerly; the rest are lazy (hidden panels don't load until opened). A tab with a
+    clip gets a muted, looping <video preload="none"> with the still as its poster; it starts when its tab opens."""
+    sizes = '(min-width: 1200px) min(1140px, 100vw - 300px), calc(100vw - 112px)'
+    tabs, panels = '', ''
+    for i, (tid, label, beta, line, key, alt, clip) in enumerate(C.TABS):
+        on = i == 0
+        tabs += (f'<button class="ftab{" on" if on else ""}" type="button" role="tab" id="ftab-{tid}" aria-controls="fpanel-{tid}" '
+                 f'aria-selected="{"true" if on else "false"}" tabindex="{0 if on else -1}">{esc(label)}'
+                 + ('<span class="ftab-beta">in beta</span>' if beta else '') + '<i aria-hidden="true"></i></button>')
+        if i == 0:
+            media = ('<div class="hero-mac">' + pic(key, 'marginmail-margins-now-iphone', alt, sizes, 'min(300px, 100vw - 32px)', cls='hero-img', eager=True)
+                     + f'</div><div class="hero-phone t-up">{phone}</div>')
+        else:
+            media = '<div class="fp-pic">' + pic(key, None, alt, sizes, '', cls='fp-img') + '</div>'
+            if clip:
+                media = (f'<div class="fp-pic"><video class="fp-img" muted loop playsinline preload="none" data-clip="{v("/motion/video/" + clip)}" '
+                         f'poster="{v(IMG[key]["srcs"][0][2])}" aria-label="{esc(alt)}"></video></div>')
+        panels += (f'<div class="fpanel{" on" if on else ""}" role="tabpanel" id="fpanel-{tid}" aria-labelledby="ftab-{tid}" tabindex="0">'
+                   f'<figure class="hero-shot">{media}</figure><p class="fp-line">'
+                   + (beta_tag('In beta') if beta else '') + f'{esc(line)}</p></div>')
+    return (f'<div class="ftabs" data-seen><div class="ftab-list" role="tablist" aria-label="{esc(C.TABS_LABEL)}">{tabs}</div>'
+            f'<div class="fpanels">{panels}</div></div>')
+
+
 def home():
     P = []
     # ---- Hero: the new message, the Margins place on the Mac (in beta), Now on iPhone beside it
@@ -490,21 +519,14 @@ def home():
                   + f'<g clip-path="url(#mh)"><g class="rise">{M.circle(130, 66, 24, delay=500, sw=1.4)}</g></g>' + M.hline(40, 214, 60, sw=1.4, delay=200, dur=1600) + '</svg>')
     hero_arrow = svg_box(640, 200, M.arrow(668, 86, 478, 108, bend=-.3, color=M.MINK, delay=1500), cls='hero-arrow')
     hero_up = svg_box(60, 46, M.arrow(30, 40, 46, 10, bend=-.3, delay=1500), cls='hero-up')
-    hero_alt = ('Margins in MarginMail on a Mac, in beta: You owe lists Priya Raman’s venue contract, Leo Park’s 2027 renewal pricing, '
-                'Maya Chen’s deck notes and Dana Ortiz’s vendor approval; Waiting on lists Sam Okafor, Erin Shaw and Keith Norris; '
-                'Coming up runs the next days of meetings and time offers beside Wednesday’s calendar.')
     phone_alt = ('Now in MarginMail on iPhone, in beta: Offsite planning in 25 minutes with what you owe Priya and Maya, then what’s due today.')
     phone = pic('marginmail-margins-now-iphone', None, phone_alt, '(min-width: 1200px) 260px, 22vw', '', cls='hero-phone-img')
     P.append('<section class="sec hero" id="top"><div class="in">' + hero_sun + hero_sun_m +
              f'<p class="lbl" style="margin-bottom:22px">{C.HERO_LBL}</p>'
              '<div class="h1wrap" data-seen><h1 class="h1" data-ab="headline">' + render_headline(C.HERO_H) + '</h1>'
              f'<p class="hero-note write" data-ab="note" style="animation-delay:1300ms">{C.HERO_NOTE}</p>{hero_arrow}{hero_up}</div>'
-             f'<p class="lead" data-ab="subhead">{C.HERO_SUB}</p><p class="price" data-ab="price">{C.HERO_PRICE}</p>' + joinform('join', facts=True) +
-             '<figure class="hero-shot" data-seen><div class="hero-mac">'
-             + pic('marginmail-margins-you-owe-waiting-on', 'marginmail-margins-now-iphone', hero_alt,
-                   '(min-width: 1200px) min(1140px, 100vw - 300px), calc(100vw - 112px)', 'min(300px, 100vw - 32px)', cls='hero-img', eager=True)
-             + beta_tag(C.HERO_TAG) + '</div>'
-             f'<div class="hero-phone t-up">{phone}</div></figure></div></section><!--ab-apply-->')
+             f'<p class="lead" data-ab="subhead">{C.HERO_SUB}</p><p class="price" data-ab="price">{C.HERO_PRICE}</p>' + joinform('join', facts=True)
+             + feature_tabs(phone) + '</div></section><!--ab-apply-->')
 
     # ---- What is MarginMail?
     wi = C.WHAT_IS
@@ -529,12 +551,14 @@ def home():
                 'and for each person what you owe them and what you’re waiting on; the calendar event with Join sits beside it.')
     can = ''.join(f'<div><dt>{k}</dt><dd>{v_}</dd></div>' for k, v_ in d['can'])
     tiers = ''.join(f'<li><p class="t-k">{bracket_mark()}{k}</p><p class="t-v">{v_}</p></li>' for k, v_ in d['tiers'])
+    ahead = (f'<div class="head" data-seen style="max-width:440px"><p class="lbl">{d["lbl"]}</p><h2 class="h2">{d["h"]}</h2>'
+             f'<p class="subline">{d["sub"]}</p>{note_m(d["note"])}<p class="lead">{d["body"]}</p></div>')
     P.append('<section class="sec" id="agents"><div class="in"><div class="row top">'
-             f'<div class="col" style="flex:0 1 440px">{sec_head(d, 440)}<dl class="can" data-seen>{can}</dl>'
-             f'<p class="chatline">{d["chat"]}</p></div>'
+             f'<div class="col" style="flex:0 1 440px">{ahead}</div>'
              '<div class="col" style="flex:1 1 720px"><figure class="side-shot" data-seen>'
              + pic('marginmail-margins-meeting-prep', None, prep_alt, '(min-width: 1200px) 720px, calc(100vw - 32px)', '', cls='shot')
-             + beta_tag() + note(d['note'], 'right:4px;top:-48px;text-align:right;transform-origin:right top', rot=-3, delay=1600) + '</figure></div></div>'
+             + beta_tag() + note(d['note'], 'right:4px;top:-48px;text-align:right;transform-origin:right top', rot=-3, delay=1600) + '</figure>'
+             f'<dl class="can" data-seen>{can}</dl></div></div>'
              f'<ul class="tiers" data-seen>{tiers}</ul></div></section>')
 
     # ---- Pillar 3: calm, familiar mail and calendar (shipped; real renders)
@@ -591,7 +615,7 @@ def home():
                          "Meeting prep (in beta): the invite, everyone in it and what's owed either way",
                          "Your own AI over MCP on your Mac (in beta): reads marks, meetings and people, adds summaries, notes and marks; never sends",
                          "Split view: inbox, message and today's calendar in one window",
-                         "Calendar built in: accept, maybe or decline invites with A, M or D; Find a time with holds",
+                         "Calendar built in: answer invites without leaving the thread; Find a time with holds",
                          "People and Companies: a page for everyone you write to, with local time and tasks that close themselves",
                          "Introductions: first-time senders wait for Welcome or Not for me",
                          "Gmail, Google Workspace, Microsoft 365 and Outlook.com accounts in one inbox",

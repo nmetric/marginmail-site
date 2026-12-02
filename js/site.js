@@ -505,4 +505,55 @@
     addEventListener('resize', onScroll, { passive: true });
     frame();
   }
+
+  /* ---- Feature tabs (hero): WAI-ARIA tabs with arrow keys, Home and End. Rotates every 7 s while in view, stops for good on
+     any interaction, never rotates with Reduce Motion. A tab with a clip loads and plays it only while that tab is open. ---- */
+  doc.querySelectorAll('.ftabs').forEach(function (box) {
+    var tabs = Array.prototype.slice.call(box.querySelectorAll('[role=tab]'));
+    if (!tabs.length) return;
+    var rmq = matchMedia('(prefers-reduced-motion: reduce)');
+    var timer = null, stopped = rmq.matches, visible = false, cur = 0;
+    function panel(t) { return doc.getElementById(t.getAttribute('aria-controls')); }
+    function select(i, focus) {
+      cur = (i + tabs.length) % tabs.length;
+      tabs.forEach(function (t, k) {
+        var on = k === cur, p = panel(t);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        t.classList.toggle('on', on);
+        p.classList.toggle('on', on);
+        var vid = p.querySelector('video[data-clip]');
+        if (vid) {
+          if (on && !rmq.matches) { if (!vid.src) vid.src = vid.getAttribute('data-clip'); var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); }
+          else vid.pause();
+        }
+      });
+      if (focus) tabs[cur].focus();
+      if (box.classList.contains('auto')) { box.classList.remove('auto'); void box.offsetWidth; box.classList.add('auto'); }
+    }
+    function stop() { stopped = true; clearInterval(timer); timer = null; box.classList.remove('auto'); }
+    function run() {
+      if (stopped || !visible || timer) return;
+      box.classList.add('auto');
+      timer = setInterval(function () { select(cur + 1, false); }, 7000);
+    }
+    function pause() { clearInterval(timer); timer = null; box.classList.remove('auto'); }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { stop(); select(i, false); });
+      t.addEventListener('keydown', function (e) {
+        var k = e.key, n = null;
+        if (k === 'ArrowRight') n = cur + 1; else if (k === 'ArrowLeft') n = cur - 1; else if (k === 'Home') n = 0; else if (k === 'End') n = tabs.length - 1;
+        if (n === null) return;
+        e.preventDefault(); stop(); select(n, true);
+      });
+    });
+    box.addEventListener('focusin', stop);
+    box.addEventListener('pointerdown', stop);
+    box.addEventListener('mouseenter', pause);
+    box.addEventListener('mouseleave', run);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) run(); else pause(); }, { threshold: 0.4 }).observe(box);
+    }
+    select(0, false);
+  });
 })();

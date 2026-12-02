@@ -9,91 +9,115 @@ writing back over MCP are in beta and labeled so wherever they appear.
 HERO_LBL = 'Beta · Mac, iPhone and iPad'
 HERO_H = 'Your inbox, with room to think.'  # Ben, Dec 2: picked over "Email with margins."
 HERO_NOTE = 'you owe Leo, Wed'
-HERO_SUB = ('MarginMail is mail and calendar for your Mac and iPhone, with margins for the work in between: what you owe, '
-            'what you’re waiting on and what’s coming up. Your own AI and tools can write there too, and you stay in charge of the work.')
+HERO_SUB = ('You said you’d send the deck Friday, and it’s Monday. MarginMail keeps what you owe, what you’re waiting on and '
+            'what’s coming up in the margins of your mail and calendar, on Mac and iPhone. Your agents and tools can write there too, '
+            'and you still control the work.')
 HERO_PRICE = ''  # held until launch (Ben, Dec 2); the empty slot keeps the A/B price field working
 HERO_TAG = 'Margins · in beta'
+
+# The feature tabs in the hero (Ben, Dec 2: bring back the tabs/slideshow; Margins, mail + calendar, the CRM, Files, your own AI).
+# (id, tab label, in beta?, one line, image key, alt, clip). clip: an MP4 under /motion/video/ that plays while its tab is open,
+# with the still as poster. Every clip from October shows the old interface (capsule top bar, old Compose), so all five tabs use
+# current stills until new clips are recorded; set clip to the file name to switch a tab over.
+TABS = [
+    ('margins', 'Margins', True, 'The things you said you’d do, and the things you’re waiting on, next to your calendar.',
+     'marginmail-margins-you-owe-waiting-on',
+     'Margins in MarginMail on a Mac, in beta: You owe lists Priya Raman’s venue contract, Leo Park’s 2027 renewal pricing, Maya Chen’s '
+     'deck notes and Dana Ortiz’s vendor approval; Waiting on lists Sam Okafor, Erin Shaw and Keith Norris; Coming up runs the next '
+     'days of meetings and time offers beside Wednesday’s calendar.', None),
+    ('mail', 'Mail + calendar', False, 'Setting up one meeting shouldn’t take three tabs. Your calendar sits beside your mail.',
+     'marginmail-mac-email-calendar-split-view',
+     'MarginMail on a Mac: Mail, People, Files and Calendar across the top; the inbox; Imogen Hale’s message from Kiln & Co. with her ask '
+     'highlighted and a note in the reply bar, “Wants 30 min next week on scope”, with Find a time; today’s calendar on the right.', None),
+    ('people', 'People', False, 'Who is this again? Their page has your last threads and what’s still open between you.',
+     'marginmail-people-person-page',
+     'Ava Lindqvist’s person page in MarginMail: Head of Brand at Saltmarsh Coffee, how you met, notes and anecdotes, a timeline of '
+     'mail and meetings, contact details with her local time, tasks, and shared files.', None),
+    ('files', 'Files', False, 'That PDF from last month is in Files, with who sent it and the thread it came in.',
+     'marginmail-files-view',
+     'The Files view in MarginMail: attachments grouped by day, filtered by Receipts, Invoices, Travel, Photos, Scans and Documents, each '
+     'with who sent it and the trip it belongs to.', None),
+    ('ai', 'Your own AI', True, 'Your agent does the legwork in the margins. You decide what happens. It never sends.',
+     'marginmail-margins-meeting-prep',
+     'Meeting prep in MarginMail’s Margins, in beta: Offsite planning in 25 minutes, with the invite, the agenda, who’s coming, and for '
+     'each person what you owe them and what you’re waiting on.', None),
+]
+TABS_LABEL = 'MarginMail features'
 PRIV_LINE = 'Just your email. No tracking.'
 SMALL_LINE = 'Free during the beta · Mac and iPhone · Google and Microsoft accounts'
 
 WHAT_IS = dict(lbl='What is MarginMail?',
-    lead='MarginMail is an email and calendar app for Mac, iPhone and iPad, for Google and Microsoft accounts.',
-    rest=(' It reads like the inbox you know. Around your mail it keeps margins: the asks, promises and dates in your conversations, '
-          'each with a person and a day, closed when the reply or the file arrives. It doesn’t need to be your AI. Rules do the work '
-          'with AI off, Apple Intelligence helps on your devices, and the assistant you already use can connect on your Mac to read '
-          'and update what’s there. Only you send.'))
+    lead='MarginMail is an email and calendar app for Mac, iPhone and iPad. It works with Google and Microsoft accounts.',
+    rest=(' It looks like the inbox you already use. The difference is the margins: when Keith asks for the churn numbers by Friday, '
+          'that goes on a list with his name and the day, and it comes off when you send them. We don’t have to be your AI. '
+          'We just have to be the source.'))
 
-S_MARGINS = dict(lbl='Margins · in beta', h='The asks in your mail, marked like a page.',
-    body=('When someone asks you for something, or you promise something, MarginMail underlines the sentence. One click marks it: '
-          'a highlighter pass and a pencil bracket in the margin. Marks gather in <b>Margins</b> beside your calendar, by person and '
-          'by day, and close themselves when the reply, the file or the yes arrives.'),
-    # (section, what, who and when): the rows in the Margins render
+S_MARGINS = dict(lbl='Margins · in beta', h='You said you’d send the deck Friday. It’s Monday.',
+    body=('Asks and promises get buried in threads. MarginMail underlines them as they come in. One click marks one, and it stays '
+          'in <b>Margins</b>, next to the mail it came from, until it’s done.'),
     rows=[('You owe', 'Pricing for the 2027 renewal', 'Leo Park · you said Wednesday'),
           ('Waiting on', 'Signed W-9', 'Erin Shaw · today'),
           ('Coming up', 'Jordan Lee is free Wed 7–11', 'Hold it, AM or PM')],
-    below=('Only today and overdue sit up front. The rest waits with its person and comes forward on its day. Anything that goes '
-           'quiet asks <b>Let go?</b> once, and every close has Undo. Nothing is marked without you.'),
+    below=('You only see what’s due today or late. If a thread has gone quiet for two weeks, you get one <b>Let go?</b> '
+           'instead of a list that never ends.'),
     note='done when Leo replies')
 
-S_AGENTS = dict(lbl='For your own AI and tools · in beta', h='Still your AI. MarginMail is where the work shows up.',
-    body=('MarginMail doesn’t try to be your assistant. It’s the source your assistant reads from, and the place its work lands. '
-          'A small MCP server runs on your Mac, so Claude, ChatGPT or whichever agent you use can read your marks, meetings and '
-          'people, and add to them: a summary on a meeting, a note on a person, a mark for a promise it found. Each change shows '
-          'up in the margin with where it came from, and Undo.'),
-    can=[('Reads', 'Your marks, meetings and people, and the conversations you allow.'),
-         ('Writes', 'Summaries, notes and marks, each labeled with where it came from.'),
-         ('Never', 'Sends, deletes or sets up rules. Only you send mail.')],
-    chat='A chat scrolls away. A margin stays beside the mail and the meeting it’s about, where you’ll find it next time.',
-    tiers=[('Rules', 'Asks, promises and dates, found with AI off.'),
-           ('Apple Intelligence', 'A second look, on your Mac or iPhone.'),
-           ('Your agent', 'Over MCP on your Mac, when you connect it.')],
+S_AGENTS = dict(lbl='Your own AI · in beta', h='A better way to work with your agents.',
+    sub='They do the work. You see it in the margins, and you decide.',
+    body=('Every app wants its AI to write your email. We’d rather your own agent do the legwork. Point Claude, ChatGPT or whatever '
+          'you use at the small MCP server on your Mac, and it can read your marks, meetings and people, then leave a summary on a '
+          'meeting or a note on someone’s page. It’s better than scrolling back through a chat.'),
+    can=[('Reads', 'Marks, meetings, people, and the threads you allow.'),
+         ('Writes', 'Summaries, notes and marks, labeled with where they came from.'),
+         ('Never', 'Sends, deletes or makes rules. Sending is yours.')],
+    tiers=[('Rules', 'Spot asks and dates with AI off.'),
+           ('Apple Intelligence', 'Double-checks on your Mac or iPhone.'),
+           ('Your agent', 'Connects over MCP, if you want it to.')],
     note='prep, 25 min out')
 
-S_MAIL = dict(lbl='Mail and calendar', h='A familiar inbox, with your calendar beside it.',
-    body=('MarginMail starts from the mail app you already know. Your calendar sits in the same window, invites answer with A, M '
-          'or D, and <b>Done</b> moves a conversation out of your inbox. Everyone you write to has a page. New ideas show up once, '
-          'where they help, and each one can be turned off in Settings.'),
-    details=[('Split view', 'Inbox, message and today’s calendar side by side.'),
-             ('Find a time', 'Type “Tuesday with Ava” and both calendars’ free times appear, when hers is shared with you.'),
-             ('People and Companies', 'A page for everyone you write to: past conversations, meetings, notes and their local time.'),
-             ('Introductions', 'First-time senders wait for a Welcome or a Not for me.'),
-             ('Google and Microsoft', 'Gmail, Google Workspace, Microsoft 365 and Outlook.com in one inbox.'),
-             ('iPhone and iPad', 'iPhone, iPhone Duo and iPad. Now puts your next meeting first. In beta.')],
-    note='invites answer with A')
+S_MAIL = dict(lbl='Mail and calendar', h='Scheduling shouldn’t take twelve emails and three tabs.',
+    body=('Your calendar sits right beside your mail. Type “Tuesday with Ava” and you’ll see when you’re both free, if she shares '
+          'her calendar. Pick a time and it’s held. When an invite comes in, you answer it without leaving the thread.'),
+    details=[('Who is this again?', 'Everyone you email has a page: your last threads, what’s still open between you, and what time it is for them.'),
+             ('Where’s that PDF from last month?', 'Files keeps every attachment with who sent it, and you can search what’s inside.'),
+             ('Your inbox is mostly not people.', 'Newsletters and notifications wait in bundles, and new senders wait until you say Welcome.'),
+             ('Gmail at work, Outlook at home?', 'Google and Microsoft accounts share one inbox.'),
+             ('Away from your desk?', 'The iPhone app shows your next meeting first, with what you owe the people in it. In beta.')],
+    note='there’s your hour')
 
-S_PRIV = dict(lbl='Privacy', h='Your mail stays between you and your provider.',
-    body=('MarginMail talks to Google or Microsoft straight from your devices. Your marks, notes and people sync between them, '
-          'encrypted so only your own devices can read them. The app has no analytics, so we can’t see how you use it.'),
+S_PRIV = dict(lbl='Privacy', h='Your email is nobody else’s business.',
+    body=('Plenty of mail apps run your mail through their own servers. MarginMail talks to Google or Microsoft straight from your '
+          'devices, and there are no analytics in the app, so we couldn’t tell how you use it if we wanted to.'),
     # Order matches marks.priv_icon: no tracking, pixels, read receipts, server, AI, your data.
-    points=[('No analytics.', 'No usage tracking in the app. This site sets no cookies and counts visits anonymously on our own server.'),
-            ('Trackers kept out.', 'Remote images are blocked by default, and hidden tracking pixels are stripped even when you load them.'),
-            ('No read receipts.', 'MarginMail never adds read receipts or open tracking to the mail you send.'),
-            ('Your mail never touches our server.', 'The one server we run, for instant alerts on iPhone, only ever hears “something new arrived”, never your mail. You can turn it off.'),
-            ('AI on your terms.', 'Everything works with AI off. Your own assistant connects only if you set it up, and AI never sends. On iPhone, Siri sends only after reading your message back and hearing your yes.'),
-            ('Your data, your account.', 'MarginMail’s own data is kept, encrypted, in your Google or Microsoft account. Your mail stays with your provider.')],
+    points=[('No analytics.', 'Nothing in the app reports back. This site has no cookies and counts visits anonymously.'),
+            ('Trackers kept out.', 'Remote images are off by default, and tracking pixels get stripped either way.'),
+            ('No read receipts.', 'We never add them to mail you send.'),
+            ('Our one server never sees your mail.', 'It sends instant alerts to your iPhone and only knows that something arrived. You can turn it off.'),
+            ('AI on your terms.', 'It all works with AI off, and AI never sends. Siri on iPhone sends only after reading your message back and hearing you say yes.'),
+            ('Your data, your account.', 'Your notes and marks sync encrypted through your own Google or Microsoft account.')],
     note='pixels stay out')
 
 # Price section removed Dec 2 (Ben: "Let's leave price off until we are officially going live."). Price is held until launch.
 
 CTA = dict(h='Join the MarginMail beta.',
-           body='We’re letting people in a few at a time, on Mac and iPhone, so we can listen closely.')
+           body='We’re letting people in a few at a time, on Mac and iPhone, so we can talk to each of you.')
 
 FAQ = [
- ('What is MarginMail?', 'MarginMail is an email and calendar app for Mac, iPhone and iPad, for Google and Microsoft accounts. It keeps margins around your mail: what you owe, what you’re waiting on and what’s coming up, each with a person and a day. It works fully with AI off, and the AI you already use can connect to it on your Mac. AI never sends email.'),
- ('What are Margins?', 'Margins is where MarginMail keeps track of the work in your mail. When someone asks you for something, or you promise something, the sentence is underlined; one click marks it. Marks gather under You owe, Waiting on and Coming up, and close themselves when the reply, the file or the yes arrives. Margins is in beta now.'),
- ('Does MarginMail have its own AI?', 'MarginMail doesn’t try to be your AI. Rules find asks, promises and dates with AI off, and Apple Intelligence takes a second look on your device. If you use an assistant such as Claude or ChatGPT, it can connect to MarginMail over MCP on your Mac to read your marks, meetings and people and add summaries, notes and marks. You see each change, with Undo.'),
- ('Can MarginMail’s AI send emails for me?', 'No. Your assistant can read and add notes, marks and summaries, but it can’t send, delete or set up rules. Only you send mail. The one exception is Siri on iPhone, which sends a message you asked for only after reading it back and hearing your yes.'),
- ('Is there a MarginMail app for iPhone?', 'Yes. MarginMail for iPhone, iPhone Duo and iPad is in beta alongside the Mac app. On iPhone, Now puts your next meeting first, with what you owe the people in it.'),
- ('How much does MarginMail cost?', 'MarginMail is free during the beta. We’ll share pricing before the beta ends, well before anything changes for you.'),
- ('Does MarginMail store my emails on its servers?', 'No. MarginMail connects to Google or Microsoft straight from your devices, so your mail stays with you and your provider. The one server we run sends instant alerts to your iPhone; it only hears that something new arrived, never your mail, and you can turn it off. MarginMail’s own data syncs encrypted in your Google or Microsoft account, so only your devices can read it.'),
- ('Is there a native Gmail app for Mac?', 'Google doesn’t make a Gmail app for the Mac; Gmail runs in a browser. MarginMail is a native Mac app built on the Gmail API, so your Gmail and Google Workspace accounts get real Mac windows, notifications and keyboard shortcuts, with your calendar and the people you write to in the same window. It works with Microsoft 365 and Outlook.com accounts too.'),
- ('Does MarginMail work with Outlook and Microsoft 365?', 'Yes. Choose Continue with Microsoft to add a Microsoft 365 work or school account, or a personal Outlook.com, Hotmail or Live account. Mail, calendar, contacts and attachments come straight from Microsoft, and Microsoft accounts work on their own or beside your Google accounts in one inbox.'),
- ('Can I see my email and calendar in one window?', 'Yes. Split view shows your inbox, the message and today’s calendar side by side. Answer invites with A, M or D and their email files itself. Find a time shows both calendars when the other person’s is shared with you, and places a hold when you pick.'),
- ('Does MarginMail use read receipts or tracking pixels?', 'No. MarginMail never adds read receipts or open tracking to the mail you send. It blocks remote images by default and strips hidden tracking pixels from mail you receive.'),
- ('What’s ready now, and what’s in beta?', 'Ready in the beta builds: mail and calendar for Google and Microsoft accounts, Split view, invites with A, M or D, Find a time, People and Companies, Introductions, Done, and the iPhone, iPhone Duo and iPad apps. Being built in the beta now: Margins (marks, You owe, Waiting on, Coming up, meeting prep and Now on iPhone) and agents adding to it over MCP. Pictures of Margins on this page are from the design, labeled in beta.'),
- ('What do I need to run MarginMail?', 'A Mac with macOS 26 or later, and an iPhone or iPad with iOS 26 or later for the mobile app. Apple Intelligence features need a device where it’s available and turned on. Everything else works without it.'),
- ('Is MarginMail the same as the Margin app for iPhone?', 'No. MarginMail is our own email and calendar app, built for Google and Microsoft accounts. It isn’t affiliated with other apps named Margin. Everything about MarginMail is on marginmail.ai.'),
- ('How do I join the beta?', 'Join the list on this page and we’ll email you when your invite is ready. We’re letting people in a few at a time so we can listen closely. Your email address is all we ask for, and the only email we’ll send is your invite.'),
+ ('What is MarginMail?', 'An email and calendar app for Mac, iPhone and iPad, for Google and Microsoft accounts. It keeps track of what you owe people and what you’re waiting on, right next to your mail. It works with AI off, your own AI can connect to it, and AI never sends.'),
+ ('What are Margins?', 'When someone asks you for something, or you promise something, MarginMail underlines it. Click and it’s marked. Marks show up in Margins under You owe, Waiting on or Coming up, and come off when the reply or the file arrives. Margins is in beta now.'),
+ ('Does MarginMail have its own AI?', 'No, and that’s on purpose. Rules spot asks and dates with AI off, and Apple Intelligence double-checks on your device. If you use Claude, ChatGPT or another agent, it can connect over MCP on your Mac, read your marks and meetings, and add summaries and notes. You can undo anything it adds.'),
+ ('Can MarginMail’s AI send emails for me?', 'No. Your agent can add notes, marks and summaries, but it can’t send, delete or make rules. The one exception is Siri on iPhone, which sends a message you asked for only after reading it back and hearing you say yes.'),
+ ('Is there a MarginMail app for iPhone?', 'Yes. The iPhone, iPhone Duo and iPad apps are in beta along with the Mac app. On iPhone, Now shows your next meeting first, with what you owe the people in it.'),
+ ('How much does MarginMail cost?', 'It’s free during the beta. We’ll share pricing before the beta ends, well before anything changes for you.'),
+ ('Does MarginMail store my emails on its servers?', 'No. Your devices talk to Google or Microsoft directly. The one server we run sends instant alerts to your iPhone. It only knows that something arrived, never what, and you can turn it off. Your notes and marks sync encrypted through your own Google or Microsoft account.'),
+ ('Is there a native Gmail app for Mac?', 'Google doesn’t make one; Gmail runs in a browser. MarginMail is a native Mac app built on the Gmail API, with real Mac windows and notifications, and your calendar in the same window. It does Microsoft 365 and Outlook.com too.'),
+ ('Does MarginMail work with Outlook and Microsoft 365?', 'Yes. Choose Continue with Microsoft for a work or school account, or a personal Outlook.com, Hotmail or Live account. It works on its own or next to your Google accounts in one inbox.'),
+ ('Can I see my email and calendar in one window?', 'Yes. Split view puts your inbox, the message and today’s calendar side by side, so you can answer an invite without leaving the thread. Find a time shows when you’re both free if the other person shares their calendar.'),
+ ('Does MarginMail use read receipts or tracking pixels?', 'No. It never adds read receipts to what you send, and it blocks remote images and strips tracking pixels in what you get.'),
+ ('What’s ready now, and what’s in beta?', 'Ready in the beta builds: mail and calendar for Google and Microsoft, Split view, invites answered in place, Find a time, People, Files, Introductions, Done, and the iPhone, iPhone Duo and iPad apps. Still being built: Margins (marks, You owe, Waiting on, Coming up, meeting prep, Now on iPhone) and agents writing back over MCP. The Margins pictures here come from the design and are labeled in beta.'),
+ ('What do I need to run MarginMail?', 'A Mac on macOS 26 or later, and an iPhone or iPad on iOS 26 or later. Apple Intelligence features need a device that has it turned on. Everything else works without it.'),
+ ('Is MarginMail the same as the Margin app for iPhone?', 'No. MarginMail is our own email and calendar app, and it isn’t related to other apps called Margin.'),
+ ('How do I join the beta?', 'Put your email in above and we’ll write when your invite is ready. We’re letting people in a few at a time. Your invite is the only email we’ll send.'),
 ]
 
 TOUR = dict(  # Oct 17: the hero product tour, A/B hero `tour` (chapter labels under the window). Off since Nov 30; the old UI.
@@ -137,5 +161,5 @@ VIDEO_CHAPTERS = [
     ('Join the beta', 30),
 ]
 
-FOOT_LINE = 'Your inbox, with room to think. Mail and calendar for Mac and iPhone, for Google and Microsoft accounts.'
+FOOT_LINE = 'Your inbox, with room to think. Mail and calendar for Mac and iPhone.'
 FOOT_SMALL = 'Made with love for the Mac and iPhone. This site sets no cookies and doesn’t track you. We count visits anonymously on our own server, with no ads or third parties, and we honor Do Not Track. · © 2026 MarginMail™'

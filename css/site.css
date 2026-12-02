@@ -19,10 +19,11 @@
   --cl:calc(var(--rule-x) + 40px);
   --cw:min(1140px,calc(100vw - var(--cl) - 80px));
   --navh:76px;
+  --s-sec:112px;--s-half:56px;--s-blk:72px; /* one spacing scale: section top/bottom, a section that continues the one above, article blocks */
   color-scheme:light;
 }
-@media (max-width:1199px){:root{--rule-x:28px;--cl:56px;--cw:calc(100vw - 112px)}}
-@media (max-width:767px){:root{--rule-x:0px;--cl:16px;--cw:calc(100vw - 32px);--navh:60px}}
+@media (max-width:1199px){:root{--rule-x:28px;--cl:56px;--cw:calc(100vw - 112px);--s-sec:96px;--s-half:48px}}
+@media (max-width:767px){:root{--rule-x:0px;--cl:16px;--cw:calc(100vw - 32px);--navh:60px;--s-sec:64px;--s-half:32px;--s-blk:52px}}
 
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--navh) + 16px);overflow-x:clip}
@@ -47,9 +48,9 @@ code{font:.92em/1 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--s
 @media (max-width:1199px){.mrule{display:none}}
 .in{position:relative;z-index:2;margin-left:var(--cl);width:var(--cw)}
 .sec{position:relative}
-.sec>.in{padding:116px 0}
+.sec>.in{padding:var(--s-sec) 0}
 .alt{background:rgba(218,203,186,.25)} /* = Sand over Warm white, but lets the sky show through */
-@media (max-width:767px){.sec>.in{padding:64px 0}}
+
 
 /* ---- Type ---- */
 .serif{font-family:var(--serif);font-optical-sizing:auto}
@@ -167,7 +168,7 @@ code{font:.92em/1 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--s
 @media (max-width:767px){.bracket{left:-14px}}
 
 /* ---- Hero ---- */
-.hero>.in{padding:86px 0 40px}
+.hero>.in{padding:86px 0 var(--s-half)}
 .hero-sun{position:absolute;left:58.8%;top:40px;width:41.2%;max-width:470px;height:auto;overflow:visible}
 .h1wrap{position:relative;max-width:640px}
 .hero-sun-m{position:absolute;right:-8px;top:8px;width:220px;height:80px;overflow:visible}
@@ -192,7 +193,7 @@ code{font:.92em/1 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--s
 }
 @media (min-width:1200px){.hero-up{display:none}[data-ab-v]:not([data-ab-v=A]) .hero .h1{max-width:590px}}  /* a variant's headline stays clear of the margin note at left:608px; A is untouched */
 @media (max-width:767px){
-  .hero>.in{padding:100px 0 56px}
+  .hero>.in{padding:100px 0 var(--s-half)}
   .hero .lbl{margin-bottom:16px!important}
   .hero-note{font-size:24px;margin-top:22px}
   .hero .lead{margin-top:10px}
@@ -203,9 +204,9 @@ code{font:.92em/1 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--s
 }
 
 /* ---- What is Margin ---- */
-.whatis>.in{padding:40px 0 0}
+.whatis>.in{padding:var(--s-half) 0 var(--s-sec)}
 .whatis .lead{max-width:780px;margin-top:12px;font-size:21px;line-height:33px}
-@media (max-width:767px){.whatis>.in{padding:8px 0}.whatis .lead{font-size:17px;line-height:26px}}
+@media (max-width:767px){.whatis .lead{font-size:17px;line-height:26px}}
 
 /* ---- Manifesto ---- */
 .manifesto-text{position:relative;max-width:800px;margin-top:18px;font:400 30px/46px var(--serif);letter-spacing:-.005em;color:var(--ink)}
@@ -263,7 +264,7 @@ code{font:.92em/1 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--s
 .decided dt{width:84px;flex:none;font-size:12.5px;font-weight:600;color:var(--graphite)}
 .decided dd{margin:0;font:400 16px/22px var(--serif)}
 .privline{margin-top:16px;font-size:14px;line-height:21px;color:var(--graphite);max-width:460px}
-.details>.in{padding:72px 0 76px}
+.details>.in{padding:var(--s-sec) 0}
 .dgrid{display:grid;grid-template-columns:repeat(3,1fr);column-gap:48px;row-gap:44px;margin-top:28px}
 .dgrid h3{font:600 17px/24px var(--sans);margin-top:14px}
 .dgrid p{font-size:16px;line-height:25px;color:var(--graphite);margin-top:4px}
@@ -306,25 +307,25 @@ code{font:.92em/1 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--s
 .plane{opacity:0}
 .joy-scene.fly .plane{animation:fly 2600ms cubic-bezier(.35,.1,.3,1) forwards}
 @keyframes fly{0%{opacity:0;transform:translate(0,0) rotate(-8deg)}10%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(var(--fx),var(--fy)) rotate(4deg)}}
-.cta>.in{padding:120px 0 128px;text-align:center}
+.cta>.in{padding:var(--s-sec) 0;text-align:center}
 .cta .h2{font-size:clamp(36px,2.2vw + 24px,56px);line-height:1.08;margin:0}
 .cta .lead{max-width:560px;margin:20px auto 0}
 .cta .joinbox{margin:34px auto 0}
-@media (max-width:767px){.cta>.in{padding:72px 0 80px}}
-.faq>.in{padding:110px 0}
+
+.faq>.in{padding:var(--s-sec) 0}
 .qa{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;margin-top:44px}
 .qa>div{border-top:1px solid var(--rule);padding:22px 0 26px}
 .qa h3{font:600 17px/24px var(--sans);margin-bottom:8px}
 .qa p{font-size:15.5px;line-height:24px;color:var(--graphite)}
 @media (max-width:1023px){.qa{grid-template-columns:1fr}}
-@media (max-width:767px){.faq>.in{padding:64px 0}.qa{margin-top:28px}.qa>div{padding:16px 0}.qa p{font-size:15px;line-height:23px}}
+@media (max-width:767px){.qa{margin-top:28px}.qa>div{padding:16px 0}.qa p{font-size:15px;line-height:23px}}
 
 
 /* ---- Dec 2026 redesign: "Your inbox, with room to think" ---- */
 @media (min-width:1200px){.hero .hero-note{left:676px;top:58px;width:300px}}
 .row.top>.col:last-child{padding-top:24px}
 .beta-tag{position:absolute;left:0;top:-34px;z-index:3;display:inline-block;padding:4px 9px;border-radius:7px;background:var(--sand);color:var(--clayink);font:600 12px/16px var(--sans);letter-spacing:.06em;text-transform:uppercase;line-height:16px}
-.hero-shot{position:relative;margin:96px 0 0}
+.hero-shot{position:relative;margin:0}
 .hero-mac{position:relative}
 .hero-img{display:block;width:100%;border-radius:14px;box-shadow:0 0 0 1px rgba(60,40,20,.10),0 2px 6px rgba(60,40,20,.06),0 30px 70px -20px rgba(60,40,20,.28)}
 .hero-phone{position:absolute;right:-36px;bottom:-56px;width:21%;max-width:250px}
@@ -332,9 +333,8 @@ code{font:.92em/1 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--s
 .hero-phone-img{display:block;width:100%;border-radius:13.3%/6.3%}  /* the board's 56 px bezel radius on a 422 x 894 frame */
 @media (max-width:1199px){.hero-phone{right:-10px;bottom:-36px;width:24%}}
 @media (max-width:767px){
-  .hero-shot{margin-top:64px;text-align:center}
+  .fpanel.on .hero-mac,.fpanel:first-child .hero-mac{text-align:center}
   .hero-img{width:auto;max-width:min(300px,100%);margin:0 auto;border-radius:13.3%/6.3%;box-shadow:0 18px 36px -14px rgba(60,40,20,.35)}
-  .hero-mac .beta-tag{left:50%;transform:translateX(-50%);white-space:nowrap}
 }
 .wide-shot{position:relative;margin:84px 0 0;max-width:1000px}
 .side-shot{position:relative;margin:56px 0 0}
@@ -349,6 +349,8 @@ dl.can{margin:30px 0 0}
 dl.can>div{display:flex;gap:16px;padding:12px 0;border-top:1px solid var(--rule)}
 dl.can dt{width:64px;flex:none;font:600 12px/24px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--clayink)}
 dl.can dd{margin:0;font-size:16px;line-height:24px;color:var(--graphite)}
+.subline{margin-top:14px;font:italic 400 22px/30px var(--serif);color:var(--ink)}
+@media (max-width:767px){.subline{font-size:19px;line-height:27px}}
 .chatline{margin-top:28px;font:italic 400 21px/30px var(--serif);color:var(--ink);max-width:440px}
 .tiers{display:grid;grid-template-columns:repeat(3,1fr);column-gap:48px;row-gap:24px;margin:72px 0 0;padding:0;list-style:none}
 .t-k{display:flex;align-items:center;gap:8px;font:600 17px/24px var(--sans);color:var(--ink)}
@@ -371,6 +373,34 @@ dl.can dd{margin:0;font-size:16px;line-height:24px;color:var(--graphite)}
 .pitems li{display:flex;align-items:center;gap:12px;padding:7px 0;font-size:17px;line-height:26px;color:var(--ink)}
 .pitems svg.chk{width:26px;height:26px;flex:none;overflow:visible}
 @media (max-width:767px){.pricebox{padding:36px 22px 34px;border-radius:18px}}
+
+/* Feature tabs in the hero: plain words, the selected one gets the clay pen underline (no pills, no outlines). */
+.ftabs{margin-top:88px}
+.ftab-list{display:flex;gap:30px;border-bottom:1px solid var(--rule);margin-bottom:36px;overflow-x:auto;scrollbar-width:none}
+.ftab-list::-webkit-scrollbar{display:none}
+.ftab{position:relative;flex:none;display:inline-flex;align-items:baseline;gap:7px;padding:10px 0 14px;border:0;background:none;cursor:pointer;font:500 17px/24px var(--sans);color:var(--graphite);white-space:nowrap}
+.ftab:hover{color:var(--ink)}
+.ftab[aria-selected=true]{color:var(--ink)}
+.ftab-beta{font:600 10.5px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--clayink)}
+.ftab i{position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:2px;background:var(--clay);transform:scaleX(0);transform-origin:left}
+.ftab[aria-selected=true] i{transform:none}
+.ftabs.auto .ftab[aria-selected=true] i{animation:ftab-fill 7s linear both}
+@keyframes ftab-fill{from{transform:scaleX(0)}to{transform:none}}
+.ftab:focus-visible{outline:2px solid var(--clay);outline-offset:2px;border-radius:4px}
+.fpanel:focus-visible{outline:2px solid var(--clay);outline-offset:6px;border-radius:16px}
+.fpanel+.fpanel{margin-top:56px}
+.js .fpanel:not(.on){display:none}
+.js .fpanel+.fpanel{margin-top:0}
+.js .fpanel.on{animation:ftab-in 360ms ease-out both}
+@keyframes ftab-in{from{opacity:0}to{opacity:1}}
+.fp-pic{position:relative;aspect-ratio:1.6;overflow:hidden;border-radius:14px;box-shadow:0 0 0 1px rgba(60,40,20,.10),0 2px 6px rgba(60,40,20,.06),0 30px 70px -20px rgba(60,40,20,.28)}
+.fp-img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+.fp-line{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:22px;max-width:720px;font-size:17px;line-height:26px;color:var(--graphite)}
+.fpanel:first-child .fp-line{margin-top:64px}
+.fp-line .beta-tag{position:static;flex:none}
+@media (max-width:1199px){.fpanel:first-child .fp-line{margin-top:48px}}
+@media (max-width:767px){.ftabs{margin-top:56px}.ftab-list{gap:22px;margin:0 -16px 24px;padding:0 16px}.ftab{font-size:16px}.fp-pic{aspect-ratio:auto;border-radius:12px}.fp-img{height:auto}.fpanel:first-child .fp-line{margin-top:20px}.fp-line{font-size:16px;line-height:24px}}
+@media (prefers-reduced-motion:reduce){.js .fpanel.on{animation:none}.ftabs.auto .ftab[aria-selected=true] i{animation:none}}
 
 /* ---- Footer ---- */
 .foot{position:relative;z-index:2;background:var(--warm);border-top:1px solid var(--rule)}
@@ -431,7 +461,7 @@ dl.can dd{margin:0;font-size:16px;line-height:24px;color:var(--graphite)}
 @media (max-width:1023px){.art-hero{flex-direction:column;gap:32px}.art-hero .main,.art-hero .side{flex:none;max-width:560px;width:100%}}
 @media (max-width:767px){.art-top{padding:32px 0 0}.answer{padding:18px 18px}.answer p{font-size:17px;line-height:27px}}
 .prose{max-width:760px}
-.blk{padding:72px 0 0}
+.blk{padding:var(--s-blk) 0 0}
 .blk h2{font:500 clamp(26px,.9vw + 20px,32px)/1.19 var(--serif);letter-spacing:-.01em;margin:0 0 18px;text-wrap:balance}
 .blk h3{font:600 19px/27px var(--sans);margin:28px 0 8px}
 .blk p,.blk li{font-size:17px;line-height:27px;color:var(--graphite)}
@@ -439,7 +469,7 @@ dl.can dd{margin:0;font-size:16px;line-height:24px;color:var(--graphite)}
 .blk strong{color:var(--ink)}
 .blk ul,.blk ol{margin:0;padding-left:22px}
 .blk li{margin:0 0 8px;padding-left:4px}
-@media (max-width:767px){.blk{padding:52px 0 0}.blk p,.blk li{font-size:16px;line-height:25px}}
+@media (max-width:767px){.blk p,.blk li{font-size:16px;line-height:25px}}
 .tblwrap{overflow-x:auto;border-radius:16px;box-shadow:0 0 0 1px var(--rule);background:var(--paper);-webkit-overflow-scrolling:touch}
 .tblwrap:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
 table.tbl{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;font-size:15.5px;line-height:23px}
@@ -482,8 +512,8 @@ table.tbl{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;f
 .doc p+p{margin-top:14px}
 .doc ul{padding-left:22px;margin:10px 0}
 .doc li{margin-bottom:6px}
-.legal>.in{padding:56px 0 96px}
-.nf>.in{padding:110px 0 140px}
+.legal>.in{padding:var(--s-half) 0 var(--s-sec)}
+.nf>.in{padding:var(--s-sec) 0}
 .nf ul{margin:28px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:12px}
 
 /* Sun path (generated by _build/build.py logic: y = 90px - 46vh * sin(pi * progress)); x runs 8vw -> 92vw. */
