@@ -73,7 +73,7 @@ S_AGENTS = dict(lbl='Your own AI · in beta', h='A better way to work with your 
          ('Never', 'Sends, deletes or makes rules. Sending is yours.')],
     tiers=[('Rules', 'Spot asks and dates with AI off.'),
            ('Apple Intelligence', 'Double-checks on your Mac or iPhone. Your data never leaves the device.'),
-           ('Your agent', 'Connects over MCP, if you want it to.')],
+           ('Your agent', 'Connects over MCP to keep your calendar, inbox and to-dos up to date. Your context, your agent, and a better view of what’s next.')],
     note='prep, 25 min out')
 
 S_MAIL = dict(lbl='Mail and calendar', h='Scheduling shouldn’t take twelve emails and three tabs.',
