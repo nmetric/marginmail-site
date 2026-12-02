@@ -27,7 +27,7 @@ TABS = [
      'days of meetings and time offers beside Wednesday’s calendar.', None),
     ('mail', 'Mail + calendar', False, 'Setting up one meeting shouldn’t take three tabs. Your calendar sits beside your mail.',
      'marginmail-mac-email-calendar-split-view',
-     'MarginMail on a Mac: Mail, People, Files and Calendar across the top; the inbox; Imogen Hale’s message from Kiln & Co. with her ask '
+     'MarginMail on a Mac: Mail, People, Files and Calendar across the top; the sidebar with Inbox, Margins, Later, Done and the bundles; the inbox; Imogen Hale’s message from Kiln & Co. with her ask '
      'highlighted and a note in the reply bar, “Wants 30 min next week on scope”, with Find a time; today’s calendar on the right.', None),
     ('people', 'People', False, 'Who is this again? Their page has your last threads and what’s still open between you.',
      'marginmail-people-person-page',
@@ -97,7 +97,16 @@ S_PRIV = dict(lbl='Privacy', h='Your email is nobody else’s business.',
             ('Your data, your account.', 'Your notes and marks sync encrypted through your own Google or Microsoft account.')],
     note='pixels stay out')
 
-# Price section removed Dec 2 (Ben: "Let's leave price off until we are officially going live."). Price is held until launch.
+# No price is shown until launch (Ben, Dec 2). The section asks instead: an anonymous slider survey (POST /price on our own
+# endpoint, waitlist/server.py), JS only, sent only on an explicit click, once per browser (localStorage flag, no cookie).
+S_PRICE = dict(lbl='Price', h='Every feature, one price. No tiers, no nags, no upsells.',
+    body='We haven’t set the price yet, and we’d rather ask than guess.',
+    ask='Tell us what you’d pay.',
+    hint='Slide to what a year of MarginMail is worth to you.',
+    per_year='per year', per_month='per month', send='Send', thanks='Thanks, that helps.',
+    dnt='Thanks. Your browser asks sites not to track it, so we didn’t record your answer.',
+    fine='Anonymous: we keep the amount and the day, nothing about you.',
+    note='no wrong answers')
 
 CTA = dict(h='Join the MarginMail beta.',
            body='We’re letting people in a few at a time, on Mac and iPhone, so we can talk to each of you.')

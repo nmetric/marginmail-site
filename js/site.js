@@ -556,4 +556,53 @@
     }
     select(0, false);
   });
+
+  /* ---- Price survey: anonymous, explicit Send only, once per browser (localStorage flag, no cookie). Honors DNT/GPC. ---- */
+  (function () {
+    var f = doc.getElementById('price-survey');
+    if (!f) return;
+    var KEY = 'mm-price-sent', done = f.querySelector('.ps-done');
+    var sent = false;
+    try { sent = localStorage.getItem(KEY) === '1'; } catch (e) {}
+    f.hidden = false;
+    function finish(msg) { f.classList.add('sent'); done.textContent = msg; done.hidden = false; }
+    if (sent) { finish(done.getAttribute('data-thanks')); return; }
+    var range = f.querySelector('.ps-range'), out = f.querySelector('.ps-out'), btn = f.querySelector('button[type=submit]');
+    var big = f.querySelector('.ps-big'), small = f.querySelector('.ps-small'), per = 'year', touched = false;
+    var pers = Array.prototype.slice.call(f.querySelectorAll('[data-per]'));
+    function money(n) { return '$' + (n % 1 ? n.toFixed(2) : String(n)); }
+    function show() {
+      if (!touched) return;
+      var y = +range.value, m = Math.round(y / 12 * 100) / 100;
+      big.textContent = per === 'year' ? money(y) + ' a year' : money(m) + ' a month';
+      small.textContent = per === 'year' ? 'about ' + money(m) + ' a month' : money(y) + ' a year';
+      range.setAttribute('aria-valuetext', money(y) + ' a year, ' + money(m) + ' a month');
+    }
+    function touch() { if (!touched) { touched = true; range.classList.remove('unset'); out.classList.add('set'); btn.disabled = false; } show(); }
+    range.addEventListener('input', touch);
+    range.addEventListener('change', touch);
+    pers.forEach(function (b) {
+      b.addEventListener('click', function () {
+        per = b.getAttribute('data-per');
+        pers.forEach(function (o) { o.setAttribute('aria-checked', o === b ? 'true' : 'false'); });
+        show();
+      });
+    });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!touched || btn.disabled) return;
+      btn.disabled = true;
+      var n = navigator, q = new URLSearchParams(location.search);
+      var optedOut = n.doNotTrack == '1' || n.globalPrivacyControl;
+      if (!optedOut && !window.__abPreview) {
+        try {
+          fetch(f.getAttribute('data-endpoint'), { method: 'POST', mode: 'cors', keepalive: true, headers: { 'Content-Type': 'text/plain' },
+            body: JSON.stringify({ a: String(range.value), ps: per, x: window.__ab || '', t: q.has('mmtest') ? '1' : '' }) }).catch(function () {});
+        } catch (err) {}
+      }
+      try { localStorage.setItem(KEY, '1'); } catch (err) {}
+      finish(done.getAttribute(optedOut ? 'data-dnt' : 'data-thanks'));
+      done.focus();
+    });
+  })();
 })();

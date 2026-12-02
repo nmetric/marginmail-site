@@ -63,6 +63,10 @@ Plenty of mail apps run your mail through their own servers. MarginMail talks to
 - AI on your terms.: It all works with AI off, and AI never sends. Siri on iPhone sends only after reading your message back and hearing you say yes.
 - Your data, your account.: Your notes and marks sync encrypted through your own Google or Microsoft account.
 
+### Price: Every feature, one price. No tiers, no nags, no upsells.
+
+We haven’t set the price yet, and we’d rather ask than guess.
+
 ### Video: MarginMail in two minutes (https://marginmail.ai/tour/)
 
 A two-minute tour of MarginMail, a native Mac email app for Gmail: notes in the reply bar, live words that find a time as you type, invites you answer with one key, the Margins stack and a page for everyone you write to. Length 2:03. Captions: https://marginmail.ai/video/marginmail-tour.en.vtt

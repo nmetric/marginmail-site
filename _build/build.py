@@ -124,12 +124,12 @@ def build_images():
     image('marginmail-margins-now-iphone', 'margins-now-iphone-beta.png', [422, 844], q=74)  # LCP on phones
     image('marginmail-margins-marks-reader', 'margins-reader-beta.png', [720, 1000, 1440], q=72)
     image('marginmail-margins-meeting-prep', 'margins-meeting-prep-beta.png', [720, 1140, 1710], q=70)
-    image('marginmail-mac-email-calendar-split-view', 'mac-split-2026-11.png', [900, 1350, 1800], q={900: 70, 1350: 64, 1800: 56})
-    image('marginmail-people-person-page', 'people-person-2026-11.png', [900, 1350, 1800], q={900: 72, 1350: 64, 1800: 56})
-    image('marginmail-files-view', 'files-page-2026-11.png', [900, 1350, 1800], q={900: 72, 1350: 64, 1800: 56})
+    image('marginmail-mac-email-calendar-split-view', 'mac-split-2026-12.png', [900, 1350, 1800], q={900: 70, 1350: 64, 1800: 56})
+    image('marginmail-people-person-page', 'people-person-2026-12.png', [900, 1350, 1800], q={900: 72, 1350: 64, 1800: 56})
+    image('marginmail-files-view', 'files-page-2026-12.png', [900, 1350, 1800], q={900: 72, 1350: 64, 1800: 56})
     image('marginmail-iphone-inbox', 'iphone-inbox-2026-12.png', [330, 660], q=74)
     # The comparison and guide pages' side picture: the message and its reply-bar note, cropped from the current split render.
-    image('margin-message-reply-bar-note', 'mac-split-2026-11.png', [420, 716, 1074, 1368], crop=(850, 110, 1400, 1754), q={420: 72, 716: 72, 1074: 66, 1368: 58})
+    image('margin-message-reply-bar-note', 'mac-split-2026-12.png', [420, 716, 1040], crop=(1190, 110, 1060, 1754), q={420: 72, 716: 72, 1040: 66})
 
 
 # =============================================================== shared chrome
@@ -563,7 +563,7 @@ def home():
 
     # ---- Pillar 3: calm, familiar mail and calendar (shipped; real renders)
     d = C.S_MAIL
-    split_alt = ('MarginMail on a Mac: Mail, People, Files and Calendar across the top; the inbox; Imogen Hale’s message from Kiln & Co. '
+    split_alt = ('MarginMail on a Mac: Mail, People, Files and Calendar across the top; the sidebar with Inbox, Margins, Later, Done and the bundles; the inbox; Imogen Hale’s message from Kiln & Co. '
                  'with her ask, “Could we find 30 minutes next week to talk through scope?”, highlighted and a note in the reply bar, '
                  '“Wants 30 min next week on scope”, with Find a time; today’s calendar on the right.')
     iphone_alt = 'MarginMail’s inbox on iPhone, grouped by Today, Yesterday, This week and Earlier.'
@@ -590,14 +590,32 @@ def home():
     P.append('<section class="sec" id="privacy"><div class="in">' + sec_head(d, 700) +
              f'<div class="pgrid" data-seen>{points}</div></div></section>')
 
+    # ---- Price: no number shown until launch; an anonymous "what would you pay" survey (JS only, explicit Send)
+    d = C.S_PRICE
+    survey = (f'<form class="survey" id="price-survey" hidden data-endpoint="{HIT_URL.rsplit("/", 1)[0]}/price" novalidate>'
+              f'<p class="ps-ask" id="ps-ask">{d["ask"]}</p>'
+              f'<div class="ps-per" role="radiogroup" aria-label="Show the amount">'
+              f'<button type="button" role="radio" aria-checked="true" data-per="year">{d["per_year"]}</button>'
+              f'<button type="button" role="radio" aria-checked="false" data-per="month">{d["per_month"]}</button></div>'
+              f'<p class="ps-out" aria-live="polite"><span class="ps-big"></span><span class="ps-small"></span><span class="ps-hint">{d["hint"]}</span></p>'
+              f'<label class="vh" for="sv-amount">What you’d pay for a year, in US dollars</label>'
+              f'<input class="ps-range unset" id="sv-amount" type="range" min="0" max="150" step="5" value="75" aria-valuetext="not set">'
+              f'<div class="ps-scale" aria-hidden="true"><span>$0</span><span>$150 a year</span></div>'
+              f'<div class="ps-row"><button class="btn" type="submit" disabled>{d["send"]}</button><p class="ps-fine">{LOCK}{d["fine"]}</p></div>'
+              f'<p class="ps-done" hidden data-thanks="{esc(d["thanks"])}" data-dnt="{esc(d["dnt"])}" tabindex="-1"></p></form>')
+    P.append('<section class="sec alt" id="price"><div class="in"><div class="pricebox" data-seen>'
+             f'<p class="lbl">{d["lbl"]}</p><h2 class="h2">{d["h"]}</h2><p class="lead">{d["body"]}</p>{survey}'
+             + note(d['note'], 'right:28px;top:30px;text-align:right;transform-origin:right top', rot=-4, delay=1600)
+             + '</div></div></section>')
+
     # ---- Second CTA
-    P.append('<section class="sec alt cta"><div class="in center">'
+    P.append('<section class="sec cta"><div class="in center">'
              f'<h2 class="h2" data-seen>{esc(C.CTA["h"].rsplit(" ", 1)[0])} <span class="ul">{esc(C.CTA["h"].rsplit(" ", 1)[1])}{underline_svg(70, sw=3, delay=700)}</span></h2>'
              f'<p class="lead">{C.CTA["body"]}</p>' + joinform('join-end') + '</div></section>')
 
     # ---- FAQ
     qa = ''.join(f'<div><h3>{q}</h3><p>{a}</p></div>' for q, a in C.FAQ)
-    P.append(f'<section class="sec faq" id="faq"><div class="in"><p class="lbl">FAQ</p><h2 class="h2">Questions</h2><div class="qa">{qa}</div></div></section>')
+    P.append(f'<section class="sec alt faq" id="faq"><div class="in"><p class="lbl">FAQ</p><h2 class="h2">Questions</h2><div class="qa">{qa}</div></div></section>')
 
     plain = lambda s: re.sub(r'<[^>]+>', '', s)
     shot = IMG['marginmail-margins-you-owe-waiting-on']
@@ -1049,7 +1067,7 @@ def llms():
     out = [f'# MarginMail\n\n{summary}\n\n{LLMS_FACTS}']
     out.append('## Home (https://marginmail.ai/)\n')
     out.append(f'### What is MarginMail?\n\n{strip_html(C.WHAT_IS["lead"] + C.WHAT_IS["rest"])}\n')
-    for d in (C.S_MARGINS, C.S_AGENTS, C.S_MAIL, C.S_PRIV):
+    for d in (C.S_MARGINS, C.S_AGENTS, C.S_MAIL, C.S_PRIV, C.S_PRICE):
         txt = f'### {strip_html(d["lbl"])}: {strip_html(d["h"])}\n\n'
         if 'amount' in d:
             txt += f'{d["amount"]} '
