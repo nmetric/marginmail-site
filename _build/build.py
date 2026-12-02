@@ -126,10 +126,9 @@ def build_images():
     image('marginmail-mac-email-calendar-split-view', 'mac-split-2026-12.png', [900, 1350, 1800], q={900: 70, 1350: 64, 1800: 56})
     image('marginmail-people-person-page', 'people-person-2026-12.png', [900, 1350, 1800], q={900: 72, 1350: 64, 1800: 56})
     image('marginmail-files-view', 'files-page-2026-12.png', [900, 1350, 1800], q={900: 72, 1350: 64, 1800: 56})
-    image('marginmail-iphone-inbox', 'iphone-inbox-2026-12.png', [330, 660], q=74)
-    image('marginmail-iphone-now', 'iphone-now-beta.png', [330, 660], q=74)
-    image('marginmail-iphone-search', 'iphone-search-2026-12.png', [330, 660], q=74)
-    image('marginmail-duo-open-now', 'duo-open-now-beta.png', [520, 1040], q=72)
+    image('marginmail-iphone-now', 'iphone-now-beta.png', [200, 400], q=76)
+    image('marginmail-iphone-search', 'iphone-search-2026-12.png', [200, 400], q=76)
+    image('marginmail-duo-open-now', 'duo-open-now-beta.png', [620, 1240], q=72)
     # The comparison and guide pages' side picture: the message and its reply-bar note, cropped from the current split render.
     image('margin-message-reply-bar-note', 'mac-split-2026-12.png', [420, 716, 1040], crop=(1190, 110, 1060, 1754), q={420: 72, 716: 72, 1040: 66})
 
@@ -507,15 +506,15 @@ def clip_video(clip, alt, cls, w=1280, h=800):
 
 
 def duo_moment():
-    """The iPhone Duo, opened: a CSS-drawn device whose left page unfolds on the hinge when it scrolls in (css .duo).
-    The screen is one picture shown in two halves; Reduce Motion and no JS show it open."""
+    """The iPhone Duo, opened: a CSS-drawn device whose left page unfolds on the hinge when ~20% of it is in view (js adds
+    .open). The screen is one picture shown in two halves; Reduce Motion and no JS show it open."""
     d = C.DUO
     im = IMG['marginmail-duo-open-now']
-    sizes = '(min-width: 768px) 520px, calc(100vw - 56px)'
+    sizes = '(min-width: 1200px) 520px, (min-width: 768px) 50vw, 420px'
     half = lambda side, alt: (f'<div class="duo-half {side}">' + pic('marginmail-duo-open-now', None, alt, sizes, '', cls='duo-img') + '</div>')
-    return (f'<figure class="duo" data-seen><div class="duo-dev" style="aspect-ratio:{im["w"]}/{im["h"]}">'
+    return (f'<figure class="dv duo" style="--r:{im["w"] / im["h"]:.4f}"><div class="duo-dev">'
             + half('l', d['alt']) + half('r', '') + '<i class="duo-hinge" aria-hidden="true"></i></div>'
-            f'<figcaption><b>{esc(d["line"])}</b>{beta_tag("In beta")}<span>{esc(d["sub"])}</span></figcaption></figure>')
+            f'<figcaption><b>{esc(d["line"])}</b>{beta_tag("In beta")}</figcaption></figure>')
 
 
 def feature_tabs():
@@ -670,14 +669,16 @@ def home():
              + '</figure>'
              f'<div class="dgrid">{details}</div></div></section>')
 
-    # ---- The phone (Ben, Dec 2): its own short section, three screens rising in one after another
+    # ---- The phone (Ben, Dec 2): one compact panel. Heading to the left, then Now, Search and the open Duo in one row at the
+    # same height (each item's flex share is its picture's aspect ratio); one swipe row on phones.
     d = C.S_PHONE
-    phones = ''.join(f'<figure class="ph" style="--i:{i}">' + pic(k, None, alt, '(min-width: 768px) 210px, 52vw', '', cls='ph-img')
-                     + f'<figcaption><b>{esc(cap)}</b>' + (beta_tag('In beta') if beta else '') + f'<span>{esc(line)}</span></figcaption></figure>'
-                     for i, (k, cap, line, alt, beta) in enumerate(d['phones']))
-    P.append('<section class="sec" id="phone"><div class="in">'
-             f'<div class="head" data-seen style="max-width:640px"><p class="lbl">{d["lbl"]}</p><h2 class="h2">{d["h"]}</h2>'
-             f'<p class="lead">{d["body"]}</p></div><div class="phones" data-seen>{phones}</div>' + duo_moment() + '</div></section>')
+    r_ph = IMG['marginmail-iphone-now']['w'] / IMG['marginmail-iphone-now']['h']
+    phones = ''.join(f'<figure class="dv ph" style="--r:{r_ph:.4f}">' + pic(k, None, alt, '(min-width: 768px) 200px, 140px', '', cls='ph-img')
+                     + f'<figcaption><b>{esc(cap)}</b>' + (beta_tag('In beta') if beta else '') + '</figcaption></figure>'
+                     for k, cap, alt, beta in d['phones'])
+    P.append('<section class="sec" id="phone"><div class="in"><div class="phone-panel">'
+             f'<div class="head" data-seen><p class="lbl">{d["lbl"]}</p><h2 class="h2">{d["h"]}</h2>'
+             f'<p class="lead">{d["body"]}</p></div><div class="devices" data-seen>{phones}{duo_moment()}</div></div></div></section>')
 
     # ---- Pillar 4a: privacy
     d = C.S_PRIV

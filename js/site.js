@@ -714,6 +714,14 @@
       frame();
     }
 
+    // The Duo unfolds as soon as ~20% of it is in view (Ben, Dec 2: it should never sit folded).
+    doc.querySelectorAll('.duo').forEach(function (el) {
+      if (still || !hasIO) { el.classList.add('open'); return; }
+      new IntersectionObserver(function (en, obs) {
+        if (en[0].isIntersecting) { el.classList.add('open'); obs.disconnect(); }
+      }, { threshold: 0.2 }).observe(el);
+    });
+
     // 4. Let go? on the quiet item, with Undo.
     doc.querySelectorAll('.mrows li.quiet').forEach(function (li) {
       var go = li.querySelector('.letgo'), undo = li.querySelector('.letgo-undo');

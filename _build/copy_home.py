@@ -108,19 +108,17 @@ S_MAIL = dict(lbl='Mail and calendar', h='Scheduling shouldn’t take twelve ema
     note='there’s your hour')
 
 # The phone, in its own short section (Ben, Dec 2: the phone in the tab player only flickered). Three screens, rising in.
+# The phone, one compact panel (Ben, Dec 2): Now, Search and the open Duo in a row, short captions under each.
 S_PHONE = dict(lbl='iPhone and iPad · in beta', h='Away from your desk.',
     body='Margins, mail and calendar come with you. What you mark on your phone is waiting on your Mac.',
     # (image key, caption, alt, in beta?)
-    phones=[('marginmail-iphone-now', 'Now', 'Your next meeting, and what you owe the people in it.',
+    phones=[('marginmail-iphone-now', 'Now',
              'Now in MarginMail on iPhone, in beta: Offsite planning in 25 minutes, with what you owe Priya and Maya, then what’s due today.', True),
-            ('marginmail-iphone-inbox', 'Inbox', 'The inbox you know, sorted by day.',
-             'MarginMail’s inbox on iPhone, grouped by Today, Yesterday, This week and Earlier.', False),
-            ('marginmail-iphone-search', 'Search', 'Emails, files and people from one box.',
+            ('marginmail-iphone-search', 'Search',
              'Search in MarginMail on iPhone: recent searches, then people and files.', False)])
 
 # The iPhone Duo, opened (Ben, Dec 2; his line, his exclamation). The picture is the approved board's open-Duo Now (in beta).
 DUO = dict(line='Got a Duo? Unfold it and MarginMail is ready for you!',
-           sub='Now on the left, the meeting on the right.',
            alt=('MarginMail on an open iPhone Duo, in beta: Now on the left page with Offsite planning and what’s due today; '
                 'the meeting on the right with what you owe Priya, Maya and Sam.'))
 
