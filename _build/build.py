@@ -28,8 +28,8 @@ import abv  # noqa: E402
 
 SITE = 'https://marginmail.ai'
 ENDPOINT = 'https://join.marginmail.ai/join'
-BUILT = '2026-10-17'
-DEFINITION = 'MarginMail is a native Mac email app for Google and Microsoft accounts, with a calendar and a personal CRM built in.'
+BUILT = '2026-12-02'
+DEFINITION = 'MarginMail is an email and calendar app for Mac, iPhone and iPad, for Google and Microsoft accounts, with margins that keep track of what you owe, what you’re waiting on and what’s coming up.'
 FOOT_LINE = C.FOOT_LINE
 FOOT_SMALL = C.FOOT_SMALL
 _HASH = {}
@@ -118,13 +118,16 @@ def pic(desk, mob, alt, sizes_d, sizes_m, cls='', eager=False, mob_media='(max-w
 
 
 def build_images():
-    image('margin-mac-email-app-gmail-calendar', 'split.png', [1140, 1710], q={1140: 70, 1710: 58})  # LCP: every candidate <= 250 KB
-    image('margin-message-reply-bar-note', 'split-detail.png', [420, 716, 1074, 1368], q=72)
-    image('margin-calendar-week-unanswered-invites', 'calendar-week.png', [1140, 2280], q=68)
-    image('margin-needs-your-answer', 'needs-answer-detail.png', [716, 1074], q=72)
-    image('margin-request-card-highlighted-ask', 'stack-detail.png', [560, 840, 1120], q=72)
-    image('margin-person-page-crm', 'person.jpg', [720, 1440], q=70)
-    image('margin-person-page-local-time', 'person-detail.jpg', [716, 1074], crop=(0, 0, 1400, 780), q=72)
+    # Dec 2026 redesign. Margins pictures are renders of the approved boards (#2158, #2159), labeled "in beta" on the page;
+    # the Mac split and iPhone inbox are the app's fixture renders (invented names only).
+    image('marginmail-margins-you-owe-waiting-on', 'margins-view-beta.png', [1140, 1710], q={1140: 72, 1710: 62})  # LCP: each <= 250 KB
+    image('marginmail-margins-now-iphone', 'margins-now-iphone-beta.png', [422, 844], q=74)  # LCP on phones
+    image('marginmail-margins-marks-reader', 'margins-reader-beta.png', [720, 1000, 1440], q=72)
+    image('marginmail-margins-meeting-prep', 'margins-meeting-prep-beta.png', [720, 1140, 1710], q=70)
+    image('marginmail-mac-email-calendar-split-view', 'mac-split-2026-11.png', [900, 1350, 1800], q={900: 70, 1350: 64, 1800: 56})
+    image('marginmail-iphone-inbox', 'iphone-inbox-2026-12.png', [330, 660], q=74)
+    # The comparison and guide pages' side picture: the message and its reply-bar note, cropped from the current split render.
+    image('margin-message-reply-bar-note', 'mac-split-2026-11.png', [420, 716, 1074, 1368], crop=(850, 110, 1400, 1754), q={420: 72, 716: 72, 1074: 66, 1368: 58})
 
 
 # =============================================================== shared chrome
@@ -134,7 +137,7 @@ LOCK = ('<svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><rec
 ORG = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "MarginMail", "url": f"{SITE}/", "logo": f"{SITE}/logo.png",
        "email": "hello@marginmail.ai",
        "sameAs": ["https://www.youtube.com/@MarginMail", "https://www.linkedin.com/company/marginmail"],
-       "description": "MarginMail makes a native Mac email app for Google and Microsoft accounts with a calendar and personal CRM built in."}
+       "description": "MarginMail makes an email and calendar app for Mac, iPhone and iPad, for Google and Microsoft accounts."}
 WEBSITE = {"@type": "WebSite", "@id": f"{SITE}/#site", "url": f"{SITE}/", "name": "MarginMail", "publisher": {"@id": f"{SITE}/#org"}, "inLanguage": "en"}
 
 
@@ -172,10 +175,11 @@ def header(home=False):
     pre = '' if home else '/'
     return (f'<a class="skip" href="#main">Skip to content</a>'
             f'<header class="nav"><a class="brand" href="/" aria-label="MarginMail, home">{nav_lockup()}</a>'
-            f'<nav class="nav-links" aria-label="Main"><a class="tl" href="{pre}#how">How it works</a><a class="tl" href="{pre}#privacy">Privacy</a>'
-            f'<a class="tl" href="{pre}#faq">FAQ</a><a class="btn sm" href="{pre}#join">Join the beta</a>'
+            f'<nav class="nav-links" aria-label="Main"><a class="tl" href="{pre}#how">How it works</a><a class="tl" href="{pre}#agents">Your AI</a>'
+            f'<a class="tl" href="{pre}#privacy">Privacy</a><a class="tl" href="{pre}#price">Price</a><a class="tl" href="{pre}#faq">FAQ</a><a class="btn sm" href="{pre}#join">Join the beta</a>'
             f'<details class="nav-menu"><summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 7H19M3 15H19" stroke="#1D1B18" stroke-width="1.6" stroke-linecap="round"/></svg></summary>'
-            f'<ul><li><a href="{pre}#how">How it works</a></li><li><a href="{pre}#privacy">Privacy</a></li><li><a href="{pre}#faq">FAQ</a></li></ul></details></nav></header>')
+            f'<ul><li><a href="{pre}#how">How it works</a></li><li><a href="{pre}#agents">Your AI</a></li><li><a href="{pre}#privacy">Privacy</a></li>'
+            f'<li><a href="{pre}#price">Price</a></li><li><a href="{pre}#faq">FAQ</a></li></ul></details></nav></header>')
 
 
 _NAV = []
@@ -204,7 +208,7 @@ def moon():
 
 
 def footer():
-    links = [*([('Watch the tour', TOUR_PATH)] if C.VIDEO_TOUR else []), ('Compare MarginMail', '/compare/'), ('Privacy', '/privacy/'), ('Terms', '/terms/'), ('Contact', 'mailto:hello@marginmail.ai'),
+    links = [*([('Watch the tour', TOUR_PATH)] if C.VIDEO_TOUR and C.VIDEO_LINKED else []), ('Compare MarginMail', '/compare/'), ('Privacy', '/privacy/'), ('Terms', '/terms/'), ('Contact', 'mailto:hello@marginmail.ai'),
 ]
     return (f'<footer class="foot" data-seen>{moon()}<div class="in"><div><a class="brand" href="/" aria-label="MarginMail, home"><img src="{v("/img/brand/lockup-footer.svg")}" width="189" height="48" alt="MarginMail" loading="lazy"></a>'
             f'<p class="line">{FOOT_LINE}</p></div>'
@@ -271,7 +275,7 @@ BEACON = ('(function(){try{var n=navigator,l=location,q=new URLSearchParams(l.se
 
 def head(title, desc, path, og_title=None, og_desc=None, og_alt=None, ld=None, extra='', motion=(), og_image='/og/margin-og.png'):
     url = SITE + path
-    og_alt = og_alt or "MarginMail: Mail that knows what needs you. A native Mac email app for Google and Microsoft accounts, with the handwritten note 'give your inbox some margin'."
+    og_alt = og_alt or "MarginMail: Email with margins. Mail and calendar for Mac and iPhone, for Google and Microsoft accounts."
     ldj = ''
     if ld:
         ldj = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>'
@@ -424,6 +428,8 @@ def hero_config(name):
     """What a hero-swap variant's page script needs (abv.Variants.apply_script). 'tour': the product tour in the hero window."""
     if name == 'tour':
         wk = 'margin-calendar-week-unanswered-invites'
+        if wk not in IMG:  # retired with the Dec 2026 redesign: the tour shows the October interface
+            raise SystemExit("hero 'tour': re-record the product tour for today's app before testing it again")
         return {'css': v('/motion/tour.css'), 'js': v('/motion/tour.js'), 'label': C.TOUR['label'], 'replay': C.TOUR['replay'],
                 'beats': [{'id': i, 'label': lbl, 'aria': aria} for i, lbl, aria in C.TOUR['beats']],
                 'video': video_cfg(),  # None keeps the 'See MarginMail in action' button hidden (copy_home.VIDEO_TOUR)
@@ -458,291 +464,165 @@ def component(name):
     return open(os.path.join(ROOT, f'assets/motion/{name}.html'), encoding='utf-8').read().strip()
 
 
+def beta_tag(text='In beta'):
+    """A small label on pictures of features that are still being built (Margins, agents over MCP)."""
+    return f'<span class="beta-tag">{esc(text)}</span>'
+
+
+def bracket_mark():
+    """The app's own mark: a pencil bracket on a line (ADR-033). Used as the bullet for details and list rows."""
+    return ('<svg class="bmark" width="12" height="22" viewBox="0 0 12 22" aria-hidden="true"><path d="M9.5 2.5C6 2.2 4.6 3.4 4.6 6L4.4 11 4.6 16'
+            'c0 2.6 1.4 3.8 4.9 3.5" fill="none" stroke="#C2531F" stroke-width="1.8" stroke-linecap="round"/></svg>')
+
+
 def home():
     P = []
-    # ---- Hero
-    hero_sun = ('<svg class="hero-sun" data-seen viewBox="0 0 470 360" aria-hidden="true">'
+    # ---- Hero: the new message, the Margins place on the Mac (in beta), Now on iPhone beside it
+    hero_sun = ('<svg class="hero-sun d-only" data-seen viewBox="0 0 470 360" aria-hidden="true">'
                 '<defs><clipPath id="hsky"><rect width="470" height="262"/></clipPath></defs>'
                 + '<g class="rise">' + M.glow(250, 250, 210, op=.5, gid='hg', delay=500, clip='hsky') + '</g>'
                 + f'<g clip-path="url(#hsky)"><g class="rise">{M.circle(250, 286, 74, delay=600, sw=1.5)}</g></g>'
                 + M.hline(40, 440, 262, sw=1.6, delay=250, dur=1900)
                 + M.hline(150, 330, 290, sw=1.2, delay=900, dur=900, opacity=.45)
                 + M.hline(200, 290, 312, sw=1.1, delay=1300, dur=700, opacity=.3) + '</svg>')
-    hero_sun = hero_sun.replace('class="hero-sun"', 'class="hero-sun d-only"')
     hero_sun_m = ('<svg class="hero-sun-m m-only" data-seen viewBox="0 0 220 80" aria-hidden="true"><defs><clipPath id="mh"><rect width="220" height="60"/></clipPath></defs>'
                   + '<g class="rise">' + M.glow(130, 56, 70, op=.45, gid='mhg', delay=400, clip='mh') + '</g>'
                   + f'<g clip-path="url(#mh)"><g class="rise">{M.circle(130, 66, 24, delay=500, sw=1.4)}</g></g>' + M.hline(40, 214, 60, sw=1.4, delay=200, dur=1600) + '</svg>')
-    hero_arrow = svg_box(640, 200, M.arrow(600, 58, 528, 34, bend=.35, color=M.MINK, delay=1500), cls='hero-arrow')
+    hero_arrow = svg_box(640, 200, M.arrow(668, 86, 600, 104, bend=-.35, color=M.MINK, delay=1500), cls='hero-arrow')
     hero_up = svg_box(60, 46, M.arrow(30, 40, 46, 10, bend=-.3, delay=1500), cls='hero-up')
-    shot = IMG['margin-mac-email-app-gmail-calendar']
-    W = 1140
-    IH = round(W * shot['h'] / shot['w'])
-    hero_alt = ('MarginMail on a Mac: the inbox, Imogen Hale’s message from Kiln & Co. with the asked sentence, “Could we find 30 minutes '
-                'next week to talk through scope?”, highlighted, the reply bar note “Wants 30 min next week on scope”, and today’s calendar.')
-    marker = svg_box(W, IH, M.marker(.352 * W, .621 * W, .729 * IH, .019 * IH, delay=2200, op=.42), cls='ov t-up')
+    hero_alt = ('Margins in MarginMail on a Mac, in beta: You owe lists Priya Raman’s venue contract, Leo Park’s 2027 renewal pricing, '
+                'Maya Chen’s deck notes and Dana Ortiz’s vendor approval; Waiting on lists Sam Okafor, Erin Shaw and Keith Norris; '
+                'Coming up runs the next days of meetings and time offers beside Wednesday’s calendar.')
+    phone_alt = ('Now in MarginMail on iPhone, in beta: Offsite planning in 25 minutes with what you owe Priya and Maya, then what’s due today.')
+    phone = pic('marginmail-margins-now-iphone', None, phone_alt, '(min-width: 1200px) 260px, 22vw', '', cls='hero-phone-img')
     P.append('<section class="sec hero" id="top"><div class="in">' + hero_sun + hero_sun_m +
-             '<p class="lbl" style="margin-bottom:22px">Free during the beta · For Mac</p>'
+             f'<p class="lbl" style="margin-bottom:22px">{C.HERO_LBL}</p>'
              '<div class="h1wrap" data-seen><h1 class="h1" data-ab="headline">' + render_headline(C.HERO_H) + '</h1>'
              f'<p class="hero-note write" data-ab="note" style="animation-delay:1300ms">{C.HERO_NOTE}</p>{hero_arrow}{hero_up}</div>'
-             f'<p class="lead" data-ab="subhead">{C.HERO_SUB}</p><p class="price" data-ab="price"></p>' + joinform('join', facts=True) +
-             '<figure class="hero-shot" data-seen style="margin-left:0;margin-right:0"><div class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="pic">'
-             + pic('margin-mac-email-app-gmail-calendar', 'margin-message-reply-bar-note', hero_alt,
-                   '(min-width: 1200px) min(1140px, 100vw - 300px), calc(100vw - 112px)', 'calc(100vw - 32px)', eager=True)
-             + marker + '</div></div></figure>' + video_link() + '</div></section><!--ab-apply-->')
+             f'<p class="lead" data-ab="subhead">{C.HERO_SUB}</p><p class="price" data-ab="price">{C.HERO_PRICE}</p>' + joinform('join', facts=True) +
+             '<figure class="hero-shot" data-seen><div class="hero-mac">'
+             + pic('marginmail-margins-you-owe-waiting-on', 'marginmail-margins-now-iphone', hero_alt,
+                   '(min-width: 1200px) min(1140px, 100vw - 300px), calc(100vw - 112px)', 'min(300px, 100vw - 32px)', cls='hero-img', eager=True)
+             + beta_tag(C.HERO_TAG) + '</div>'
+             f'<div class="hero-phone t-up">{phone}</div></figure></div></section><!--ab-apply-->')
 
     # ---- What is MarginMail?
     wi = C.WHAT_IS
     P.append(f'<section class="sec whatis" id="how"><div class="in"><h2 class="lbl">{wi["lbl"]}</h2>'
              f'<p class="lead"><b>{wi["lead"]}</b>{wi["rest"]}</p></div></section>')
 
-    # ---- Manifesto + six cards
-    m = C.MANIFESTO
-    cards = ''
-    for i, (kind, title, line, feats, nt) in enumerate(m['cards']):
-        mark = M.card_mark(kind, 700 + i * 150).replace('width="220" height="56" viewBox', 'viewBox').replace('style="display:block;overflow:visible"', '')
-        cards += (f'<div class="card mcard">{mark}<h3>{title}</h3><p>{line}</p><p class="feats">{feats}</p>'
-                  f'<p class="hand fade" aria-hidden="true" style="animation-delay:{1300 + i * 150}ms">{nt}</p></div>')
-    bracket = ('<svg class="bracket" viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M14 0H2V100H14" fill="none" stroke="#C2531F" '
-               'stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" class="dw" style="animation-duration:700ms;animation-delay:600ms"/></svg>')
-    P.append(f'<section class="sec"><div class="in"><h2 class="lbl">{m["lbl"]}</h2>{note_m(m["note"])}'
-             f'<div class="manifesto-text" data-seen>{bracket}<p>{m["text"]}</p>'
-             + note(m['note'], 'left:-204px;top:190px;width:170px;white-space:normal', rot=-4) + '</div>'
-             f'<div class="cards" data-seen>{cards}</div></div></section>')
+    # ---- Pillar 1: Margins (in beta)
+    d = C.S_MARGINS
+    reader_alt = ('A message from Keith Norris in MarginMail, in beta: two asks are highlighted, each with a pencil bracket in the margin, '
+                  'and the Margins drawer beside the text lists “You owe Keith: churn numbers, Fri Dec 4” and “You owe Keith: renewal count, '
+                  'Mon Dec 7”, each with Done, Let go and Not this.')
+    rows = ''.join(f'<li><p class="mr-k">{k}</p><p class="mr-w">{w}</p><p class="mr-s">{s}</p></li>' for k, w, s in d['rows'])
+    P.append('<section class="sec alt" id="margins"><div class="in">' + sec_head(d, 640) +
+             '<figure class="wide-shot" data-seen>'
+             + pic('marginmail-margins-marks-reader', None, reader_alt, '(min-width: 1200px) min(1000px, 100vw - 300px), calc(100vw - 32px)', '', cls='shot')
+             + beta_tag() + note(d['note'], 'right:-10px;top:-44px;text-align:right;transform-origin:right top', rot=-3, delay=1600) + '</figure>'
+             f'<ul class="mrows" data-seen>{rows}</ul><p class="body after">{d["below"]}</p></div></section>')
 
-    # ---- Margins & the stack
-    d = C.S_STACK
-    bm = ('<svg width="10" height="18" viewBox="0 0 10 18" aria-hidden="true"><path d="M8 2H3V16H8" fill="none" stroke="#6F371B" '
-          'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-    chips = ''.join(f'<div class="card chip"><h3 class="lbl">{bm}{k}</h3><q>{q.strip("“”")}</q></div>' for k, q in d['chips'])
-    arrow_strip = svg_box(1000, 60, M.arrow(560, 36, 1050, 22, bend=-.06, color=M.CLAY, sw=2.6, delay=900), cls='ov d-only',
-                          extra=' style="top:100%;height:60px"')
-    P.append('<section class="sec alt"><div class="in">' + sec_head(d) +
-             f'<div class="stack-fig motion" data-seen>{component("stack")}{arrow_strip}'
-             + note(d['note'], 'right:calc(44% + 14px);top:calc(100% + 18px);text-align:right;transform-origin:right top', rot=-3) + '</div>'
-             f'<div class="chips">{chips}</div><p class="body after">{d["below"]}</p></div></section>')
+    # ---- Pillar 2: the visual layer for your own AI and tools (in beta)
+    d = C.S_AGENTS
+    prep_alt = ('Meeting prep in MarginMail’s Margins, in beta: Offsite planning in 25 minutes, with the invite, the agenda, who’s coming, '
+                'and for each person what you owe them and what you’re waiting on; the calendar event with Join sits beside it.')
+    can = ''.join(f'<div><dt>{k}</dt><dd>{v_}</dd></div>' for k, v_ in d['can'])
+    tiers = ''.join(f'<li><p class="t-k">{bracket_mark()}{k}</p><p class="t-v">{v_}</p></li>' for k, v_ in d['tiers'])
+    P.append('<section class="sec" id="agents"><div class="in"><div class="row top">'
+             f'<div class="col" style="flex:0 1 440px">{sec_head(d, 440)}<dl class="can" data-seen>{can}</dl>'
+             f'<p class="chatline">{d["chat"]}</p></div>'
+             '<div class="col" style="flex:1 1 720px"><figure class="side-shot" data-seen>'
+             + pic('marginmail-margins-meeting-prep', None, prep_alt, '(min-width: 1200px) 720px, calc(100vw - 32px)', '', cls='shot')
+             + beta_tag() + note(d['note'], 'right:4px;top:-48px;text-align:right;transform-origin:right top', rot=-3, delay=1600) + '</figure></div></div>'
+             f'<ul class="tiers" data-seen>{tiers}</ul></div></section>')
 
-    # ---- One window: Split view (Oct 17, R2). The real render, plus a play-once moment: the cursor clicks Imogen's name and
-    # her page opens over the reader; then A accepts Lena's invitation and its row leaves the list. One Clay mark (the
-    # bracket over the three panes), one margin note. Reduce Motion: the end state, still. Coordinates are the 2880 px render's.
-    d = C.S_SPLIT
-    split_alt = ('MarginMail’s Split view on a Mac: the inbox, Imogen Hale’s message from Kiln & Co. and today’s calendar side by side. '
-                 'Clicking her name opens her person page, with her local time and what she’s waiting on, and an unanswered '
-                 'invitation in the inbox is accepted with the A key and files itself.')
-    big = v(IMG['margin-mac-email-app-gmail-calendar']['srcs'][-1][2])
-    av = f"background-image:url({big})"
-    page_html = (
-        '<div class="sv-page" aria-hidden="true"><p class="sv-crumb"><span>‹</span> Kiln &amp; Co. identity <span>›</span> <b>Imogen Hale</b></p>'
-        f'<div class="sv-top"><i class="sv-av" style="{av}"></i><div><p class="sv-name">Imogen Hale</p>'
-        '<p class="sv-role">Founder, <b>Kiln &amp; Co.</b></p><p class="sv-met">Introduced by Sofia Marin · Hudson, NY</p>'
-        '<p class="sv-time"><i></i>Last contact today · 12:41 PM for Imogen</p></div>'
-        '<p class="sv-btns"><span class="k">Email</span><span>Find a time</span></p></div>'
-        '<div class="sv-cards"><div class="sv-card"><p class="sv-h">Timeline</p>'
-        '<div class="sv-li"><b>Kiln &amp; Co. identity</b><span>Today 8:49 AM</span><em>Could we find 30 minutes next week to talk through scope?</em></div>'
-        '<div class="sv-li"><b>Sofia Marin introduced you</b><span>Sun</span><em>Imogen, meet Nora. Fernhill did our boxes…</em></div>'
-        '<p class="sv-h sv-h2">Notes</p><div class="sv-li"><em>Opening a second studio in the spring.</em></div></div>'
-        '<div class="sv-side"><div class="sv-card"><p class="sv-h">Tasks</p><p class="sv-sub">Waiting on you</p>'
-        '<div class="sv-task"><i></i><div><b>30 minutes next week on scope</b><span>Re: Kiln &amp; Co. identity</span></div></div></div>'
-        '<div class="sv-card"><p class="sv-h">Contact</p><div class="sv-li"><span class="sv-k">Work email</span><b>imogen@kilnandco.com</b></div>'
-        '<div class="sv-li"><span class="sv-k">Time zone</span><b>Eastern Time · 12:41 PM for Imogen</b></div></div></div></div></div>')
-    cursor = ('<svg class="sv-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5V19.2L9.3 15.1L12.2 21.6L15 20.4L12.2 14H18.3Z" '
-              'fill="#1D1B18" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><i class="sv-click" aria-hidden="true"></i>')
-    moment = (page_html
-              + '<span class="sv-pill" aria-hidden="true">Accepted</span>'
-              + f'<div class="sv-close" aria-hidden="true"><i class="sv-row"></i><div class="sv-move"><i style="background-image:url({big})"></i></div></div>'
-              + '<div class="sv-keys" aria-hidden="true"><span class="a">A</span><span>M</span><span>D</span></div>' + cursor)
-    pts = []
-    x = 6
-    while x <= 1134:
-        pts.append((x, 4 + M.wob(x) * .5))
-        x += 12
-    brace = ('M3 22L5 6' + ''.join(f'L{M.f(px)} {M.f(py + 2)}' for px, py in pts) + 'L1135 7L1137 22')
-    bracket = (f'<svg class="sv-bracket" viewBox="0 0 1140 26" preserveAspectRatio="none" aria-hidden="true">'
-               + M._path(brace, M.CLAY, 2.6, 900, 6300).replace('<path ', '<path vector-effect="non-scaling-stroke" ') + '</svg>')
-    P.append('<section class="sec" id="one-window"><div class="in">' + sec_head(d, 660) +
-             f'<figure class="splitfig" data-seen>{bracket}'
-             + note(d['note'], 'right:4px;top:-58px;text-align:right;transform-origin:right top', rot=-3, delay=7000)
-             + '<div class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="pic sv">'
-             + pic('margin-mac-email-app-gmail-calendar', None, split_alt,
-                   '(min-width: 1200px) min(1140px, 100vw - 300px), (min-width: 768px) calc(100vw - 112px), calc(100vw - 32px)', '', cls='sv-img')
-             + moment + '</div></div></figure></div></section>')
+    # ---- Pillar 3: calm, familiar mail and calendar (shipped; real renders)
+    d = C.S_MAIL
+    split_alt = ('MarginMail on a Mac: Mail, People, Files and Calendar across the top; the inbox; Imogen Hale’s message from Kiln & Co. '
+                 'with her ask, “Could we find 30 minutes next week to talk through scope?”, highlighted and a note in the reply bar, '
+                 '“Wants 30 min next week on scope”, with Find a time; today’s calendar on the right.')
+    iphone_alt = 'MarginMail’s inbox on iPhone, grouped by Today, Yesterday, This week and Earlier.'
+    details = ''.join(f'<div><h3>{bracket_mark()}{k}</h3><p>{v_}</p></div>' for k, v_ in d['details'])
+    P.append('<section class="sec alt" id="mail"><div class="in">' + sec_head(d, 640) +
+             '<figure class="duo-shot" data-seen><div class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="pic">'
+             + pic('marginmail-mac-email-calendar-split-view', None, split_alt,
+                   '(min-width: 1200px) min(900px, 100vw - 540px), calc(100vw - 32px)', '')
+             + '</div></div><div class="duo-phone">'
+             + pic('marginmail-iphone-inbox', None, iphone_alt, '(min-width: 768px) 220px, 46vw', '', cls='phone-img')
+             + note(d['note'], 'left:8px;top:calc(100% + 18px);white-space:nowrap', rot=-3, delay=1600) + '</div></figure>'
+             f'<div class="dgrid">{details}</div></div></section>')
 
-    # ---- People & Companies
-    d = C.S_PEOPLE
-    pp = IMG['margin-person-page-crm']
-    IW = 720
-    IH = round(IW * pp['h'] / pp['w'])
-    sx, sy = .536 * IW, .222 * IH
-    people_alt = ('Ava Lindqvist’s person page in MarginMail: Head of Brand at Saltmarsh Coffee, her local time (12:41 PM), how you met, '
-                  'notes, a timeline of recent mail and meetings, and her tasks.')
-    P.append('<section class="sec alt"><div class="in"><div class="row" style="gap:20px">'
-             f'<div class="col" style="flex:0 1 400px">{sec_head(d, 390)}</div>'
-             f'<div class="col" style="flex:0 1 720px"><div style="position:relative" data-seen>'
-             + pic('margin-person-page-crm', 'margin-person-page-local-time', people_alt, '(min-width: 1024px) 720px, calc(100vw - 112px)', 'calc(100vw - 32px)', cls='shot')
-             + svg_box(IW, IH, M.star(sx + 10, sy - 2, 7, sw=2.2, delay=900) + M.arrow(.6 * IW, .14 * IH, sx + 22, sy - 8, bend=.25, delay=1400), cls='ov t-up')
-             + svg_box(1400, 780, M.star(1222, 214, 13, sw=3, delay=900), cls='ov p-only')
-             + note(d['note'], 'left:50%;top:5%', rot=-3, size=21, delay=1700) + '</div></div></div></div></section>')
-
-    # ---- Find time
-    d = C.S_TIME
-    cal_alt = ('MarginMail’s calendar beside your mail: unanswered meeting invitations are marked, and Needs your answer gathers them, '
-               'each with Accept, Maybe and Decline.')
-    # The moment: A is pressed on the dashed (unanswered) Saltmarsh walkthrough, it turns solid, and a pencil note says so.
-    accept = ('<div class="accept t-up" aria-hidden="true"><div class="ev">Saltmarsh shoot walkthrough<span>11:00 – 11:45 AM</span></div>'
-              '<div class="keycaps"><span class="a">A</span><span>M</span><span>D</span></div>'
-              + svg_box(26, 26, M.check(13, 13, .7, color=M.CLAY, sw=2.2, delay=1900), cls='chk')
-              + '<p class="hand fade" style="animation-delay:2050ms">accepted</p></div>')
-    P.append('<section class="sec"><div class="in"><div class="row">'
-             f'<div class="col">{sec_head(d, 620)}</div>'
-             f'<div class="cals t-up" data-seen>{M.two_cals(400, 24)}'
-             + note(d['note'], 'right:6px;top:-40px;text-align:right;transform-origin:right top', rot=-3, delay=2600) + '</div>'
-             f'<div class="cals p-only" data-seen>{M.two_cals(358, 22)}</div></div>'
-             '<div class="calweek" data-seen><div class="pic">' + pic('margin-calendar-week-unanswered-invites', 'margin-needs-your-answer', cal_alt,
-                                         '(min-width: 1200px) min(1140px, 100vw - 300px), calc(100vw - 112px)', 'calc(100vw - 32px)', cls='shot')
-             + accept + '</div>' + '</div></div></section>')
-
-    # ---- Live words
-    d = C.S_LIVE
-    a, b = d['sample']
-    P.append('<section class="sec alt"><div class="in"><div class="row" style="gap:40px">'
-             f'<div class="col" style="flex:0 1 440px">{sec_head(d, 440)}'
-             f'<div class="sample" data-seen aria-hidden="true"><span class="ul">{a}{underline_svg(204, sw=2.6)}</span>{b}'
-             + note(d['note'], 'left:-204px;top:8px;width:170px;white-space:normal', rot=-4) + '</div></div>'
-             f'<div class="col motion" style="flex:0 1 660px">{component("live-words")}</div></div></div></section>')
-
-    # ---- Skim it
-    d = C.S_SKIM
-    sk = IMG['margin-request-card-highlighted-ask']
-    IW = 560
-    IH = round(IW * sk['h'] / sk['w'])
-    sw = .036 * IH
-    marks = M.marker(.738 * IW, .937 * IW, .376 * IH, sw, delay=900) + M.marker(.07 * IW, .853 * IW, .421 * IH, sw, delay=1300)
-    arr = M.arrow(-40, .421 * IH + 40, .05 * IW, .421 * IH + 8, bend=-.25, delay=1600)
-    skim_alt = ('A Request card in MarginMail: Marco Reyes’s sentence, “Could you send the signed proof before Thursday so we can hold the press slot?”, '
-                'is highlighted, and Why this? explains the card.')
-    rows = [('Decided', 'Copper foil on the front only. 4,000 units on the uncoated stock.'),
-            ('Still open', 'Which press slot, if the proof is late.'),
-            ('Waiting on', 'You, for the signed proof by Thursday.')]
-    decided = ('<div class="decided" data-seen role="group" aria-label="Example: What’s been decided"><div class="top"><span class="lbl">What’s been decided</span>'
-               '<span class="src">Saltmarsh labels · 14 messages</span></div><dl>'
-               + ''.join(f'<div class="r tick" style="animation-delay:{1400 + 450 * i}ms"><dt>{x}</dt><dd>{y}</dd></div>' for i, (x, y) in enumerate(rows))
-               + '</dl></div>')
-    P.append('<section class="sec"><div class="in"><div class="row rev">'
-             f'<div class="col" style="flex:0 1 560px;position:relative">'
-             f'<div style="position:relative" data-seen>{pic("margin-request-card-highlighted-ask", None, skim_alt, "(min-width: 1024px) 560px, calc(100vw - 32px)", "", cls="shot")}'
-             + svg_box(IW, IH, marks) + svg_box(IW, IH, arr, cls='ov d-only')
-             + note(d['note'], f'left:-196px;top:{(.421 * IH + 18) / IH * 100:.1f}%;width:160px;white-space:normal', rot=-4, delay=1800) + '</div></div>'
-             f'<div class="col" style="flex:0 1 500px">{sec_head(d, 500)}{decided}</div></div></div></section>')
-
-    # ---- Write it
-    d = C.S_WRITE
-    P.append('<section class="sec alt"><div class="in"><div class="row">'
-             f'<div class="col" style="flex:0 1 500px">{sec_head(d, 500)}<p class="privline">{d["priv"]}</p></div>'
-             f'<div class="col" style="flex:0 1 560px;position:relative"><div class="motion" data-seen style="position:relative">{component("write-it")}'
-             + svg_box(560, 468, M.arrow(-36, -26, 36, 150, bend=-.32, delay=1400), cls='ov d-only')
-             + note(d['note'], 'left:-70px;top:-66px', rot=-3, delay=1700) + '</div></div></div></div></section>')
-
-    # ---- The details: six items, each led by a line icon (3 + 3)
-    dd = C.DETAILS
-    P.append(f'<section class="sec details"><div class="in"><h2 class="lbl">{dd["lbl"]}</h2><div class="dgrid">'
-             + ''.join(f'<div>{M.detail_icon(i)}<div><h3>{x}</h3><p>{y}</p></div></div>' for i, (x, y) in enumerate(dd['items'])) + '</div></div></section>')
-
-    # ---- Made for the Mac. Made for privacy.
-    d = C.S_MACPRIV
-    diag_d, _ = M.privacy_diagram(1140, 310)
-    diag_m, _ = M.privacy_diagram(358, 470, vertical=True)
-    diag_alt = ('Diagram: your Mac connects directly to your mail at Google or Microsoft, with an optional dotted line to your own Claude; a “MarginMail server” box is crossed out '
-                'because there isn’t one, and a tracking pixel bounces off before it reaches the Mac.')
-    fix = lambda s: responsive_svg(s).replace(re.search(r'aria-label="[^"]*"', s).group(0), f'aria-label="{esc(diag_alt)}"')
+    # ---- Pillar 4a: privacy
+    d = C.S_PRIV
     points = ''
     for i, (t, b) in enumerate(d['points']):
         extra = ''
-        if 'blocked' in t:
-            pre, post = t.split('blocked')
-            t = (f'{pre}<span class="circ">blocked<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'
-                 + M.loop(50, 52, 64, 78, sw=2.4, delay=900).replace('<path ', '<path vector-effect="non-scaling-stroke" ') + f'</svg></span>{post}')
-            extra = note(d['note'], 'left:120px;top:-34px', rot=-4, delay=1700)
+        if t.startswith('Trackers'):
+            t = (f'Trackers <span class="circ">kept out<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'
+                 + M.loop(50, 52, 64, 78, sw=2.4, delay=900).replace('<path ', '<path vector-effect="non-scaling-stroke" ') + '</svg></span>.')
+            extra = note(d['note'], 'left:150px;top:-34px', rot=-4, delay=1700)
         points += f'<div>{M.priv_icon(i)}<div><h3>{t}</h3><p>{b}</p></div>{extra}</div>'
-    P.append('<section class="sec alt" id="privacy"><div class="in">' + sec_head(d, 700) +
-             f'<div class="diagram" data-seen><div class="t-up">{fix(diag_d)}</div><div class="p-only" style="max-width:358px;margin:0 auto">{fix(diag_m)}</div></div>'
+    P.append('<section class="sec" id="privacy"><div class="in">' + sec_head(d, 700) +
              f'<div class="pgrid" data-seen>{points}</div></div></section>')
 
-    # ---- Moments of joy (+ the star easter egg)
-    d = C.S_JOY
-
-    def scene(w, h, rule, hy, r, gid, copy_top):
-        svg, cx = M.sunrise_scene(w, h, rule, hy, r, gid=gid)
-        svg = svg.replace(f'width="{w}" height="{h}" viewBox', 'viewBox').replace('style="position:absolute;left:0;top:0"', '')
-        # The star is a real button laid over the drawing; drop the SVG's own focus target.
-        svg = svg.replace('<g tabindex="0" class="egg" aria-label="A star. Hover or click it.">', '<g class="egg">')
-        stx, sty = cx + r * .12, hy - r * 1.6
-        btn = (f'<button class="egg-btn" type="button" style="left:{stx / w * 100:.2f}%;top:{sty / h * 100:.2f}%" '
-               f'aria-label="A star in the drawing. Press it for a small surprise."></button>'
-               f'<p class="psst" aria-hidden="true" style="left:calc({stx / w * 100:.2f}% + 26px);top:calc({sty / h * 100:.2f}% - 34px)">psst, tap the star</p>'
-               f'<p class="thanks" aria-hidden="true" style="right:6%;top:{(hy * .32) / h * 100:.1f}%">thanks for looking around</p>')
-        return (svg, btn)
-    sd, bd = scene(1140, 540, 150, 300, 66, 'jsr', 63)
-    sm, bm2 = scene(358, 400, 34, 196, 40, 'msr', 57)
-    copy = ('<div class="joy-copy fade" aria-hidden="true" style="animation-delay:2600ms"><p class="t">A clear morning</p>'
-            '<p class="s">4 done · 1 not useful · Next notes tomorrow morning</p><p class="c">Next: Saltmarsh label review at 10:00 AM</p>'
-            '<p class="b">Back to your mail <kbd>esc</kbd></p></div>')
-    joy_alt = 'An empty Margins stack: a line drawing of the sun rising over the horizon, a check mark, and the words “A clear morning.”'
-    P.append('<section class="sec"><div class="in">' + sec_head(d, 640) +
-             f'<div class="joy-scene t-up" data-seen role="group" aria-label="{esc(joy_alt)}">{sd}{copy}{bd}'
-             + note(d['note'], 'left:1.9%;top:43.7%;width:116px;white-space:normal', rot=-4, size=25, delay=3000) + '</div>'
-             f'<div class="joy-scene p-only" data-seen role="group" aria-label="{esc(joy_alt)}">{sm}{copy.replace("joy-copy", "joy-copy m")}{bm2}</div></div></section>')
+    # ---- Pillar 4b: one honest price
+    d = C.S_PRICE
+    items = ''.join(f'<li>{svg_box(26, 26, M.check(13, 13, .7, color=M.CLAY, sw=2.2, delay=900 + 250 * i), cls="chk")}{x}</li>'
+                    for i, x in enumerate(d['items']))
+    P.append('<section class="sec alt" id="price"><div class="in"><div class="pricebox" data-seen>'
+             f'<p class="lbl">{d["lbl"]}</p><h2 class="h2">{d["h"]}</h2>'
+             f'<p class="amount">{d["amount"]}</p><p class="lead">{d["body"]}</p><ul class="pitems">{items}</ul>'
+             + note(d['note'], 'right:28px;bottom:26px;text-align:right;transform-origin:right bottom', rot=-4, delay=2000)
+             + '</div></div></section>')
 
     # ---- Second CTA
-    P.append('<section class="sec alt cta"><div class="in center">'
+    P.append('<section class="sec cta"><div class="in center">'
              f'<h2 class="h2" data-seen>{esc(C.CTA["h"].rsplit(" ", 1)[0])} <span class="ul">{esc(C.CTA["h"].rsplit(" ", 1)[1])}{underline_svg(70, sw=3, delay=700)}</span></h2>'
              f'<p class="lead">{C.CTA["body"]}</p>' + joinform('join-end') + '</div></section>')
 
     # ---- FAQ
     qa = ''.join(f'<div><h3>{q}</h3><p>{a}</p></div>' for q, a in C.FAQ)
-    P.append(f'<section class="sec faq" id="faq"><div class="in"><p class="lbl">FAQ</p><h2 class="h2">Questions</h2><div class="qa">{qa}</div></div></section>')
+    P.append(f'<section class="sec alt faq" id="faq"><div class="in"><p class="lbl">FAQ</p><h2 class="h2">Questions</h2><div class="qa">{qa}</div></div></section>')
 
     plain = lambda s: re.sub(r'<[^>]+>', '', s)
+    shot = IMG['marginmail-margins-you-owe-waiting-on']
     ld = {"@context": "https://schema.org", "@graph": [
         ORG, WEBSITE,
         {"@type": "SoftwareApplication", "@id": f"{SITE}/#app", "name": "MarginMail", "alternateName": "Margin Mail",
-         "applicationCategory": "BusinessApplication", "applicationSubCategory": "Email client", "operatingSystem": "macOS 26 or later",
+         "applicationCategory": "BusinessApplication", "applicationSubCategory": "Email client", "operatingSystem": "macOS 26 or later, iOS 26 or later",
          "url": f"{SITE}/", "image": f"{SITE}/og/margin-og.png",
-         "description": DEFINITION + ' It notes what needs you, helps you find meeting times as you type, and gives everyone you write to a page. '
-                        'Its optional AI uses Apple Intelligence on your Mac or your own Claude when you click. There’s no MarginMail server, and the AI never sends email.',
+         "description": DEFINITION + ' It works fully with AI off; the assistant you already use can connect over MCP on your Mac to read and update '
+                        'those margins. There’s no MarginMail server for your mail, no analytics, and AI never sends email.',
          "publisher": {"@id": f"{SITE}/#org"},
-         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free during the beta", "availability": "https://schema.org/PreOrder"},
-         "featureList": ["Follow-up, meeting and request notes in the reply bar",
-                         "The Margins stack: drag right for Done, left for the back of the stack, with Why this? on every card",
-                         "Live words: dates, people, files and promises become actions as you type",
-                         "Find a time with both calendars side by side; holds placed when you pick",
-                         "Calendar built in: accept, maybe or decline invites with A, M or D",
-                         "Split view: inbox, message, calendar and the person's page in one window",
-                         "People and Companies: a private personal CRM with a page for everyone you write to, local time, and tasks that close themselves",
-                         "Write it: drafts from your notes with your own Claude, on click; never sends",
-                         "What's been decided: summaries of long threads",
-                         "Request notes found on-device with Apple Intelligence",
-                         "Gmail, Google Workspace, Microsoft 365 and Outlook.com accounts in one unified inbox",
-                         "Settings, notes and snoozes synced between your Macs, encrypted so only your own devices can read them",
-                         "Menu bar agenda with Join",
-                         "No MarginMail server, no analytics, no read receipts"]},
-        {"@type": "WebPage", "@id": f"{SITE}/#webpage", "url": f"{SITE}/", "name": "MarginMail: Mail that knows what needs you · Gmail and Outlook for Mac",
+         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD",
+                    "description": "Free during the beta; then $49 a year or $4.99 a month, one price for Mac and iPhone", "availability": "https://schema.org/PreOrder"},
+         "featureList": ["Margins (in beta): asks, promises and dates marked in your mail, under You owe, Waiting on and Coming up, closed when the reply or file arrives",
+                         "Meeting prep (in beta): the invite, everyone in it and what's owed either way",
+                         "Your own AI over MCP on your Mac (in beta): reads marks, meetings and people, adds summaries, notes and marks; never sends",
+                         "Split view: inbox, message and today's calendar in one window",
+                         "Calendar built in: accept, maybe or decline invites with A, M or D; Find a time with holds",
+                         "People and Companies: a page for everyone you write to, with local time and tasks that close themselves",
+                         "Introductions: first-time senders wait for Welcome or Not for me",
+                         "Gmail, Google Workspace, Microsoft 365 and Outlook.com accounts in one inbox",
+                         "iPhone, iPhone Duo and iPad apps (in beta), with Now for the next meeting",
+                         "No analytics, trackers kept out, no read receipts; data synced encrypted in your own account"]},
+        {"@type": "WebPage", "@id": f"{SITE}/#webpage", "url": f"{SITE}/", "name": "MarginMail: Email with margins · Mail and calendar for Mac and iPhone",
          "isPartOf": {"@id": f"{SITE}/#site"}, "about": {"@id": f"{SITE}/#app"}, "dateModified": BUILT, "inLanguage": "en",
-         "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + shot['srcs'][0][2]},
-         # The pop-up plays the tour here, but its full VideoObject lives on the watch page, so this is only a reference.
-         **({"video": {"@id": VIDEO_LD_ID}} if C.VIDEO_TOUR else {})},
+         "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + shot['srcs'][0][2]}},
         {"@type": "FAQPage", "@id": f"{SITE}/#faq", "mainEntity": [
             {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in C.FAQ]}]}
 
-    hd = IMG['margin-mac-email-app-gmail-calendar']
-    hm = IMG['margin-message-reply-bar-note']
-    preload = (f'<link rel="preload" as="image" imagesrcset="{srcset("margin-mac-email-app-gmail-calendar")}" '
+    preload = (f'<link rel="preload" as="image" imagesrcset="{srcset("marginmail-margins-you-owe-waiting-on")}" '
                f'imagesizes="(min-width: 1200px) min(1140px, 100vw - 300px), calc(100vw - 112px)" media="(min-width: 768px)" fetchpriority="high">\n'
-               f'<link rel="preload" as="image" imagesrcset="{srcset("margin-message-reply-bar-note")}" imagesizes="calc(100vw - 32px)" media="(max-width: 767px)" fetchpriority="high">\n')
-    hh = head('MarginMail: Mail that knows what needs you · Gmail and Outlook for Mac',
-              'MarginMail is a native Mac email app for your Google and Microsoft accounts, together in one inbox, with your calendar and people built in. AI that never sends.',
-              '/', og_title='MarginMail: Mail that knows what needs you',
-              og_desc='Give your inbox some margin. A native Mac email app for your Google and Microsoft accounts, together in one inbox, with your calendar and people built in.',
-              ld=ld, extra=preload, motion=('stack', 'live-words', 'write-it'))
-    write('index.html', page(hh, ''.join(P), home=True, motion=('stack', 'live-words', 'write-it'), stickybar=True))
+               f'<link rel="preload" as="image" imagesrcset="{srcset("marginmail-margins-now-iphone")}" imagesizes="min(300px, 100vw - 32px)" media="(max-width: 767px)" fetchpriority="high">\n')
+    hh = head('MarginMail: Email with margins · Mail and calendar for Mac and iPhone',
+              'Mail and calendar for Mac and iPhone, with margins for what you owe, what you’re waiting on and what’s coming up. Bring your own AI. It never sends.',
+              '/', og_title='MarginMail: Email with margins',
+              og_desc='Mail and calendar for Mac and iPhone, with margins for the work in between. Your own AI and tools can write there too, and you stay in charge.',
+              og_alt='MarginMail: Email with margins. Mail and calendar for Mac and iPhone.',
+              ld=ld, extra=preload)
+    write('index.html', page(hh, ''.join(P), home=True, stickybar=True))
 
 
 VIDEO_LD_ID = f'{SITE}{TOUR_PATH}#video'
@@ -1118,14 +998,15 @@ def sitemap():
 
 
 LLMS_FACTS = """Key facts:
-- Platform: macOS 26 or later, native SwiftUI app. iPhone companion app later.
-- Accounts: Gmail, Google Workspace, Microsoft 365 (work or school) and personal Microsoft accounts (Outlook.com, Hotmail, Live), on their own or together, multiple accounts in one unified inbox. Microsoft accounts sign in with "Continue with Microsoft"; mail, calendar (RSVP; new events go to Outlook), contacts and attachments come through Microsoft Graph. iCloud and other providers later.
-- Price: free during the beta. Pricing not yet announced.
-- Privacy: MarginMail talks directly to Google or Microsoft from the Mac. No MarginMail server holds mail, credentials or usage data. No analytics in the app. No read receipts or open tracking.
-- Data and sync: MarginMail's own information (settings, colors, rules and templates, signatures, notes, snoozes, follow-ups, Screener decisions, People and companies, and the list of the user's devices) stays in step across the user's Macs. It is encrypted on the Mac before it leaves, so only the user's own devices can read it; the key is created on the first device and shared only with devices the user approves. The encrypted files are kept in the user's own account: Google Drive's hidden app folder, or for a Microsoft account its OneDrive app folder (or a hidden mail folder when OneDrive isn't available). No MarginMail server is involved. Not encrypted by MarginMail: mail, drafts, calendar and contacts, which the provider stores and protects as usual. Triage marks (Needs you, Later, Introductions, pinned, Done) are stored with each message so every device sees them: Gmail labels on Google, private message properties on Microsoft.
-- AI: optional. Tier 1 rules (no AI), Tier 2 Apple on-device (Request notes), Tier 3 the user's own Claude, signed in on the Mac, only on click (Write it, What's been decided); only that one conversation goes to Anthropic, under the user's own plan. AI never sends email.
-- Shipped features: margin notes (Follow-ups, Meetings, Requests) shown in the reply bar; the Margins stack (drag right for Done, left for the back of the stack; "Why this?" on every card; a sunrise or another quiet scene when empty); live words (dates, people, files and promises become actions as you type, rules only); Write it (drafts from your notes and the thread, flags anything new); What's been decided (long-thread summary); in-window composer (docked, floating, expanded); Split view (inbox, message and today's calendar side by side; click a name for the person's page); calendar built in (unanswered invites marked, accept with A/M/D, answering files the email, Needs your answer list, find a time with holds); People and Companies, a private personal CRM (a page per person with conversations, meetings, notes, tasks that close themselves and local time; who's waiting on you; companies by domain; what the user adds syncs encrypted so only the user's own devices can read it); menu bar agenda with Join; notifications per account (everything, needs you + VIPs, or nothing; quiet hours, Focus filters); Done instead of Archive.
-- Not for: Windows, Android, iPhone (an iPhone app comes later), iCloud, Yahoo or IMAP accounts (later), shared team inboxes, open tracking.
+- Platforms: native Mac app (macOS 26 or later); iPhone, iPhone Duo and iPad apps (iOS 26 or later) in beta. One purchase covers Mac and iPhone.
+- Accounts: Gmail, Google Workspace, Microsoft 365 (work or school) and personal Microsoft accounts (Outlook.com, Hotmail, Live), on their own or together in one inbox. iCloud and other providers later.
+- Price: free during the beta. After the beta, $49 a year or $4.99 a month: one price, every feature, no tiers, nothing upsold, no AI bill (users bring their own AI).
+- Margins (in beta): asks to you, promises by you, things you're waiting on, and dates are found by rules (AI off) with an on-device second look, underlined in the message, and marked with one click. Marks gather under You owe, Waiting on and Coming up, by person and day, and close themselves when the reply, file or acceptance arrives; quiet items ask "Let go?" once; every close has Undo. Nothing is marked without the user. Meeting prep shows the invite, everyone in it and what's owed either way. On iPhone, Now puts the next meeting first.
+- Your own AI (in beta): MarginMail is not an AI assistant. A local MCP server on the Mac lets the user's own agent (for example Claude or ChatGPT) read marks, meetings and people and add summaries, notes and marks, each labeled with its source and undoable. It can't send, delete or create rules.
+- Shipped: Split view (inbox, message and today's calendar); calendar with A/M/D invite answers and Find a time with holds; live words; People and Companies (a page per person with local time and tasks that close themselves); Introductions (Welcome / Not for me); Done instead of Archive; notifications per account; trackers kept out; no read receipts.
+- Privacy: mail goes directly between the user's devices and Google or Microsoft. The one MarginMail server, an optional relay for instant iPhone alerts, only learns that something new arrived. No analytics in the app. MarginMail's own data (settings, notes, marks, People) syncs encrypted in the user's own Google or Microsoft account, readable only by the user's devices.
+- AI never sends email. Exception: Siri on iPhone sends a message the user asked for only after reading it back and hearing an explicit yes.
+- Not for: Windows, Android, iCloud, Yahoo or IMAP accounts (later), shared team inboxes, open tracking.
 - Contact: hello@marginmail.ai
 """
 
@@ -1135,9 +1016,9 @@ def strip_html(s):
 
 
 def llms():
-    summary = (f'> {DEFINITION} It notes what needs you, keeps your calendar beside your inbox, and gives everyone you write to a page. '
-               'AI is optional: Apple Intelligence on your Mac, or your own Claude if you opt in, only on click (that conversation goes to Anthropic under your own plan). There is no MarginMail server for your mail, '
-               'no analytics in the app, and AI never sends. It is in beta and free during the beta.')
+    summary = (f'> {DEFINITION} It keeps your calendar beside your inbox and gives everyone you write to a page. '
+               'It is not an AI assistant: rules work with AI off, Apple Intelligence helps on the device, and the user\'s own AI can connect over MCP on the Mac. '
+               'No MarginMail server holds mail, there are no analytics in the app, and AI never sends. It is in beta and free during the beta; then $49 a year or $4.99 a month.')
     pages = ['- [Home](https://marginmail.ai/): what MarginMail is and how to join the beta']
     for p in sorted(PAGES, key=lambda p: (not p['path'].startswith('/compare/'), p['path'] != '/compare/', p['path'])):
         label = 'Compare' if p['path'] == '/compare/' else p['title']
@@ -1154,13 +1035,19 @@ def llms():
     out = [f'# MarginMail\n\n{summary}\n\n{LLMS_FACTS}']
     out.append('## Home (https://marginmail.ai/)\n')
     out.append(f'### What is MarginMail?\n\n{strip_html(C.WHAT_IS["lead"] + C.WHAT_IS["rest"])}\n')
-    out.append(f'### {C.MANIFESTO["lbl"]}\n\n{strip_html(C.MANIFESTO["text"])}\n')
-    for d in (C.S_STACK, C.S_SPLIT, C.S_PEOPLE, C.S_TIME, C.S_LIVE, C.S_SKIM, C.S_WRITE, C.S_MACPRIV, C.S_JOY):
-        txt = f'### {strip_html(d["lbl"])}: {strip_html(d["h"])}\n\n{strip_html(d["body"])}\n'
-        if 'points' in d:
-            txt += '\n' + '\n'.join(f'- {strip_html(t)} {strip_html(b)}' for t, b in d['points']) + '\n'
-        if 'priv' in d:
-            txt += f'\n{strip_html(d["priv"])}\n'
+    for d in (C.S_MARGINS, C.S_AGENTS, C.S_MAIL, C.S_PRIV, C.S_PRICE):
+        txt = f'### {strip_html(d["lbl"])}: {strip_html(d["h"])}\n\n'
+        if 'amount' in d:
+            txt += f'{d["amount"]} '
+        txt += f'{strip_html(d["body"])}\n'
+        for key in ('rows', 'can', 'tiers', 'details', 'points'):
+            if key in d:
+                txt += '\n' + '\n'.join(f'- {strip_html(" ".join(x) if key == "rows" else x[0] + ": " + x[1])}' for x in d[key]) + '\n'
+        if 'items' in d:
+            txt += '\n' + '\n'.join(f'- {x}' for x in d['items']) + '\n'
+        for key in ('below', 'chat'):
+            if key in d:
+                txt += f'\n{strip_html(d[key])}\n'
         out.append(txt)
     if C.VIDEO_TOUR:
         vt = C.VIDEO_TOUR
