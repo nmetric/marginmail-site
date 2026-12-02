@@ -141,7 +141,6 @@ S_PRICE = dict(lbl='Price', h='Every feature, one price. No tiers, no nags, no u
     ask='Tell us what you’d pay.',
     hint='Slide to what a year of MarginMail is worth to you.',
     per_year='per year', per_month='per month', send='Send', thanks='Thanks, that helps.',
-    dnt='Thanks. Your browser asks sites not to track it, so we didn’t record your answer.',
     fine='Share anonymously.',
     note='no wrong answers')
 

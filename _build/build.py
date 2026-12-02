@@ -705,7 +705,7 @@ def home():
               f'<input class="ps-range unset" id="sv-amount" type="range" min="0" max="150" step="5" value="75" aria-valuetext="not set">'
               f'<div class="ps-scale" aria-hidden="true"><span>$0</span><span>$150 a year</span></div>'
               f'<div class="ps-row"><button class="btn" type="submit" disabled>{d["send"]}</button><p class="ps-fine">{LOCK}{d["fine"]}</p></div>'
-              f'<p class="ps-done" hidden data-thanks="{esc(d["thanks"])}" data-dnt="{esc(d["dnt"])}" tabindex="-1"></p></form>')
+              f'<p class="ps-done" hidden data-thanks="{esc(d["thanks"])}" tabindex="-1"></p></form>')
     P.append('<section class="sec" id="price"><div class="in"><div class="pricebox" data-seen>'
              f'<p class="lbl">{d["lbl"]}</p><h2 class="h2">{d["h"]}</h2><p class="lead">{d["body"]}</p>{survey}'
              + note(d['note'], 'right:28px;top:30px;text-align:right;transform-origin:right top', rot=-4, delay=1600)

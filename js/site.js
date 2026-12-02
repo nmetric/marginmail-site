@@ -603,7 +603,7 @@
     select(0, false);
   });
 
-  /* ---- Price survey: anonymous, explicit Send only, once per browser (localStorage flag, no cookie). Honors DNT/GPC. ---- */
+  /* ---- Price survey: anonymous, explicit Send only, once per browser (localStorage flag, no cookie). Sent even with DNT/GPC: the visitor chose to send it (Ben, Dec 2). ---- */
   (function () {
     var f = doc.getElementById('price-survey');
     if (!f) return;
@@ -639,15 +639,14 @@
       if (!touched || btn.disabled) return;
       btn.disabled = true;
       var n = navigator, q = new URLSearchParams(location.search);
-      var optedOut = n.doNotTrack == '1' || n.globalPrivacyControl;
-      if (!optedOut && !window.__abPreview) {
+      if (!window.__abPreview) {
         try {
           fetch(f.getAttribute('data-endpoint'), { method: 'POST', mode: 'cors', keepalive: true, headers: { 'Content-Type': 'text/plain' },
             body: JSON.stringify({ a: String(range.value), ps: per, x: window.__ab || '', t: q.has('mmtest') ? '1' : '' }) }).catch(function () {});
         } catch (err) {}
       }
       try { localStorage.setItem(KEY, '1'); } catch (err) {}
-      finish(done.getAttribute(optedOut ? 'data-dnt' : 'data-thanks'));
+      finish(done.getAttribute('data-thanks'));
       done.focus();
     });
   })();
