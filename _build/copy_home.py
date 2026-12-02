@@ -11,7 +11,7 @@ HERO_H = 'Your inbox, with room to think.'  # Ben, Dec 2: picked over "Email wit
 HERO_NOTE = 'you owe Leo, Wed'
 HERO_SUB = ('MarginMail is mail and calendar for your Mac and iPhone, with margins for the work in between: what you owe, '
             'what you’re waiting on and what’s coming up. Your own AI and tools can write there too, and you stay in charge of the work.')
-HERO_PRICE = '$49 a year or $4.99 a month after the beta. One price for Mac and iPhone.'
+HERO_PRICE = ''  # held until launch (Ben, Dec 2); the empty slot keeps the A/B price field working
 HERO_TAG = 'Margins · in beta'
 PRIV_LINE = 'Just your email. No tracking.'
 SMALL_LINE = 'Free during the beta · Mac and iPhone · Google and Microsoft accounts'
@@ -73,12 +73,7 @@ S_PRIV = dict(lbl='Privacy', h='Your mail stays between you and your provider.',
             ('Your data, your account.', 'MarginMail’s own data is kept, encrypted, in your Google or Microsoft account. Your mail stays with your provider.')],
     note='pixels stay out')
 
-S_PRICE = dict(lbl='Price', h='One price, with everything in it.',
-    amount='$49 a year, or $4.99 a month.',
-    body=('One purchase covers your Mac and your iPhone. There are no tiers and nothing upsold, and there’s no AI bill from us '
-          'because you bring your own. It’s free while we’re in beta.'),
-    items=['Mac, iPhone, iPhone Duo and iPad', 'Every feature, Margins included', 'Your own AI, on your own plan'],
-    note='that’s the whole list')
+# Price section removed Dec 2 (Ben: "Let's leave price off until we are officially going live."). Price is held until launch.
 
 CTA = dict(h='Join the MarginMail beta.',
            body='We’re letting people in a few at a time, on Mac and iPhone, so we can listen closely.')
@@ -88,8 +83,8 @@ FAQ = [
  ('What are Margins?', 'Margins is where MarginMail keeps track of the work in your mail. When someone asks you for something, or you promise something, the sentence is underlined; one click marks it. Marks gather under You owe, Waiting on and Coming up, and close themselves when the reply, the file or the yes arrives. Margins is in beta now.'),
  ('Does MarginMail have its own AI?', 'MarginMail doesn’t try to be your AI. Rules find asks, promises and dates with AI off, and Apple Intelligence takes a second look on your device. If you use an assistant such as Claude or ChatGPT, it can connect to MarginMail over MCP on your Mac to read your marks, meetings and people and add summaries, notes and marks. You see each change, with Undo.'),
  ('Can MarginMail’s AI send emails for me?', 'No. Your assistant can read and add notes, marks and summaries, but it can’t send, delete or set up rules. Only you send mail. The one exception is Siri on iPhone, which sends a message you asked for only after reading it back and hearing your yes.'),
- ('Is there a MarginMail app for iPhone?', 'Yes. MarginMail for iPhone, iPhone Duo and iPad is in beta alongside the Mac app. On iPhone, Now puts your next meeting first, with what you owe the people in it. One purchase covers Mac and iPhone.'),
- ('How much does MarginMail cost?', 'MarginMail is free during the beta. After that it’s $49 a year or $4.99 a month, one price for Mac and iPhone with every feature included. There are no tiers, nothing upsold, and no AI bill from us, because you bring your own.'),
+ ('Is there a MarginMail app for iPhone?', 'Yes. MarginMail for iPhone, iPhone Duo and iPad is in beta alongside the Mac app. On iPhone, Now puts your next meeting first, with what you owe the people in it.'),
+ ('How much does MarginMail cost?', 'MarginMail is free during the beta. We’ll share pricing before the beta ends, well before anything changes for you.'),
  ('Does MarginMail store my emails on its servers?', 'No. MarginMail connects to Google or Microsoft straight from your devices, so your mail stays with you and your provider. The one server we run sends instant alerts to your iPhone; it only hears that something new arrived, never your mail, and you can turn it off. MarginMail’s own data syncs encrypted in your Google or Microsoft account, so only your devices can read it.'),
  ('Is there a native Gmail app for Mac?', 'Google doesn’t make a Gmail app for the Mac; Gmail runs in a browser. MarginMail is a native Mac app built on the Gmail API, so your Gmail and Google Workspace accounts get real Mac windows, notifications and keyboard shortcuts, with your calendar and the people you write to in the same window. It works with Microsoft 365 and Outlook.com accounts too.'),
  ('Does MarginMail work with Outlook and Microsoft 365?', 'Yes. Choose Continue with Microsoft to add a Microsoft 365 work or school account, or a personal Outlook.com, Hotmail or Live account. Mail, calendar, contacts and attachments come straight from Microsoft, and Microsoft accounts work on their own or beside your Google accounts in one inbox.'),

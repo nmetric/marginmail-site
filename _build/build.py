@@ -176,10 +176,10 @@ def header(home=False):
     return (f'<a class="skip" href="#main">Skip to content</a>'
             f'<header class="nav"><a class="brand" href="/" aria-label="MarginMail, home">{nav_lockup()}</a>'
             f'<nav class="nav-links" aria-label="Main"><a class="tl" href="{pre}#how">How it works</a><a class="tl" href="{pre}#agents">Your AI</a>'
-            f'<a class="tl" href="{pre}#privacy">Privacy</a><a class="tl" href="{pre}#price">Price</a><a class="tl" href="{pre}#faq">FAQ</a><a class="btn sm" href="{pre}#join">Join the beta</a>'
+            f'<a class="tl" href="{pre}#privacy">Privacy</a><a class="tl" href="{pre}#faq">FAQ</a><a class="btn sm" href="{pre}#join">Join the beta</a>'
             f'<details class="nav-menu"><summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 7H19M3 15H19" stroke="#1D1B18" stroke-width="1.6" stroke-linecap="round"/></svg></summary>'
             f'<ul><li><a href="{pre}#how">How it works</a></li><li><a href="{pre}#agents">Your AI</a></li><li><a href="{pre}#privacy">Privacy</a></li>'
-            f'<li><a href="{pre}#price">Price</a></li><li><a href="{pre}#faq">FAQ</a></li></ul></details></nav></header>')
+            f'<li><a href="{pre}#faq">FAQ</a></li></ul></details></nav></header>')
 
 
 _NAV = []
@@ -566,24 +566,14 @@ def home():
     P.append('<section class="sec" id="privacy"><div class="in">' + sec_head(d, 700) +
              f'<div class="pgrid" data-seen>{points}</div></div></section>')
 
-    # ---- Pillar 4b: one honest price
-    d = C.S_PRICE
-    items = ''.join(f'<li>{svg_box(26, 26, M.check(13, 13, .7, color=M.CLAY, sw=2.2, delay=900 + 250 * i), cls="chk")}{x}</li>'
-                    for i, x in enumerate(d['items']))
-    P.append('<section class="sec alt" id="price"><div class="in"><div class="pricebox" data-seen>'
-             f'<p class="lbl">{d["lbl"]}</p><h2 class="h2">{d["h"]}</h2>'
-             f'<p class="amount">{d["amount"]}</p><p class="lead">{d["body"]}</p><ul class="pitems">{items}</ul>'
-             + note(d['note'], 'right:28px;bottom:26px;text-align:right;transform-origin:right bottom', rot=-4, delay=2000)
-             + '</div></div></section>')
-
     # ---- Second CTA
-    P.append('<section class="sec cta"><div class="in center">'
+    P.append('<section class="sec alt cta"><div class="in center">'
              f'<h2 class="h2" data-seen>{esc(C.CTA["h"].rsplit(" ", 1)[0])} <span class="ul">{esc(C.CTA["h"].rsplit(" ", 1)[1])}{underline_svg(70, sw=3, delay=700)}</span></h2>'
              f'<p class="lead">{C.CTA["body"]}</p>' + joinform('join-end') + '</div></section>')
 
     # ---- FAQ
     qa = ''.join(f'<div><h3>{q}</h3><p>{a}</p></div>' for q, a in C.FAQ)
-    P.append(f'<section class="sec alt faq" id="faq"><div class="in"><p class="lbl">FAQ</p><h2 class="h2">Questions</h2><div class="qa">{qa}</div></div></section>')
+    P.append(f'<section class="sec faq" id="faq"><div class="in"><p class="lbl">FAQ</p><h2 class="h2">Questions</h2><div class="qa">{qa}</div></div></section>')
 
     plain = lambda s: re.sub(r'<[^>]+>', '', s)
     shot = IMG['marginmail-margins-you-owe-waiting-on']
@@ -596,7 +586,7 @@ def home():
                         'those margins. There’s no MarginMail server for your mail, no analytics, and AI never sends email.',
          "publisher": {"@id": f"{SITE}/#org"},
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD",
-                    "description": "Free during the beta; then $49 a year or $4.99 a month, one price for Mac and iPhone", "availability": "https://schema.org/PreOrder"},
+                    "description": "Free during the beta", "availability": "https://schema.org/PreOrder"},
          "featureList": ["Margins (in beta): asks, promises and dates marked in your mail, under You owe, Waiting on and Coming up, closed when the reply or file arrives",
                          "Meeting prep (in beta): the invite, everyone in it and what's owed either way",
                          "Your own AI over MCP on your Mac (in beta): reads marks, meetings and people, adds summaries, notes and marks; never sends",
@@ -1000,7 +990,7 @@ def sitemap():
 LLMS_FACTS = """Key facts:
 - Platforms: native Mac app (macOS 26 or later); iPhone, iPhone Duo and iPad apps (iOS 26 or later) in beta. One purchase covers Mac and iPhone.
 - Accounts: Gmail, Google Workspace, Microsoft 365 (work or school) and personal Microsoft accounts (Outlook.com, Hotmail, Live), on their own or together in one inbox. iCloud and other providers later.
-- Price: free during the beta. After the beta, $49 a year or $4.99 a month: one price, every feature, no tiers, nothing upsold, no AI bill (users bring their own AI).
+- Price: free during the beta. Pricing not yet announced.
 - Margins (in beta): asks to you, promises by you, things you're waiting on, and dates are found by rules (AI off) with an on-device second look, underlined in the message, and marked with one click. Marks gather under You owe, Waiting on and Coming up, by person and day, and close themselves when the reply, file or acceptance arrives; quiet items ask "Let go?" once; every close has Undo. Nothing is marked without the user. Meeting prep shows the invite, everyone in it and what's owed either way. On iPhone, Now puts the next meeting first.
 - Your own AI (in beta): MarginMail is not an AI assistant. A local MCP server on the Mac lets the user's own agent (for example Claude or ChatGPT) read marks, meetings and people and add summaries, notes and marks, each labeled with its source and undoable. It can't send, delete or create rules.
 - Shipped: Split view (inbox, message and today's calendar); calendar with A/M/D invite answers and Find a time with holds; live words; People and Companies (a page per person with local time and tasks that close themselves); Introductions (Welcome / Not for me); Done instead of Archive; notifications per account; trackers kept out; no read receipts.
@@ -1018,7 +1008,7 @@ def strip_html(s):
 def llms():
     summary = (f'> {C.HERO_H} {DEFINITION} It keeps your calendar beside your inbox and gives everyone you write to a page. '
                'It is not an AI assistant: rules work with AI off, Apple Intelligence helps on the device, and the user\'s own AI can connect over MCP on the Mac. '
-               'No MarginMail server holds mail, there are no analytics in the app, and AI never sends. It is in beta and free during the beta; then $49 a year or $4.99 a month.')
+               'No MarginMail server holds mail, there are no analytics in the app, and AI never sends. It is in beta and free during the beta.')
     pages = ['- [Home](https://marginmail.ai/): what MarginMail is and how to join the beta']
     for p in sorted(PAGES, key=lambda p: (not p['path'].startswith('/compare/'), p['path'] != '/compare/', p['path'])):
         label = 'Compare' if p['path'] == '/compare/' else p['title']
@@ -1035,7 +1025,7 @@ def llms():
     out = [f'# MarginMail\n\n{summary}\n\n{LLMS_FACTS}']
     out.append('## Home (https://marginmail.ai/)\n')
     out.append(f'### What is MarginMail?\n\n{strip_html(C.WHAT_IS["lead"] + C.WHAT_IS["rest"])}\n')
-    for d in (C.S_MARGINS, C.S_AGENTS, C.S_MAIL, C.S_PRIV, C.S_PRICE):
+    for d in (C.S_MARGINS, C.S_AGENTS, C.S_MAIL, C.S_PRIV):
         txt = f'### {strip_html(d["lbl"])}: {strip_html(d["h"])}\n\n'
         if 'amount' in d:
             txt += f'{d["amount"]} '
