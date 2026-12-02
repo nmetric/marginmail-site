@@ -52,7 +52,7 @@
   srcParam = srcParam.replace(/[^a-z0-9._-]/g, '').slice(0, 64);
 
   /* ---- Engagement counts (video tour): one anonymous sendBeacon per event, added to that day's totals on our server.
-     The same gates as the page-view beacon: nothing for automation, Do Not Track, Global Privacy Control, ?ab= previews
+     The same gates as the page-view beacon: nothing for automation or ?ab= previews
      or localhost (unless ?debug). No ID of any kind is sent; the server keeps counts per event, variant and device class.
      ?mmtest=1 marks events as tests (filed apart, never in the stats), and lets a ?ab= preview send them. ---- */
   var EVENT_URL = ENDPOINT.replace(/\/join$/, '/event');
@@ -61,7 +61,7 @@
   function countEvent(name, source) {
     try {
       var n = navigator;
-      if ((window.__abPreview && !testMode) || n.webdriver || n.doNotTrack == '1' || n.globalPrivacyControl || !n.sendBeacon) return;
+      if ((window.__abPreview && !testMode) || n.webdriver || !n.sendBeacon) return;
       if (/^(localhost|127\.)/.test(location.hostname) && !params.has('debug')) return;
       var w = innerWidth;
       n.sendBeacon(EVENT_URL, new Blob([JSON.stringify({
@@ -603,7 +603,7 @@
     select(0, false);
   });
 
-  /* ---- Price survey: anonymous, explicit Send only, once per browser (localStorage flag, no cookie). Honors DNT/GPC. ---- */
+  /* ---- Price survey: anonymous, explicit Send only, once per browser (localStorage flag, no cookie). Sent even with DNT/GPC: the visitor chose to send it (Ben, Dec 2). ---- */
   (function () {
     var f = doc.getElementById('price-survey');
     if (!f) return;
@@ -639,15 +639,14 @@
       if (!touched || btn.disabled) return;
       btn.disabled = true;
       var n = navigator, q = new URLSearchParams(location.search);
-      var optedOut = n.doNotTrack == '1' || n.globalPrivacyControl;
-      if (!optedOut && !window.__abPreview) {
+      if (!window.__abPreview) {
         try {
           fetch(f.getAttribute('data-endpoint'), { method: 'POST', mode: 'cors', keepalive: true, headers: { 'Content-Type': 'text/plain' },
             body: JSON.stringify({ a: String(range.value), ps: per, x: window.__ab || '', t: q.has('mmtest') ? '1' : '' }) }).catch(function () {});
         } catch (err) {}
       }
       try { localStorage.setItem(KEY, '1'); } catch (err) {}
-      finish(done.getAttribute(optedOut ? 'data-dnt' : 'data-thanks'));
+      finish(done.getAttribute('data-thanks'));
       done.focus();
     });
   })();

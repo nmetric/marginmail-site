@@ -141,7 +141,6 @@ S_PRICE = dict(lbl='Price', h='Every feature, one price. No tiers, no nags, no u
     ask='Tell us what you’d pay.',
     hint='Slide to what a year of MarginMail is worth to you.',
     per_year='per year', per_month='per month', send='Send', thanks='Thanks, that helps.',
-    dnt='Thanks. Your browser asks sites not to track it, so we didn’t record your answer.',
     fine='Share anonymously.',
     note='no wrong answers')
 
@@ -208,7 +207,7 @@ VIDEO_CHAPTERS = [
 ]
 
 FOOT_LINE = 'Your inbox, with room to think. Mail and calendar for Mac and iPhone.'
-FOOT_SMALL = 'Made with love for the Mac and iPhone. This site sets no cookies and doesn’t track you. We count visits anonymously on our own server, with no ads or third parties, and we honor Do Not Track. · © 2026 MarginMail™'
+FOOT_SMALL = 'Made with love for the Mac and iPhone. This site sets no cookies and doesn’t track you. We count visits anonymously on our own server, with no ads or third parties. · © 2026 MarginMail™'
 
 # ---- Moments (Ben, Dec 2: "ah hah moments that are fun and bring a smile"). Short, plain words; the pictures do the work.
 # The Margins scroll story: Keith's ask gets marked, lands on the list, and comes off when the reply goes out.
