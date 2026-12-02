@@ -63,12 +63,6 @@ CLIP_ALT = {
         'her open tasks, recent conversations and the files she sent; closing it brings the calendar back.'),
 }
 CLIP_MS = {'marginmail-people-linked': 10800, 'marginmail-margins-reader-beta': 11000, 'marginmail-mail-calendar-find-a-time': 13000, 'marginmail-files-austin-trip': 11000}
-# After a tab's clip plays, the same feature on iPhone slides in beside it for a few seconds (Ben, Dec 2: choreograph the
-# phone, never over the Mac clip). The first tab has its Now screen already; others by tab id, (image key, alt). Tabs with
-# no iPhone picture of their feature (People, Files, Your own AI) have none.
-TAB_PHONES = {
-    'mail': ('marginmail-iphone-inbox', 'MarginMail’s inbox on iPhone, grouped by Today, Yesterday, This week and Earlier.'),
-}
 TABS_LABEL = 'MarginMail features'
 PRIV_LINE = 'Just your email. No tracking.'
 SMALL_LINE = 'Free during the beta · Mac and iPhone · Google and Microsoft accounts'
@@ -110,9 +104,19 @@ S_MAIL = dict(lbl='Mail and calendar', h='Scheduling shouldn’t take twelve ema
     details=[('Who is this again?', 'Everyone you email has a page: your last threads, what’s still open between you, and what time it is for them.'),
              ('Where’s that PDF from last month?', 'Files keeps every attachment with who sent it, and you can search what’s inside.'),
              ('Your inbox is mostly not people.', 'Newsletters and notifications wait in bundles, and new senders wait until you say Welcome.'),
-             ('Gmail at work, Outlook at home?', 'Google and Microsoft accounts share one inbox.'),
-             ('Away from your desk?', 'The iPhone app shows your next meeting first, with what you owe the people in it. In beta.')],
+             ('Gmail at work, Outlook at home?', 'Google and Microsoft accounts share one inbox.')],
     note='there’s your hour')
+
+# The phone, in its own short section (Ben, Dec 2: the phone in the tab player only flickered). Three screens, rising in.
+S_PHONE = dict(lbl='iPhone and iPad · in beta', h='Away from your desk.',
+    body='Margins, mail and calendar come with you. What you mark on your phone is waiting on your Mac.',
+    # (image key, caption, alt, in beta?)
+    phones=[('marginmail-iphone-now', 'Now', 'Your next meeting, and what you owe the people in it.',
+             'Now in MarginMail on iPhone, in beta: Offsite planning in 25 minutes, with what you owe Priya and Maya, then what’s due today.', True),
+            ('marginmail-iphone-inbox', 'Inbox', 'The inbox you know, sorted by day.',
+             'MarginMail’s inbox on iPhone, grouped by Today, Yesterday, This week and Earlier.', False),
+            ('marginmail-iphone-search', 'Search', 'Emails, files and people from one box.',
+             'Search in MarginMail on iPhone: recent searches, then people and files.', False)])
 
 S_PRIV = dict(lbl='Privacy', h='Your email is nobody else’s business.',
     body=('Plenty of mail apps run your mail through their own servers. MarginMail talks to Google or Microsoft straight from your '

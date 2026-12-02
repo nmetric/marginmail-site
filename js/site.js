@@ -507,24 +507,20 @@
   }
 
   /* ---- Feature tabs (hero): WAI-ARIA tabs with arrow keys, Home and End. Rotates while in view (7 s a tab; a tab with a
-     clip holds for the clip, data-dwell, plus its phone's turn), stops for good on any interaction, never rotates with Reduce
-     Motion. A tab's clip loads only when the tab first opens (each <source data-src> becomes src), plays once while the tab
-     is open and the strip is on screen, then its iPhone slides in beside it (.phone-in) for PHONE_MS, steps aside, and the
-     clip plays again. With Reduce Motion nothing plays: the poster and the phone sit side by side (css). The first tab's
-     clip fades in over its still once it plays (tablets and up only). ---- */
+     clip holds for the clip, data-dwell), stops for good on any interaction, never rotates with Reduce Motion. A tab's clip
+     loads only when the tab first opens (each <source data-src> becomes src) and plays once while the tab is open and the
+     strip is on screen; then the strip moves on, or, once someone has taken over, the clip plays again. With Reduce Motion
+     nothing plays: the poster stays. The first tab's clip fades in over its still once it plays (tablets and up only). ---- */
   doc.querySelectorAll('.ftabs').forEach(function (box) {
     var tabs = Array.prototype.slice.call(box.querySelectorAll('[role=tab]'));
     if (!tabs.length) return;
-    var PHONE_MS = 4000;
     var rmq = matchMedia('(prefers-reduced-motion: reduce)'), wide = matchMedia('(min-width: 768px)');
-    var timer = null, stopped = rmq.matches, visible = false, cur = 0, phoneTimer = null;
+    var timer = null, stopped = rmq.matches, visible = false, cur = 0;
     function panel(t) { return doc.getElementById(t.getAttribute('aria-controls')); }
     function clip(p) {
       var vd = p.querySelector('video');
       return vd && (!vd.classList.contains('hero-clip') || wide.matches) ? vd : null;   // the first tab's: tablets and up
     }
-    function phoneOut(p) { clearTimeout(phoneTimer); phoneTimer = null; p.classList.remove('phone-in'); }
-    // While the phone has its turn, a mouse resting on the strip (rotation paused) brings the clip back after PHONE_MS.
     function start(p, vd) {
       if (!vd.dataset.loaded) {
         vd.dataset.loaded = '1';
@@ -532,20 +528,7 @@
         vd.addEventListener('playing', function () { vd.classList.add('playing'); p.classList.add('clip-run'); });
         vd.addEventListener('ended', function () {
           if (panel(tabs[cur]) !== p) return;
-          if (!p.classList.contains('has-phone') || !wide.matches) {
-            if (rotating()) advance(); else { vd.currentTime = 0; play(p); }
-            return;
-          }
-          p.classList.add('phone-in');
-          p.classList.remove('clip-run');
-          phoneTimer = setTimeout(function () {
-            phoneTimer = null;
-            if (panel(tabs[cur]) !== p) return;
-            if (rotating()) { advance(); return; }   // the strip moves on with the phone still in
-            p.classList.remove('phone-in');
-            try { vd.currentTime = 0; } catch (e) {}
-            play(p);
-          }, PHONE_MS);
+          if (rotating()) advance(); else { vd.currentTime = 0; play(p); }
         });
         vd.load();
       }
@@ -555,7 +538,6 @@
       if (!vd) return;
       if (visible && !rmq.matches) {
         start(p, vd);
-        if (p.classList.contains('phone-in')) return;   // the phone's turn: the clip waits on its last frame
         var pr = vd.play(); if (pr && pr.catch) pr.catch(function () {});
       } else if (!vd.paused) vd.pause();
     }
@@ -568,8 +550,8 @@
         t.classList.toggle('on', on);
         p.classList.toggle('on', on);
         if (vd) {
-          if (on) { phoneOut(p); if (vd.dataset.loaded) try { vd.currentTime = 0; } catch (e) {} play(p); }
-          else { if (!vd.paused) vd.pause(); p.classList.remove('phone-in', 'clip-run'); }
+          if (on) { if (vd.dataset.loaded) try { vd.currentTime = 0; } catch (e) {} play(p); }
+          else { if (!vd.paused) vd.pause(); p.classList.remove('clip-run'); }
         }
       });
       if (focus) tabs[cur].focus();
@@ -579,11 +561,11 @@
     function dwell() {
       var p = panel(tabs[cur]), d = Number(p.getAttribute('data-dwell'));
       if (!(d > 0) || rmq.matches || !clip(p)) return 7000;
-      return d + (p.classList.contains('has-phone') && wide.matches ? PHONE_MS : 0) + 400;
+      return d + 400;
     }
     function rotating() { return !stopped && visible && box.classList.contains('auto'); }
     function advance() { clearTimeout(timer); timer = null; select(cur + 1, false); if (rotating()) schedule(); }
-    // A tab with a clip moves on when its clip and its phone's turn are through (the ended handler); the timer is only a
+    // A tab with a clip moves on when its clip is through (the ended handler); the timer is only a
     // fallback for a clip that never plays. Other tabs: 7 s.
     function schedule() {
       var p = panel(tabs[cur]), wait = clip(p) && !rmq.matches ? dwell() + 8000 : dwell();

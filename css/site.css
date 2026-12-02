@@ -329,16 +329,12 @@ code{font:.92em/1 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--s
 .hero-shot{position:relative;margin:0}
 .hero-mac{position:relative}
 .hero-img{display:block;width:100%;border-radius:14px;box-shadow:0 0 0 1px rgba(60,40,20,.10),0 2px 6px rgba(60,40,20,.06),0 30px 70px -20px rgba(60,40,20,.28)}
-.hero-phone{position:absolute;right:-36px;bottom:-56px;width:21%;max-width:250px}
 /* Feature-tab clips (assets/motion/clips): the first tab's clip lies over its still and fades in once it plays; a phone
    or narrow screen never loads it (js/site.js). Other tabs' clips fill the picture box like the stills. */
 .hero-clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;border-radius:14px;opacity:0;transition:opacity .5s ease-out;pointer-events:none}
 .hero-clip.playing{opacity:1}
 @media (max-width:767px){.hero-clip{display:none}}
 @media (prefers-reduced-motion:reduce){.hero-clip{display:none}}
-.hero-phone-img{box-shadow:0 24px 44px -16px rgba(60,40,20,.4)}
-.hero-phone-img{display:block;width:100%;border-radius:13.3%/6.3%}  /* the board's 56 px bezel radius on a 422 x 894 frame */
-@media (max-width:1199px){.hero-phone{right:-10px;bottom:-36px;width:24%}}
 @media (max-width:767px){
   .fpanel.on .hero-mac,.fpanel:first-child .hero-mac{text-align:center}
   .hero-img{width:auto;max-width:min(300px,100%);margin:0 auto;border-radius:13.3%/6.3%;box-shadow:0 18px 36px -14px rgba(60,40,20,.35)}
@@ -367,12 +363,8 @@ dl.can dd{margin:0;font-size:16px;line-height:24px;color:var(--graphite)}
 .dgrid h3{display:flex;align-items:center;gap:8px}
 .duo-shot{position:relative;display:flex;align-items:flex-end;gap:48px;margin:64px 0 0}
 .duo-shot>.win{flex:1 1 auto;min-width:0}
-.duo-phone{position:relative;flex:0 0 220px}
-.phone-img{display:block;width:100%;border-radius:30px;box-shadow:0 0 0 6px #1D1B18,0 0 0 7px rgba(60,40,20,.25),0 24px 40px -14px rgba(60,40,20,.35)}
 #mail .dgrid{margin-top:72px}
 @media (max-width:767px){#mail .dgrid>div{display:block}#mail .dgrid p{margin-top:4px;padding-left:20px}}
-@media (max-width:1023px){.duo-shot{gap:28px}.duo-phone{flex-basis:170px}}
-@media (max-width:767px){.duo-shot{flex-direction:column;align-items:center;gap:40px}.duo-shot>.win{width:100%}.duo-phone{flex:none;width:52vw;max-width:240px}.phone-img{border-radius:24px;box-shadow:0 0 0 5px #1D1B18,0 18px 30px -12px rgba(60,40,20,.35)}}
 .pricebox{position:relative;max-width:780px;margin:0 auto;background:var(--paper);border-radius:22px;padding:56px 64px 52px;box-shadow:0 1px 2px rgba(60,40,20,.05),0 24px 60px -30px rgba(60,40,20,.25)}
 .pricebox .amount{font:500 clamp(30px,1.6vw + 20px,42px)/1.15 var(--serif);letter-spacing:-.01em;color:var(--clayink);margin-top:22px}
 .pricebox .lead{max-width:600px}
@@ -613,6 +605,26 @@ dl.can dd{margin:0;font-size:16px;line-height:24px;color:var(--graphite)}
   .mrows li.quiet.gone>:not(.letgo-toast){animation:none;opacity:0}
   .egg-margins svg path{animation:none;stroke-dashoffset:0}.egg-margins p{animation:none;opacity:1}
 }
+
+/* The phone, in its own section (Ben, Dec 2): three screens side by side, rising in one after another; a swipe row on phones. */
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:56px;max-width:1000px}
+.ph{margin:0}
+.ph-img{display:block;width:100%;max-width:300px;border-radius:30px;box-shadow:0 0 0 6px #1D1B18,0 0 0 7px rgba(60,40,20,.25),0 28px 46px -18px rgba(60,40,20,.38)}
+.ph figcaption{margin-top:26px;max-width:300px;font-size:15.5px;line-height:23px;color:var(--graphite)}
+.ph figcaption b{display:block;font:600 17px/24px var(--sans);color:var(--ink)}
+.ph figcaption .beta-tag{position:static;display:inline-block;margin:6px 0 4px}
+.ph figcaption span:last-child{display:block}
+.js .phones .ph{opacity:0;transform:translateY(48px)}
+.js .phones.seen .ph{animation:ph-rise 800ms cubic-bezier(.2,.8,.2,1) calc(var(--i) * 180ms) forwards}
+@keyframes ph-rise{to{opacity:1;transform:none}}
+@media (max-width:767px){
+  .phones{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;margin:36px -16px 0;padding:8px 16px 18px;scrollbar-width:none}
+  .phones::-webkit-scrollbar{display:none}
+  .ph{flex:0 0 68%;scroll-snap-align:start}
+  .ph-img{border-radius:24px;box-shadow:0 0 0 5px #1D1B18,0 18px 30px -12px rgba(60,40,20,.35)}
+  .ph figcaption{margin-top:18px}
+}
+@media (prefers-reduced-motion:reduce){.js .phones .ph,.js .phones.seen .ph{opacity:1;transform:none;animation:none}}
 
 /* ---- Footer ---- */
 .foot{position:relative;z-index:2;background:var(--warm);border-top:1px solid var(--rule)}
@@ -889,12 +901,3 @@ html.vm-on{overflow:hidden}
   .vm-play{width:68px;height:68px;margin:-34px 0 0 -34px}.vm-play svg{width:30px;height:30px}
 }
 
-/* A tab clip owns the frame (Ben Dec 2): while it plays the iPhone steps aside to the right; when it ends the phone slides
-   back in beside it with the same feature (js/site.js .clip-run, .phone-in). Before a clip plays, and with Reduce Motion,
-   the still or poster and the phone sit side by side. */
-.js .fpanel.has-clip .hero-phone{transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s}
-.js .fpanel.clip-run .hero-phone{opacity:0;transform:translateX(64px);visibility:hidden;transition:opacity .3s ease,transform .4s ease-in,visibility 0s .4s}
-.fpanel.has-clip:not(.has-phone) .hero-phone{display:none}
-.tab-phone .phone-img{border-radius:13.3%/6.3%}
-@media (max-width:767px){.tab-phone{display:none}}
-@media (prefers-reduced-motion:reduce){.js .fpanel.clip-run .hero-phone{opacity:1;transform:none;visibility:visible}}

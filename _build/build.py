@@ -121,13 +121,14 @@ def build_images():
     # Dec 2026 redesign. Margins pictures are renders of the approved boards (#2158, #2159), labeled "in beta" on the page;
     # the Mac split and iPhone inbox are the app's fixture renders (invented names only).
     image('marginmail-margins-you-owe-waiting-on', 'margins-view-beta.png', [1140, 1710], q={1140: 72, 1710: 62})  # LCP: each <= 250 KB
-    image('marginmail-margins-now-iphone', 'margins-now-iphone-beta.png', [422, 844], q=74)  # LCP on phones
     image('marginmail-margins-marks-reader', 'margins-reader-beta.png', [720, 1000, 1440], q=72)
     image('marginmail-margins-meeting-prep', 'margins-meeting-prep-beta.png', [720, 1140, 1710], q=70)
     image('marginmail-mac-email-calendar-split-view', 'mac-split-2026-12.png', [900, 1350, 1800], q={900: 70, 1350: 64, 1800: 56})
     image('marginmail-people-person-page', 'people-person-2026-12.png', [900, 1350, 1800], q={900: 72, 1350: 64, 1800: 56})
     image('marginmail-files-view', 'files-page-2026-12.png', [900, 1350, 1800], q={900: 72, 1350: 64, 1800: 56})
     image('marginmail-iphone-inbox', 'iphone-inbox-2026-12.png', [330, 660], q=74)
+    image('marginmail-iphone-now', 'iphone-now-beta.png', [330, 660], q=74)
+    image('marginmail-iphone-search', 'iphone-search-2026-12.png', [330, 660], q=74)
     # The comparison and guide pages' side picture: the message and its reply-bar note, cropped from the current split render.
     image('margin-message-reply-bar-note', 'mac-split-2026-12.png', [420, 716, 1040], crop=(1190, 110, 1060, 1754), q={420: 72, 716: 72, 1040: 66})
 
@@ -504,16 +505,15 @@ def clip_video(clip, alt, cls, w=1280, h=800):
             f'<source data-src="{v(base + ".webm")}" type="video/webm"><source data-src="{v(base + ".mp4")}" type="video/mp4"></video>')
 
 
-def feature_tabs(phone):
+def feature_tabs():
     """The hero's feature tabs (Ben, Dec 2): real tab semantics, arrow keys, Home/End. Without JS every panel shows, stacked.
     js/site.js rotates the tabs every 7 s while the strip is in view, stops for good on any touch, and never rotates with
     Reduce Motion. Only the first picture loads eagerly; the rest are lazy (hidden panels don't load until opened). A tab with a
     clip gets a muted, looping <video preload="none"> (clip_video) whose poster is the loop's first frame; nothing is fetched
     until its tab opens, and with Reduce Motion it never plays. The first tab keeps its still and lays the clip over it.
-    A tab with a clip plays it once, then its iPhone (C.TAB_PHONES; the first tab's Now screen) slides in beside it for
-    PHONE_MS before the strip moves on (data-dwell holds the clip's length; js/site.js adds the phone's turn). With Reduce
-    Motion the poster and the phone simply sit side by side."""
-    sizes = '(min-width: 1200px) min(1140px, 100vw - 300px), calc(100vw - 112px)'
+    A tab with a clip plays it once and the strip moves on (data-dwell holds the clip's length). No phone in the player
+    (Ben, Dec 2): the iPhone has its own section further down."""
+    sizes = '(min-width: 1200px) min(1140px, 100vw - 300px), (min-width: 768px) calc(100vw - 112px), calc(100vw - 32px)'
     tabs, panels = '', ''
     for i, (tid, label, beta, line, key, alt, clip) in enumerate(C.TABS):
         on = i == 0
@@ -523,18 +523,12 @@ def feature_tabs(phone):
         if i == 0:
             # The still stays the LCP; on tablets and up the clip fades in over it once it plays (css .hero-clip).
             over = clip_video(clip, C.CLIP_ALT.get(clip, alt), 'hero-clip') if clip else ''
-            media = ('<div class="hero-mac">' + pic(key, 'marginmail-margins-now-iphone', alt, sizes, 'min(300px, 100vw - 32px)', cls='hero-img', eager=True)
-                     + over + f'</div><div class="hero-phone t-up">{phone}</div>')
+            media = '<div class="hero-mac">' + pic(key, None, alt, sizes, '', cls='hero-img', eager=True) + over + '</div>'
         else:
             media = ('<div class="fp-pic">' + (clip_video(clip, C.CLIP_ALT.get(clip, alt), 'fp-img fp-clip') if clip
                                                else pic(key, None, alt, sizes, '', cls='fp-img')) + '</div>')
-            if tid in C.TAB_PHONES:
-                pk, palt = C.TAB_PHONES[tid]
-                media += '<div class="hero-phone tab-phone">' + pic(pk, None, palt, '(min-width: 1200px) 250px, 22vw', '', cls='phone-img') + '</div>'
-        has_phone = i == 0 or tid in C.TAB_PHONES
         dwell = f' data-dwell="{C.CLIP_MS[clip]}"' if clip else ''
         cls = ' has-clip' if clip else ''
-        cls += ' has-phone' if clip and has_phone else ''
         panels += (f'<div class="fpanel{" on" if on else ""}{cls}" role="tabpanel" id="fpanel-{tid}" aria-labelledby="ftab-{tid}" tabindex="0"{dwell}>'
                    f'<figure class="hero-shot">{media}</figure><p class="fp-line">'
                    + (beta_tag('In beta') if beta else '') + f'{esc(line)}</p></div>')
@@ -606,14 +600,12 @@ def home():
                   + f'<g clip-path="url(#mh)"><g class="rise">{M.circle(130, 66, 24, delay=500, sw=1.4)}</g></g>' + M.hline(40, 214, 60, sw=1.4, delay=200, dur=1600) + '</svg>')
     hero_arrow = svg_box(640, 200, M.arrow(668, 86, 478, 108, bend=-.3, color=M.MINK, delay=1500), cls='hero-arrow')
     hero_up = svg_box(60, 46, M.arrow(30, 40, 46, 10, bend=-.3, delay=1500), cls='hero-up')
-    phone_alt = ('Now in MarginMail on iPhone, in beta: Offsite planning in 25 minutes with what you owe Priya and Maya, then what’s due today.')
-    phone = pic('marginmail-margins-now-iphone', None, phone_alt, '(min-width: 1200px) 260px, 22vw', '', cls='hero-phone-img')
     P.append('<section class="sec hero" id="top"><div class="in">' + hero_sun + hero_sun_m +
              f'<p class="lbl" style="margin-bottom:22px">{C.HERO_LBL}</p>'
              '<div class="h1wrap" data-seen><h1 class="h1" data-ab="headline">' + render_headline(C.HERO_H) + '</h1>'
              f'<p class="hero-note pen-note" data-ab="note">{pen(C.HERO_NOTE, 1300)}</p>{hero_arrow}{hero_up}</div>'
              f'<p class="lead" data-ab="subhead">{C.HERO_SUB}</p><p class="price" data-ab="price">{C.HERO_PRICE}</p>' + joinform('join', facts=True)
-             + feature_tabs(phone) + '</div></section><!--ab-apply-->')
+             + feature_tabs() + '</div></section><!--ab-apply-->')
 
     # ---- What is MarginMail?
     wi = C.WHAT_IS
@@ -656,16 +648,23 @@ def home():
     split_alt = ('MarginMail on a Mac: Mail, People, Files and Calendar across the top; the sidebar with Inbox, Margins, Later, Done and the bundles; the inbox; Imogen Hale’s message from Kiln & Co. '
                  'with her ask, “Could we find 30 minutes next week to talk through scope?”, highlighted and a note in the reply bar, '
                  '“Wants 30 min next week on scope”, with Find a time; today’s calendar on the right.')
-    iphone_alt = 'MarginMail’s inbox on iPhone, grouped by Today, Yesterday, This week and Earlier.'
     details = ''.join(f'<div><h3>{bracket_mark()}{k}</h3><p>{v_}</p></div>' for k, v_ in d['details'])
     P.append('<section class="sec alt" id="mail"><div class="in"><div class="mail-top">' + sec_head(d, 640) + hold_widget() + '</div>' +
              '<figure class="duo-shot" data-seen><div class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="pic">'
              + pic('marginmail-mac-email-calendar-split-view', None, split_alt,
-                   '(min-width: 1200px) min(900px, 100vw - 540px), calc(100vw - 32px)', '')
-             + '</div></div><div class="duo-phone">'
-             + pic('marginmail-iphone-inbox', None, iphone_alt, '(min-width: 768px) 220px, 46vw', '', cls='phone-img')
-             + note(d['note'], 'left:8px;top:calc(100% + 18px);white-space:nowrap', rot=-3, delay=1600) + '</div></figure>'
+                   '(min-width: 1200px) min(1140px, 100vw - 300px), calc(100vw - 32px)', '')
+             + '</div></div>' + note(d['note'], 'right:8px;top:calc(100% + 14px);text-align:right;transform-origin:right top;white-space:nowrap', rot=-3, delay=1600)
+             + '</figure>'
              f'<div class="dgrid">{details}</div></div></section>')
+
+    # ---- The phone (Ben, Dec 2): its own short section, three screens rising in one after another
+    d = C.S_PHONE
+    phones = ''.join(f'<figure class="ph" style="--i:{i}">' + pic(k, None, alt, '(min-width: 768px) 300px, 70vw', '', cls='ph-img')
+                     + f'<figcaption><b>{esc(cap)}</b>' + (beta_tag('In beta') if beta else '') + f'<span>{esc(line)}</span></figcaption></figure>'
+                     for i, (k, cap, line, alt, beta) in enumerate(d['phones']))
+    P.append('<section class="sec" id="phone"><div class="in">'
+             f'<div class="head" data-seen style="max-width:640px"><p class="lbl">{d["lbl"]}</p><h2 class="h2">{d["h"]}</h2>'
+             f'<p class="lead">{d["body"]}</p></div><div class="phones" data-seen>{phones}</div></div></section>')
 
     # ---- Pillar 4a: privacy
     d = C.S_PRIV
@@ -677,7 +676,7 @@ def home():
                  + M.loop(50, 52, 64, 78, sw=2.4, delay=900).replace('<path ', '<path vector-effect="non-scaling-stroke" ') + '</svg></span>.')
             extra = note(d['note'], 'left:150px;top:-34px', rot=-4, delay=1700)
         points += f'<div>{M.priv_icon(i)}<div><h3>{t}</h3><p>{b}</p></div>{extra}</div>'
-    P.append('<section class="sec" id="privacy"><div class="in">' + sec_head(d, 700) +
+    P.append('<section class="sec alt" id="privacy"><div class="in">' + sec_head(d, 700) +
              f'<div class="pgrid" data-seen>{points}</div></div></section>')
 
     # ---- Price: no number shown until launch; an anonymous "what would you pay" survey (JS only, explicit Send)
@@ -693,19 +692,19 @@ def home():
               f'<div class="ps-scale" aria-hidden="true"><span>$0</span><span>$150 a year</span></div>'
               f'<div class="ps-row"><button class="btn" type="submit" disabled>{d["send"]}</button><p class="ps-fine">{LOCK}{d["fine"]}</p></div>'
               f'<p class="ps-done" hidden data-thanks="{esc(d["thanks"])}" data-dnt="{esc(d["dnt"])}" tabindex="-1"></p></form>')
-    P.append('<section class="sec alt" id="price"><div class="in"><div class="pricebox" data-seen>'
+    P.append('<section class="sec" id="price"><div class="in"><div class="pricebox" data-seen>'
              f'<p class="lbl">{d["lbl"]}</p><h2 class="h2">{d["h"]}</h2><p class="lead">{d["body"]}</p>{survey}'
              + note(d['note'], 'right:28px;top:30px;text-align:right;transform-origin:right top', rot=-4, delay=1600)
              + '</div></div></section>')
 
     # ---- Second CTA
-    P.append('<section class="sec cta"><div class="in center">'
+    P.append('<section class="sec alt cta"><div class="in center">'
              f'<h2 class="h2" data-seen>{esc(C.CTA["h"].rsplit(" ", 1)[0])} <span class="ul">{esc(C.CTA["h"].rsplit(" ", 1)[1])}{underline_svg(70, sw=3, delay=700)}</span></h2>'
              f'<p class="lead">{C.CTA["body"]}</p>' + joinform('join-end') + '</div></section>')
 
     # ---- FAQ
     qa = ''.join(f'<div><h3>{q}</h3><p>{a}</p></div>' for q, a in C.FAQ)
-    P.append(f'<section class="sec alt faq" id="faq"><div class="in"><p class="lbl">FAQ</p><h2 class="h2">Questions</h2><div class="qa">{qa}</div></div></section>')
+    P.append(f'<section class="sec faq" id="faq"><div class="in"><p class="lbl">FAQ</p><h2 class="h2">Questions</h2><div class="qa">{qa}</div></div></section>')
 
     plain = lambda s: re.sub(r'<[^>]+>', '', s)
     shot = IMG['marginmail-margins-you-owe-waiting-on']
@@ -736,8 +735,7 @@ def home():
             {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in C.FAQ]}]}
 
     preload = (f'<link rel="preload" as="image" imagesrcset="{srcset("marginmail-margins-you-owe-waiting-on")}" '
-               f'imagesizes="(min-width: 1200px) min(1140px, 100vw - 300px), calc(100vw - 112px)" media="(min-width: 768px)" fetchpriority="high">\n'
-               f'<link rel="preload" as="image" imagesrcset="{srcset("marginmail-margins-now-iphone")}" imagesizes="min(300px, 100vw - 32px)" media="(max-width: 767px)" fetchpriority="high">\n')
+               f'imagesizes="(min-width: 1200px) min(1140px, 100vw - 300px), (min-width: 768px) calc(100vw - 112px), calc(100vw - 32px)" fetchpriority="high">\n')
     hh = head('MarginMail: Your inbox, with room to think · Mac and iPhone',
               'Mail and calendar for Mac and iPhone, with margins for what you owe, what you’re waiting on and what’s coming up. Bring your own AI. It never sends.',
               '/', og_title='MarginMail: Your inbox, with room to think',

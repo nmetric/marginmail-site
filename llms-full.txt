@@ -50,7 +50,6 @@ Your calendar sits right next to your email, in the same window. No switching ap
 - Where’s that PDF from last month?: Files keeps every attachment with who sent it, and you can search what’s inside.
 - Your inbox is mostly not people.: Newsletters and notifications wait in bundles, and new senders wait until you say Welcome.
 - Gmail at work, Outlook at home?: Google and Microsoft accounts share one inbox.
-- Away from your desk?: The iPhone app shows your next meeting first, with what you owe the people in it. In beta.
 
 ### Privacy: Your email is nobody else’s business.
 
