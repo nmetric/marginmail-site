@@ -64,9 +64,9 @@ S_MARGINS = dict(lbl='Margins · in beta', h='You said you’d send the deck Fri
 
 S_AGENTS = dict(lbl='Your own AI · in beta', h='A better way to work with your agents.',
     sub='They do the work. You see it in the margins, and you decide.',
-    body=('Every app wants its AI to write your email. We’d rather your own agent do the legwork. Point Claude, ChatGPT or whatever '
-          'you use at the small MCP server on your Mac, and it can read your marks, meetings and people, then leave a summary on a '
-          'meeting or a note on someone’s page. It’s better than scrolling back through a chat.'),
+    body=('Every app wants its AI to do the work: write your email, automate your inbox, transcribe your meetings. '
+          'We think that’s backwards. Connect your own agents to MarginMail and let them keep the context up to date as you go. '
+          'They’re already connected to your other tools. MarginMail becomes the place to track, manage and see it all in one spot.'),
     can=[('Reads', 'Marks, meetings, people, and the threads you allow.'),
          ('Writes', 'Summaries, notes and marks, labeled with where they came from.'),
          ('Never', 'Sends, deletes or makes rules. Sending is yours.')],
