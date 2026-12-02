@@ -77,8 +77,9 @@ S_AGENTS = dict(lbl='Your own AI · in beta', h='A better way to work with your 
     note='prep, 25 min out')
 
 S_MAIL = dict(lbl='Mail and calendar', h='Scheduling shouldn’t take twelve emails and three tabs.',
-    body=('Your calendar sits right beside your mail. Type “Tuesday with Ava” and you’ll see when you’re both free, if she shares '
-          'her calendar. Pick a time and it’s held. When an invite comes in, you answer it without leaving the thread.'),
+    body=('Your calendar sits right next to your email, in the same window. No switching apps. '
+          'The thread you’re in shapes the calendar: who you’re meeting, when they’re free, the times you’ve already offered. '
+          'Finding a time takes a glance instead of a dozen messages. Your inbox and your calendar, finally making sense together.'),
     details=[('Who is this again?', 'Everyone you email has a page: your last threads, what’s still open between you, and what time it is for them.'),
              ('Where’s that PDF from last month?', 'Files keeps every attachment with who sent it, and you can search what’s inside.'),
              ('Your inbox is mostly not people.', 'Newsletters and notifications wait in bundles, and new senders wait until you say Welcome.'),
