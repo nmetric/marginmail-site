@@ -72,7 +72,7 @@ S_AGENTS = dict(lbl='Your own AI · in beta', h='A better way to work with your 
          ('Writes', 'Summaries, notes and marks, labeled with where they came from.'),
          ('Never', 'Sends, deletes or makes rules. Sending is yours.')],
     tiers=[('Rules', 'Spot asks and dates with AI off.'),
-           ('Apple Intelligence', 'Double-checks on your Mac or iPhone.'),
+           ('Apple Intelligence', 'Double-checks on your Mac or iPhone. Your data never leaves the device.'),
            ('Your agent', 'Connects over MCP, if you want it to.')],
     note='prep, 25 min out')
 
