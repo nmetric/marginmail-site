@@ -1,4 +1,4 @@
-"""Homepage copy, December 2026 redesign ("Email with margins"). The thinking, the headline options and the pillars are in
+"""Homepage copy, December 2026 redesign ("Your inbox, with room to think"; Ben picked it Dec 2). The thinking, the headline options and the pillars are in
 content/messaging-2026-12.md; content/homepage.md mirrors these words. Change all three together.
 
 Names in the pictures are fixture names: the Margins renders (Leo Park, Priya Raman, Erin Shaw, Keith Norris, Jordan Lee)
@@ -7,7 +7,7 @@ writing back over MCP are in beta and labeled so wherever they appear.
 """
 
 HERO_LBL = 'Beta · Mac, iPhone and iPad'
-HERO_H = 'Email with margins.'
+HERO_H = 'Your inbox, with room to think.'  # Ben, Dec 2: picked over "Email with margins."
 HERO_NOTE = 'you owe Leo, Wed'
 HERO_SUB = ('MarginMail is mail and calendar for your Mac and iPhone, with margins for the work in between: what you owe, '
             'what you’re waiting on and what’s coming up. Your own AI and tools can write there too, and you stay in charge of the work.')
@@ -142,5 +142,5 @@ VIDEO_CHAPTERS = [
     ('Join the beta', 30),
 ]
 
-FOOT_LINE = 'Email with margins. Mail and calendar for Mac and iPhone, for Google and Microsoft accounts.'
+FOOT_LINE = 'Your inbox, with room to think. Mail and calendar for Mac and iPhone, for Google and Microsoft accounts.'
 FOOT_SMALL = 'Made with love for the Mac and iPhone. This site sets no cookies and doesn’t track you. We count visits anonymously on our own server, with no ads or third parties, and we honor Do Not Track. · © 2026 MarginMail™'

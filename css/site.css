@@ -320,7 +320,7 @@ code{font:.92em/1 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--s
 @media (max-width:767px){.faq>.in{padding:64px 0}.qa{margin-top:28px}.qa>div{padding:16px 0}.qa p{font-size:15px;line-height:23px}}
 
 
-/* ---- Dec 2026 redesign: "Email with margins" ---- */
+/* ---- Dec 2026 redesign: "Your inbox, with room to think" ---- */
 @media (min-width:1200px){.hero .hero-note{left:676px;top:58px;width:300px}}
 .row.top>.col:last-child{padding-top:24px}
 .beta-tag{position:absolute;left:0;top:-34px;z-index:3;display:inline-block;padding:4px 9px;border-radius:7px;background:var(--sand);color:var(--clayink);font:600 12px/16px var(--sans);letter-spacing:.06em;text-transform:uppercase;line-height:16px}

@@ -275,7 +275,7 @@ BEACON = ('(function(){try{var n=navigator,l=location,q=new URLSearchParams(l.se
 
 def head(title, desc, path, og_title=None, og_desc=None, og_alt=None, ld=None, extra='', motion=(), og_image='/og/margin-og.png'):
     url = SITE + path
-    og_alt = og_alt or "MarginMail: Email with margins. Mail and calendar for Mac and iPhone, for Google and Microsoft accounts."
+    og_alt = og_alt or "MarginMail: Your inbox, with room to think. Mail and calendar for Mac and iPhone, for Google and Microsoft accounts."
     ldj = ''
     if ld:
         ldj = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>'
@@ -488,7 +488,7 @@ def home():
     hero_sun_m = ('<svg class="hero-sun-m m-only" data-seen viewBox="0 0 220 80" aria-hidden="true"><defs><clipPath id="mh"><rect width="220" height="60"/></clipPath></defs>'
                   + '<g class="rise">' + M.glow(130, 56, 70, op=.45, gid='mhg', delay=400, clip='mh') + '</g>'
                   + f'<g clip-path="url(#mh)"><g class="rise">{M.circle(130, 66, 24, delay=500, sw=1.4)}</g></g>' + M.hline(40, 214, 60, sw=1.4, delay=200, dur=1600) + '</svg>')
-    hero_arrow = svg_box(640, 200, M.arrow(668, 86, 600, 104, bend=-.35, color=M.MINK, delay=1500), cls='hero-arrow')
+    hero_arrow = svg_box(640, 200, M.arrow(668, 86, 478, 108, bend=-.3, color=M.MINK, delay=1500), cls='hero-arrow')
     hero_up = svg_box(60, 46, M.arrow(30, 40, 46, 10, bend=-.3, delay=1500), cls='hero-up')
     hero_alt = ('Margins in MarginMail on a Mac, in beta: You owe lists Priya Raman’s venue contract, Leo Park’s 2027 renewal pricing, '
                 'Maya Chen’s deck notes and Dana Ortiz’s vendor approval; Waiting on lists Sam Okafor, Erin Shaw and Keith Norris; '
@@ -607,7 +607,7 @@ def home():
                          "Gmail, Google Workspace, Microsoft 365 and Outlook.com accounts in one inbox",
                          "iPhone, iPhone Duo and iPad apps (in beta), with Now for the next meeting",
                          "No analytics, trackers kept out, no read receipts; data synced encrypted in your own account"]},
-        {"@type": "WebPage", "@id": f"{SITE}/#webpage", "url": f"{SITE}/", "name": "MarginMail: Email with margins · Mail and calendar for Mac and iPhone",
+        {"@type": "WebPage", "@id": f"{SITE}/#webpage", "url": f"{SITE}/", "name": "MarginMail: Your inbox, with room to think · Mail and calendar for Mac and iPhone",
          "isPartOf": {"@id": f"{SITE}/#site"}, "about": {"@id": f"{SITE}/#app"}, "dateModified": BUILT, "inLanguage": "en",
          "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + shot['srcs'][0][2]}},
         {"@type": "FAQPage", "@id": f"{SITE}/#faq", "mainEntity": [
@@ -616,11 +616,11 @@ def home():
     preload = (f'<link rel="preload" as="image" imagesrcset="{srcset("marginmail-margins-you-owe-waiting-on")}" '
                f'imagesizes="(min-width: 1200px) min(1140px, 100vw - 300px), calc(100vw - 112px)" media="(min-width: 768px)" fetchpriority="high">\n'
                f'<link rel="preload" as="image" imagesrcset="{srcset("marginmail-margins-now-iphone")}" imagesizes="min(300px, 100vw - 32px)" media="(max-width: 767px)" fetchpriority="high">\n')
-    hh = head('MarginMail: Email with margins · Mail and calendar for Mac and iPhone',
+    hh = head('MarginMail: Your inbox, with room to think · Mac and iPhone',
               'Mail and calendar for Mac and iPhone, with margins for what you owe, what you’re waiting on and what’s coming up. Bring your own AI. It never sends.',
-              '/', og_title='MarginMail: Email with margins',
+              '/', og_title='MarginMail: Your inbox, with room to think',
               og_desc='Mail and calendar for Mac and iPhone, with margins for the work in between. Your own AI and tools can write there too, and you stay in charge.',
-              og_alt='MarginMail: Email with margins. Mail and calendar for Mac and iPhone.',
+              og_alt='MarginMail: Your inbox, with room to think. Mail and calendar for Mac and iPhone.',
               ld=ld, extra=preload)
     write('index.html', page(hh, ''.join(P), home=True, stickybar=True))
 
@@ -1016,7 +1016,7 @@ def strip_html(s):
 
 
 def llms():
-    summary = (f'> {DEFINITION} It keeps your calendar beside your inbox and gives everyone you write to a page. '
+    summary = (f'> {C.HERO_H} {DEFINITION} It keeps your calendar beside your inbox and gives everyone you write to a page. '
                'It is not an AI assistant: rules work with AI off, Apple Intelligence helps on the device, and the user\'s own AI can connect over MCP on the Mac. '
                'No MarginMail server holds mail, there are no analytics in the app, and AI never sends. It is in beta and free during the beta; then $49 a year or $4.99 a month.')
     pages = ['- [Home](https://marginmail.ai/): what MarginMail is and how to join the beta']

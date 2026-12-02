@@ -1,6 +1,6 @@
 # MarginMail
 
-> MarginMail is an email and calendar app for Mac, iPhone and iPad, for Google and Microsoft accounts, with margins that keep track of what you owe, what you’re waiting on and what’s coming up. It keeps your calendar beside your inbox and gives everyone you write to a page. It is not an AI assistant: rules work with AI off, Apple Intelligence helps on the device, and the user's own AI can connect over MCP on the Mac. No MarginMail server holds mail, there are no analytics in the app, and AI never sends. It is in beta and free during the beta; then $49 a year or $4.99 a month.
+> Your inbox, with room to think. MarginMail is an email and calendar app for Mac, iPhone and iPad, for Google and Microsoft accounts, with margins that keep track of what you owe, what you’re waiting on and what’s coming up. It keeps your calendar beside your inbox and gives everyone you write to a page. It is not an AI assistant: rules work with AI off, Apple Intelligence helps on the device, and the user's own AI can connect over MCP on the Mac. No MarginMail server holds mail, there are no analytics in the app, and AI never sends. It is in beta and free during the beta; then $49 a year or $4.99 a month.
 
 Key facts:
 - Platforms: native Mac app (macOS 26 or later); iPhone, iPhone Duo and iPad apps (iOS 26 or later) in beta. One purchase covers Mac and iPhone.
