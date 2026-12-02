@@ -552,7 +552,7 @@ def hold_widget():
             f'<p class="hold-day">{esc(d["day"])} <b>{esc(d["date"])}</b></p><div class="hold-grid">{hours}'
             f'<div class="hold-ev other" style="top:2%;height:14%">{esc(d["other"])}</div>'
             f'<div class="hold-ev h" style="top:27%;height:27%"><b>{esc(d["who"])}</b>'
-            f'<span class="h1">{esc(d["held"])}</span><span class="h2">{esc(d["done"])}</span></div></div></div></div>')
+            f'<span class="hl-a">{esc(d["held"])}</span><span class="hl-b">{esc(d["done"])}</span></div></div></div></div>')
 
 
 def agent_widget():

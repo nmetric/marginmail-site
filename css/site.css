@@ -546,13 +546,13 @@ dl.can dd{margin:0;font-size:16px;line-height:24px;color:var(--graphite)}
 .hold-ev.h{background:#C2531F;color:#fff;box-shadow:inset 0 0 0 1.5px #C2531F}
 .hold-ev.h b{display:block;font-weight:600}
 .hold-ev.h span{position:absolute;left:8px;top:21px;white-space:nowrap}
-.hold-ev .h1{opacity:0}
+.hold-ev .hl-a{opacity:0}
 .js .hold .hold-ev.h{background:repeating-linear-gradient(-45deg,rgba(194,83,31,.16) 0 2px,rgba(194,83,31,0) 2px 7px),#FBF1EA;color:var(--clayink);box-shadow:inset 0 0 0 1.5px rgba(194,83,31,.55)}
-.js .hold .hold-ev.h .h1{opacity:1}
-.js .hold .hold-ev.h .h2{opacity:0}
+.js .hold .hold-ev.h .hl-a{opacity:1}
+.js .hold .hold-ev.h .hl-b{opacity:0}
 .js .hold.seen .hold-ev.h{animation:confirm 600ms ease-out 1600ms forwards}
-.js .hold.seen .hold-ev.h .h1{animation:fadeout 200ms linear 1700ms forwards}
-.js .hold.seen .hold-ev.h .h2{animation:fadein 300ms ease-out 1850ms forwards}
+.js .hold.seen .hold-ev.h .hl-a{animation:fadeout 200ms linear 1700ms forwards}
+.js .hold.seen .hold-ev.h .hl-b{animation:fadein 300ms ease-out 1850ms forwards}
 @keyframes confirm{to{background:#C2531F;color:#fff;box-shadow:inset 0 0 0 1.5px #C2531F}}
 @keyframes fadeout{to{opacity:0}}
 @media (max-width:767px){.mail-top{flex-direction:column;align-items:stretch;gap:28px}.hold{flex:none;max-width:300px}}
@@ -587,7 +587,7 @@ dl.can dd{margin:0;font-size:16px;line-height:24px;color:var(--graphite)}
   .js .pen text{fill:currentColor;stroke-dasharray:none;stroke-dashoffset:0;animation:none!important;stroke-width:.4}
   .js .mpencil{display:none}
   .js .hold .hold-ev.h{animation:none!important;background:#C2531F;color:#fff;box-shadow:inset 0 0 0 1.5px #C2531F}
-  .js .hold .hold-ev.h .h1{opacity:0;animation:none}.js .hold .hold-ev.h .h2{opacity:1;animation:none}
+  .js .hold .hold-ev.h .hl-a{opacity:0;animation:none}.js .hold .hold-ev.h .hl-b{opacity:1;animation:none}
   .an-send:hover,.an-send:focus-visible{animation:none}
   .mrows li.quiet.gone>:not(.letgo-toast){animation:none;opacity:0}
   .egg-margins svg path{animation:none;stroke-dashoffset:0}.egg-margins p{animation:none;opacity:1}
