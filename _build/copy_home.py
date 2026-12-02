@@ -172,3 +172,28 @@ VIDEO_CHAPTERS = [
 
 FOOT_LINE = 'Your inbox, with room to think. Mail and calendar for Mac and iPhone.'
 FOOT_SMALL = 'Made with love for the Mac and iPhone. This site sets no cookies and doesn’t track you. We count visits anonymously on our own server, with no ads or third parties, and we honor Do Not Track. · © 2026 MarginMail™'
+
+# ---- Moments (Ben, Dec 2: "ah hah moments that are fun and bring a smile"). Short, plain words; the pictures do the work.
+# The Margins scroll story: Keith's ask gets marked, lands on the list, and comes off when the reply goes out.
+STORY = dict(
+    sr=('An example: Keith Norris writes “Can you send the churn numbers by Friday?”. MarginMail highlights the sentence and '
+        'brackets it in the margin, it goes on the You owe list as “Keith · Churn numbers · Fri”, you reply with the file, '
+        'and the item closes: “Done when you sent the numbers.”'),
+    from_='Keith Norris', subject='QBR deck: CS section', time='9:41 AM',
+    before='Hi Nora, I added the churn cohort slide.', ask='Can you send the churn numbers by Friday?',
+    after='I want to lock the deck Monday.', sign='Thanks, Keith',
+    reply='Here are Q3 and Q4.', file='churn-q3-q4.xlsx', sent='Sent',
+    list_h='You owe', others=[('Priya Raman', 'Sign the venue contract', 'Tue')],
+    item=('Keith Norris', 'Churn numbers', 'Fri'), done='Done when you sent the numbers',
+    caps=['Keith asks for something.', 'MarginMail notices the ask.', 'One click marks it.',
+          'It goes on your list, with his name and the day.', 'You send the numbers.', 'It comes off by itself.'],
+)
+LETGO = dict(row=('Waiting on', 'Venue deposit refund', 'Harbor Hall · quiet for two weeks'),
+             ask='Let go?', gone='Let go', undo='Undo')
+HOLD = dict(day='Tue', date='Dec 8', other='Standup', who='Ava · scope', held='Held', done='Confirmed · invite sent',
+            sr='A calendar hold for Ava at 10:00 turns into a confirmed meeting once she picks the time.')
+AGENT_NOTE = dict(thread='Offsite planning', when='Thu 10:30', line='Venue, room plan, catering numbers.',
+                  by='by your assistant',
+                  text='Venue’s locked for March 12–14. Priya sends the contract Thursday. You owe her the room plan.',
+                  send='Send', tip='Only you send.')
+EGG_NOTE = 'there’s always room'

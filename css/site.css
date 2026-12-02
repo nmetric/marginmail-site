@@ -432,6 +432,167 @@ dl.can dd{margin:0;font-size:16px;line-height:24px;color:var(--graphite)}
 .survey.sent .ps-per,.survey.sent .ps-out,.survey.sent .ps-range,.survey.sent .ps-scale,.survey.sent .ps-row{display:none}
 @media (max-width:767px){.ps-big{font-size:34px;line-height:42px}}
 
+/* ==== Moments (Ben, Dec 2): small, quiet animations. Every one has a still end state for Reduce Motion and no JS. ==== */
+
+/* Notes that write themselves: the outline is drawn, then filled, once the block is in view. */
+.pen{display:inline-block;vertical-align:-.3em;overflow:visible}
+.pen text{font-family:var(--hand);font-weight:500;font-size:100px;fill:currentColor;stroke:currentColor;stroke-width:1.6;paint-order:stroke}
+.js .pen text{fill:transparent;stroke-dasharray:420;stroke-dashoffset:420}
+.js .seen .pen text,.js .seen.pen-note .pen text{animation:pen-draw 1500ms cubic-bezier(.45,.05,.55,.95) var(--pd,0ms) forwards,pen-fill 500ms ease-out calc(var(--pd,0ms) + 1100ms) forwards}
+.hero .h1wrap.seen .pen text{animation-delay:var(--pd,0ms),calc(var(--pd,0ms) + 1100ms)}
+@keyframes pen-draw{to{stroke-dashoffset:0}}
+@keyframes pen-fill{to{fill:currentColor;stroke-width:.4}}
+.pen-note{text-shadow:none}
+.hero-note.pen-note{clip-path:none}
+.note-m.pen-note{opacity:1}
+
+/* The pencil on the margin rule: travels down with scroll, leaving a faint graphite line. Desktop only. */
+.mpencil{display:none}
+@media (min-width:1200px){
+  .js .mpencil{display:block;position:fixed;z-index:3;left:calc(var(--rule-x) - 6px);top:var(--navh);width:14px;height:0;pointer-events:none}
+  .mp-trail{position:absolute;left:6px;top:0;width:1.5px;height:var(--mp,0px);border-radius:1px;background:linear-gradient(rgba(58,51,44,0),rgba(58,51,44,.28) 40px,rgba(58,51,44,.22))}
+  .mp-tip{position:absolute;left:0;top:0;width:14px;height:40px;transform:translateY(calc(var(--mp,0px) - 38px)) rotate(8deg);transform-origin:7px 38px;filter:drop-shadow(0 2px 2px rgba(60,40,20,.18))}
+}
+
+/* 1. The Margins scroll story. */
+.story{position:relative;margin-top:72px}
+.st-stage{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;align-items:start;max-width:1000px}
+.story.pin{height:260vh}
+.story.pin .st-stage{position:sticky;top:calc(var(--navh) + 40px)}
+.st-mail,.st-list{background:var(--paper);border-radius:16px;box-shadow:0 1px 2px rgba(60,40,20,.05),0 24px 50px -28px rgba(60,40,20,.3)}
+.st-mail{position:relative;padding:22px 72px 22px 26px;font-size:15.5px;line-height:24px;color:var(--graphite)}
+.st-mail p{margin-top:10px}
+.st-head{display:flex;gap:10px;align-items:center}
+.st-head b{display:block;color:var(--ink);font-size:15px}
+.st-head span:not(.st-av){font-size:13px;color:var(--pencil)}
+.st-av{flex:none;width:34px;height:34px;border-radius:50%;background:#8A3B5C;color:#fff;display:grid;place-items:center;font:600 12px/1 var(--sans)}
+.st-subj{font:500 22px/28px var(--serif);color:var(--ink);margin-top:14px!important}
+.st-askp{position:relative}
+.st-ask{color:var(--ink);background:linear-gradient(rgba(242,188,92,.45),rgba(242,188,92,.45)) no-repeat 0 60%/100% 78%;border-radius:3px;padding:1px 2px;margin:0 -2px;
+  text-decoration:underline wavy rgba(194,83,31,0);text-underline-offset:5px;text-decoration-thickness:1.5px}
+.st-brk{position:absolute;right:-44px;top:-4px;width:12px;height:calc(100% + 8px);overflow:visible}
+.st-brk path{stroke-dasharray:1;stroke-dashoffset:0}
+.st-mark{position:absolute;right:-62px;top:-30px;font:600 12px/1 var(--sans);color:var(--clayink);background:var(--sand);padding:5px 8px;border-radius:7px;opacity:0}
+.st-reply{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:16px;padding:12px 14px;border-radius:12px;background:#F7F1E8;color:var(--ink)}
+.st-reply p{margin:0!important;flex:1 1 auto}
+.st-you{font:600 12px/1 var(--sans);color:var(--clayink);text-transform:uppercase;letter-spacing:.06em}
+.st-file{font-size:13px;padding:3px 8px;border-radius:6px;background:var(--paper);color:var(--graphite)}
+.st-sent{font:600 12px/1 var(--sans);color:#3E6A38}
+.st-list{padding:20px 22px 14px}
+.st-lh{font:500 22px/28px var(--serif);color:var(--ink)}
+.st-sec{font:600 12px/16px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--clayink);margin-top:14px}
+.st-list ul{list-style:none;margin:8px 0 0;padding:0}
+.st-list li{position:relative;display:grid;grid-template-columns:1fr auto;column-gap:10px;padding:11px 0;border-top:1px solid #F0EAE1;font-size:14.5px;line-height:20px}
+.st-list li b{color:var(--ink);font-weight:600}
+.st-list li span{grid-column:1;color:var(--graphite)}
+.st-list li em{grid-column:2;grid-row:1;font-style:normal;color:var(--clayink);font-weight:600}
+.st-done{grid-column:1/-1;display:flex;align-items:center;gap:6px;margin-top:6px;font:500 19px/1.1 var(--hand);color:var(--mink)}
+.st-chk{width:20px;height:20px;overflow:visible}
+.st-chk path{stroke-dasharray:1;stroke-dashoffset:0}
+.st-cap{grid-column:1/-1;min-height:28px;font:500 24px/28px var(--hand);color:var(--mink);margin-top:-8px}
+.st-cap span{display:none}
+.st-cap span:last-child{display:inline}
+/* Live (JS, motion allowed): the steps arrive in order; each later step's pieces wait. */
+.story.live .st-cap span:last-child{display:none}
+.story.live[data-n="0"] .st-cap span:nth-child(1),.story.live[data-n="1"] .st-cap span:nth-child(2),.story.live[data-n="2"] .st-cap span:nth-child(3),
+.story.live[data-n="3"] .st-cap span:nth-child(4),.story.live[data-n="4"] .st-cap span:nth-child(5),.story.live[data-n="5"] .st-cap span:nth-child(6){display:inline;animation:st-in 400ms ease-out both}
+.story.live .st-ask{background-size:0% 78%;transition:background-size 700ms cubic-bezier(.3,.7,.3,1),text-decoration-color 300ms}
+.story.live.s1 .st-ask{text-decoration-color:rgba(194,83,31,.7)}
+.story.live.s2 .st-ask{background-size:100% 78%;text-decoration-color:rgba(194,83,31,0)}
+.story.live .st-brk path{stroke-dashoffset:1;transition:stroke-dashoffset 600ms ease-out 250ms}
+.story.live.s2 .st-brk path{stroke-dashoffset:0}
+.story.live.s1:not(.s3) .st-mark{opacity:1;transition:opacity 250ms}
+.story.live .st-new{opacity:0;transform:translateX(-46px);transition:opacity 500ms ease-out,transform 650ms cubic-bezier(.2,.8,.2,1)}
+.story.live.s3 .st-new{opacity:1;transform:none}
+.story.live.s3:not(.s5) .st-new{background:linear-gradient(90deg,rgba(242,188,92,.22),rgba(242,188,92,0))}
+.story.live .st-reply{opacity:0;transform:translateY(10px);transition:opacity 400ms,transform 500ms cubic-bezier(.2,.8,.2,1)}
+.story.live.s4 .st-reply{opacity:1;transform:none}
+.story.live .st-done{opacity:0;transition:opacity 400ms 200ms}
+.story.live .st-chk path{stroke-dashoffset:1;transition:stroke-dashoffset 500ms ease-out 300ms}
+.story.live.s5 .st-done{opacity:1}
+.story.live.s5 .st-chk path{stroke-dashoffset:0}
+.story .st-new b,.story .st-new span{transition:color 400ms}
+.story:not(.live) .st-new b,.story:not(.live) .st-new span,.story.live.s5 .st-new b,.story.live.s5 .st-new span{color:var(--pencil);text-decoration:line-through;text-decoration-color:rgba(138,129,116,.6)}
+.story:not(.live) .st-new em,.story.live.s5 .st-new em{color:var(--pencil)}
+@keyframes st-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (max-width:1023px){.st-stage{grid-template-columns:1fr;gap:20px}.st-mail{padding-right:56px}}
+@media (max-width:767px){.story{margin-top:48px}.st-mail{padding:18px 48px 18px 18px;font-size:15px}.st-brk{right:-30px}.st-mark{right:-44px}.st-cap{font-size:21px}}
+
+/* 4. Let go? on the quiet item. */
+#margins .mrows{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:1023px){#margins .mrows{grid-template-columns:1fr}}
+.mrows li.quiet{position:relative;background:rgba(255,255,255,.6)}
+.mrows li.quiet .mr-w,.mrows li.quiet .mr-s{color:var(--pencil)}
+.letgo{position:absolute;right:16px;top:16px;border:0;cursor:pointer;padding:6px 10px;border-radius:8px;background:var(--sand);color:var(--clayink);font:600 13px/1 var(--sans);opacity:0;transform:translateY(-2px);transition:opacity 200ms,transform 200ms}
+.mrows li.quiet:hover .letgo,.letgo:focus-visible{opacity:1;transform:none}
+@media (hover:none){.letgo{opacity:1;transform:none}}
+.letgo-toast{display:none;position:absolute;inset:0;align-items:center;justify-content:center;gap:6px;font:500 22px/1 var(--hand);color:var(--mink)}
+.letgo-undo{border:0;background:none;cursor:pointer;padding:4px;font:600 14px/1 var(--sans);color:var(--clayink);text-decoration:underline;text-underline-offset:3px}
+.mrows li.quiet.gone{background:transparent;box-shadow:none}
+.mrows li.quiet.gone>:not(.letgo-toast){animation:drift 900ms cubic-bezier(.4,0,.6,1) forwards}
+.mrows li.quiet.gone .letgo-toast{display:flex;animation:st-in 300ms 500ms both}
+@keyframes drift{to{opacity:0;transform:translate(60px,-18px) rotate(4deg)}}
+
+/* 5. A pencilled hold that turns solid. */
+.mail-top{display:flex;gap:48px;align-items:flex-end;justify-content:space-between}
+.hold{flex:0 0 250px;background:var(--paper);border-radius:14px;padding:14px 16px 16px;box-shadow:0 1px 2px rgba(60,40,20,.05),0 18px 40px -24px rgba(60,40,20,.3)}
+.hold-day{font-size:13px;color:var(--graphite)}
+.hold-day b{color:var(--ink)}
+.hold-grid{position:relative;height:150px;margin-top:10px}
+.hold-grid>i{position:absolute;left:0;right:0;border-top:1px solid #F0EAE1;font:normal 10px/1 var(--sans);color:var(--pencil)}
+.hold-grid>i span{position:absolute;left:0;top:3px}
+.hold-ev{position:absolute;left:24px;right:0;border-radius:7px;padding:5px 8px;font-size:12px;line-height:15px;overflow:hidden}
+.hold-ev.other{background:#DCE7F3;color:#2F5576}
+.hold-ev.h{background:#C2531F;color:#fff;box-shadow:inset 0 0 0 1.5px #C2531F}
+.hold-ev.h b{display:block;font-weight:600}
+.hold-ev.h span{position:absolute;left:8px;top:21px;white-space:nowrap}
+.hold-ev .h1{opacity:0}
+.js .hold .hold-ev.h{background:repeating-linear-gradient(-45deg,rgba(194,83,31,.16) 0 2px,rgba(194,83,31,0) 2px 7px),#FBF1EA;color:var(--clayink);box-shadow:inset 0 0 0 1.5px rgba(194,83,31,.55)}
+.js .hold .hold-ev.h .h1{opacity:1}
+.js .hold .hold-ev.h .h2{opacity:0}
+.js .hold.seen .hold-ev.h{animation:confirm 600ms ease-out 1600ms forwards}
+.js .hold.seen .hold-ev.h .h1{animation:fadeout 200ms linear 1700ms forwards}
+.js .hold.seen .hold-ev.h .h2{animation:fadein 300ms ease-out 1850ms forwards}
+@keyframes confirm{to{background:#C2531F;color:#fff;box-shadow:inset 0 0 0 1.5px #C2531F}}
+@keyframes fadeout{to{opacity:0}}
+@media (max-width:767px){.mail-top{flex-direction:column;align-items:stretch;gap:28px}.hold{flex:none;max-width:300px}}
+
+/* 6. An agent note typing into the margin, and a Send that stays yours. */
+.agentnote{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px;margin-top:32px}
+.an-mail{background:var(--paper);border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(60,40,20,.05),0 18px 40px -24px rgba(60,40,20,.3);font-size:14px;line-height:20px;color:var(--graphite)}
+.an-t b{color:var(--ink)}
+.an-l{margin-top:6px}
+.an-send{position:relative;display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:7px 12px;border-radius:9px;background:#E9E1D6;color:#8A8174;font:600 13px/1 var(--sans);cursor:not-allowed}
+.an-send:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+.an-tip{position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);white-space:nowrap;font:500 20px/1 var(--hand);color:var(--mink);opacity:0;transition:opacity 200ms;pointer-events:none}
+.an-send:hover,.an-send:focus-visible{animation:shake 380ms ease-in-out}
+.an-send:hover .an-tip,.an-send:focus-visible .an-tip{opacity:1}
+@keyframes shake{20%{transform:translateX(-3px)}40%{transform:translateX(3px)}60%{transform:translateX(-2px)}80%{transform:translateX(1px)}}
+.an-margin{border-left:1px solid var(--rule);padding:2px 0 0 14px}
+.an-by{font:600 11px/14px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--clayink)}
+.an-type{margin-top:6px;font:500 19px/1.15 var(--hand);color:var(--mink);min-height:5.8em}
+.an-type.typing::after{content:"";display:inline-block;width:1.5px;height:.9em;margin-left:2px;vertical-align:-.1em;background:var(--mink);animation:blink 900ms steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (max-width:767px){.agentnote{grid-template-columns:1fr}.an-margin{border-left:0;border-top:1px solid var(--rule);padding:10px 0 0}.an-type{min-height:0}.an-tip{left:0;top:calc(100% + 8px);transform:none}}
+
+/* 7. Easter egg: type "margins" (or triple-click the logo) and pencil margins draw down both edges. */
+.egg-margins{position:fixed;inset:0;z-index:60;pointer-events:none;animation:egg-out 700ms ease-in 4200ms forwards}
+.egg-margins svg{position:absolute;top:0;height:100%;width:14px;overflow:visible}
+.egg-margins svg path{stroke-dasharray:1;stroke-dashoffset:1;animation:egg-draw 1400ms cubic-bezier(.45,.05,.55,.95) forwards}
+.egg-margins p{position:absolute;left:28px;top:calc(var(--navh) + 40px);font:500 26px/1 var(--hand);color:var(--mink);transform:rotate(-5deg);opacity:0;animation:fadein 500ms ease-out 1100ms forwards}
+@keyframes egg-draw{to{stroke-dashoffset:0}}
+@keyframes egg-out{to{opacity:0}}
+
+@media (prefers-reduced-motion:reduce){
+  .js .pen text{fill:currentColor;stroke-dasharray:none;stroke-dashoffset:0;animation:none!important;stroke-width:.4}
+  .js .mpencil{display:none}
+  .js .hold .hold-ev.h{animation:none!important;background:#C2531F;color:#fff;box-shadow:inset 0 0 0 1.5px #C2531F}
+  .js .hold .hold-ev.h .h1{opacity:0;animation:none}.js .hold .hold-ev.h .h2{opacity:1;animation:none}
+  .an-send:hover,.an-send:focus-visible{animation:none}
+  .mrows li.quiet.gone>:not(.letgo-toast){animation:none;opacity:0}
+  .egg-margins svg path{animation:none;stroke-dashoffset:0}.egg-margins p{animation:none;opacity:1}
+}
+
 /* ---- Footer ---- */
 .foot{position:relative;z-index:2;background:var(--warm);border-top:1px solid var(--rule)}
 .foot .in{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;padding:56px 0 48px}

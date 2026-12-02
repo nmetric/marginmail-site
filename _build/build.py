@@ -337,7 +337,10 @@ def page(headhtml, body, home=False, motion=(), stickybar=False):
     mjs = ''.join(f'<script src="{v(f"/motion/{m}.js")}" defer></script>' for m in motion)
     sb = ('<div class="stickybar" aria-hidden="true"><a class="btn" href="#join" tabindex="-1">Join the beta</a>'
           f'<p>{C.PRIV_LINE}</p></div>') if stickybar else ''
-    return (f'{headhtml}\n<body>{sky()}<div class="page"><div class="mrule" aria-hidden="true"></div>{header(home)}'
+    return (f'{headhtml}\n<body>{sky()}<div class="page"><div class="mrule" aria-hidden="true"></div><div class="mpencil" aria-hidden="true"><i class="mp-trail"></i>'
+            f'<svg class="mp-tip" viewBox="0 0 14 40"><path d="M3 2H11V30L7 38L3 30Z" fill="#F2BC5C" stroke="#6F371B" stroke-width="1.2" stroke-linejoin="round"/>'
+            f'<path d="M3 30L7 38L11 30Z" fill="#F4E6D3" stroke="#6F371B" stroke-width="1.2" stroke-linejoin="round"/><path d="M6 35.2L7 38L8 35.2Z" fill="#3A332C"/>'
+            f'<path d="M3 7H11" stroke="#6F371B" stroke-width="1.2"/></svg></div>{header(home)}'
             f'<main id="main">{body}</main>{footer()}</div>{sb}'
             f'<script src="{v("/js/site.js")}" defer></script>{mjs}\n</body>\n</html>\n')
 
@@ -347,13 +350,24 @@ def svg_box(w, h, inner, cls='ov', extra=''):
     return f'<svg class="{cls}" viewBox="0 0 {w} {h}" aria-hidden="true"{extra}>{inner}</svg>'
 
 
+def pen(text, delay=0):
+    """A margin note that writes itself: Caveat as SVG text, its outline drawn with stroke-dashoffset, then filled
+    (css .pen). Sized in em so it takes the note's font size. Reduce Motion and no-JS show the filled text."""
+    t = re.sub(r'<[^>]+>', '', text)
+    w = round(len(t) * 47 + 24)
+    return (f'<svg class="pen" viewBox="0 0 {w} 130" style="width:{w / 100:.2f}em;height:1.3em;--pd:{delay}ms" aria-hidden="true">'
+            f'<text x="6" y="96">{esc(html.unescape(t))}</text></svg><span class="vh">{t}</span>')
+
+
 def note(text, style, rot=-3, size=24, delay=1500, cls='note fade'):
+    inner = pen(text, delay) if cls == 'note fade' else text
+    cls = 'note pen-note' if cls == 'note fade' else cls
     return (f'<p class="{cls}" aria-hidden="true" style="{style};font-size:{size}px;transform:rotate({rot}deg);'
-            f'{"" if "transform-origin" in style else "transform-origin:left top;"}animation-delay:{delay}ms">{text}</p>')
+            f'{"" if "transform-origin" in style else "transform-origin:left top;"}animation-delay:{delay}ms">{inner}</p>')
 
 
 def note_m(text, delay=1500):
-    return f'<p class="note-m fade" data-seen aria-hidden="true" style="animation-delay:{delay}ms">{text}</p>'
+    return f'<p class="note-m pen-note" data-seen aria-hidden="true">{pen(text, delay)}</p>'
 
 
 def sec_head(d, width=600, hid=None):
@@ -504,6 +518,54 @@ def feature_tabs(phone):
             f'<div class="fpanels">{panels}</div></div>')
 
 
+
+def story():
+    """1. The Margins scroll story (Ben, Dec 2): pinned on tablets and up while you scroll; on phones it plays once in view.
+    js/site.js sets data-n (0-5) and the s1-s5 classes; without JS, or with Reduce Motion, it shows the end state."""
+    d = C.STORY
+    others = ''.join(f'<li><b>{esc(a)}</b><span>{esc(b)}</span><em>{esc(c)}</em></li>' for a, b, c in d['others'])
+    a, b, c = d['item']
+    bracket = ('<svg class="st-brk" viewBox="0 0 12 100" preserveAspectRatio="none"><path d="M3 2C7 1.5 9 3.5 9 7L8.6 50 9 93c0 3.5-2 5.5-6 5" '
+               'pathLength="1" fill="none" stroke="#C2531F" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>')
+    check = ('<svg class="st-chk" viewBox="0 0 20 20"><path d="M4 10.5L8.2 14.5L16 5.5" pathLength="1" fill="none" stroke="#C2531F" '
+             'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+    caps = ''.join(f'<span>{esc(x)}</span>' for x in d['caps'])
+    return (f'<div class="story" data-n="5"><p class="vh">{esc(d["sr"])}</p><div class="st-stage" aria-hidden="true">'
+            '<div class="st-mail"><div class="st-head">'
+            f'<span class="st-av">KN</span><div><b>{esc(d["from_"])}</b><span>to you · {esc(d["time"])}</span></div></div>'
+            f'<p class="st-subj">{esc(d["subject"])}</p><p>{esc(d["before"])}</p>'
+            f'<p class="st-askp"><span class="st-ask">{esc(d["ask"])}</span>{bracket}<span class="st-mark">Mark</span></p>'
+            f'<p>{esc(d["after"])}</p><p>{esc(d["sign"])}</p>'
+            f'<div class="st-reply"><span class="st-you">You</span><p>{esc(d["reply"])}</p><span class="st-file">{esc(d["file"])}</span>'
+            f'<span class="st-sent">{esc(d["sent"])}</span></div></div>'
+            f'<div class="st-list"><p class="st-lh">Margins</p><p class="st-sec">{esc(d["list_h"])}</p><ul>{others}'
+            f'<li class="st-new"><b>{esc(a)}</b><span>{esc(b)}</span><em>{esc(c)}</em>'
+            f'<p class="st-done">{check}{esc(d["done"])}</p></li></ul></div>'
+            f'<p class="st-cap">{caps}</p></div></div>')
+
+
+def hold_widget():
+    """5. A pencilled hold that turns solid once she picks the time (css .hold)."""
+    d = C.HOLD
+    hours = ''.join(f'<i style="top:{i * 25}%"><span>{h}</span></i>' for i, h in enumerate(['9', '10', '11', '12']))
+    return (f'<div class="hold" data-seen><p class="vh">{esc(d["sr"])}</p><div aria-hidden="true">'
+            f'<p class="hold-day">{esc(d["day"])} <b>{esc(d["date"])}</b></p><div class="hold-grid">{hours}'
+            f'<div class="hold-ev other" style="top:2%;height:14%">{esc(d["other"])}</div>'
+            f'<div class="hold-ev h" style="top:27%;height:27%"><b>{esc(d["who"])}</b>'
+            f'<span class="h1">{esc(d["held"])}</span><span class="h2">{esc(d["done"])}</span></div></div></div></div>')
+
+
+def agent_widget():
+    """6. An agent's note typing itself into the margin, beside a Send that stays locked (css .agentnote, js typewriter)."""
+    d = C.AGENT_NOTE
+    lock = ('<svg viewBox="0 0 13 13" width="13" height="13" aria-hidden="true"><rect x="2.5" y="5.6" width="8" height="6" rx="1.6" fill="none" '
+            'stroke="currentColor" stroke-width="1.3"/><path d="M4.4 5.6V4.2a2.1 2.1 0 0 1 4.2 0v1.4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>')
+    return (f'<div class="agentnote" data-seen><div class="an-mail"><p class="an-t"><b>{esc(d["thread"])}</b> · {esc(d["when"])}</p>'
+            f'<p class="an-l">{esc(d["line"])}</p><span class="an-send" tabindex="0" aria-describedby="an-tip">{lock}{esc(d["send"])}'
+            f'<span class="an-tip" id="an-tip" role="tooltip">{esc(d["tip"])}</span></span></div>'
+            f'<div class="an-margin"><p class="an-by">{esc(d["by"])}</p><p class="an-type" data-text="{esc(d["text"])}">{esc(d["text"])}</p></div></div>')
+
+
 def home():
     P = []
     # ---- Hero: the new message, the Margins place on the Mac (in beta), Now on iPhone beside it
@@ -524,7 +586,7 @@ def home():
     P.append('<section class="sec hero" id="top"><div class="in">' + hero_sun + hero_sun_m +
              f'<p class="lbl" style="margin-bottom:22px">{C.HERO_LBL}</p>'
              '<div class="h1wrap" data-seen><h1 class="h1" data-ab="headline">' + render_headline(C.HERO_H) + '</h1>'
-             f'<p class="hero-note write" data-ab="note" style="animation-delay:1300ms">{C.HERO_NOTE}</p>{hero_arrow}{hero_up}</div>'
+             f'<p class="hero-note pen-note" data-ab="note">{pen(C.HERO_NOTE, 1300)}</p>{hero_arrow}{hero_up}</div>'
              f'<p class="lead" data-ab="subhead">{C.HERO_SUB}</p><p class="price" data-ab="price">{C.HERO_PRICE}</p>' + joinform('join', facts=True)
              + feature_tabs(phone) + '</div></section><!--ab-apply-->')
 
@@ -539,10 +601,13 @@ def home():
                   'and the Margins drawer beside the text lists “You owe Keith: churn numbers, Fri Dec 4” and “You owe Keith: renewal count, '
                   'Mon Dec 7”, each with Done, Let go and Not this.')
     rows = ''.join(f'<li><p class="mr-k">{k}</p><p class="mr-w">{w}</p><p class="mr-s">{s}</p></li>' for k, w, s in d['rows'])
-    P.append('<section class="sec alt" id="margins"><div class="in">' + sec_head(d, 640) +
-             '<figure class="wide-shot" data-seen>'
-             + pic('marginmail-margins-marks-reader', None, reader_alt, '(min-width: 1200px) min(1000px, 100vw - 300px), calc(100vw - 32px)', '', cls='shot')
-             + beta_tag() + note(d['note'], 'right:-10px;top:-44px;text-align:right;transform-origin:right top', rot=-3, delay=1600) + '</figure>'
+    lg = C.LETGO
+    k, w, s_ = lg['row']
+    rows += (f'<li class="quiet"><p class="mr-k">{k}</p><p class="mr-w">{w}</p><p class="mr-s">{s_}</p>'
+             f'<button class="letgo" type="button">{lg["ask"]}</button>'
+             f'<p class="letgo-toast" role="status"><span>{lg["gone"]}</span> · <button type="button" class="letgo-undo">{lg["undo"]}</button></p></li>')
+    P.append('<section class="sec alt" id="margins"><div class="in">' + sec_head(d, 640)
+             + story() +
              f'<ul class="mrows" data-seen>{rows}</ul><p class="body after">{d["below"]}</p></div></section>')
 
     # ---- Pillar 2: the visual layer for your own AI and tools (in beta)
@@ -554,7 +619,7 @@ def home():
     ahead = (f'<div class="head" data-seen style="max-width:440px"><p class="lbl">{d["lbl"]}</p><h2 class="h2">{d["h"]}</h2>'
              f'<p class="subline">{d["sub"]}</p>{note_m(d["note"])}<p class="lead">{d["body"]}</p></div>')
     P.append('<section class="sec" id="agents"><div class="in"><div class="row top">'
-             f'<div class="col" style="flex:0 1 440px">{ahead}</div>'
+             f'<div class="col" style="flex:0 1 440px">{ahead}{agent_widget()}</div>'
              '<div class="col" style="flex:1 1 720px"><figure class="side-shot" data-seen>'
              + pic('marginmail-margins-meeting-prep', None, prep_alt, '(min-width: 1200px) 720px, calc(100vw - 32px)', '', cls='shot')
              + beta_tag() + note(d['note'], 'right:4px;top:-48px;text-align:right;transform-origin:right top', rot=-3, delay=1600) + '</figure>'
@@ -568,7 +633,7 @@ def home():
                  '“Wants 30 min next week on scope”, with Find a time; today’s calendar on the right.')
     iphone_alt = 'MarginMail’s inbox on iPhone, grouped by Today, Yesterday, This week and Earlier.'
     details = ''.join(f'<div><h3>{bracket_mark()}{k}</h3><p>{v_}</p></div>' for k, v_ in d['details'])
-    P.append('<section class="sec alt" id="mail"><div class="in">' + sec_head(d, 640) +
+    P.append('<section class="sec alt" id="mail"><div class="in"><div class="mail-top">' + sec_head(d, 640) + hold_widget() + '</div>' +
              '<figure class="duo-shot" data-seen><div class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="pic">'
              + pic('marginmail-mac-email-calendar-split-view', None, split_alt,
                    '(min-width: 1200px) min(900px, 100vw - 540px), calc(100vw - 32px)', '')
