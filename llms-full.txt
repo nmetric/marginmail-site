@@ -32,19 +32,19 @@ You only see what’s due today or late. If a thread has gone quiet for two week
 
 ### Your own AI · in beta: A better way to work with your agents.
 
-Every app wants its AI to write your email. We’d rather your own agent do the legwork. Point Claude, ChatGPT or whatever you use at the small MCP server on your Mac, and it can read your marks, meetings and people, then leave a summary on a meeting or a note on someone’s page. It’s better than scrolling back through a chat.
+Every app wants its AI to do the work for you: write your email, run your inbox, take your meeting notes. We think that’s backwards. You already have an agent, and it’s already connected to your other tools. Connect it to MarginMail too, and it keeps your margins up to date as you go. MarginMail is where you see it all, keep track of it, and decide what happens next.
 
 - Reads: Marks, meetings, people, and the threads you allow.
 - Writes: Summaries, notes and marks, labeled with where they came from.
 - Never: Sends, deletes or makes rules. Sending is yours.
 
 - Rules: Spot asks and dates with AI off.
-- Apple Intelligence: Double-checks on your Mac or iPhone.
-- Your agent: Connects over MCP, if you want it to.
+- Apple Intelligence: Double-checks on your Mac or iPhone. Your data never leaves the device.
+- Your agent: Connects over MCP to keep your calendar, inbox and to-dos up to date. Your context, your agent, and a better view of what’s next.
 
 ### Mail and calendar: Scheduling shouldn’t take twelve emails and three tabs.
 
-Your calendar sits right beside your mail. Type “Tuesday with Ava” and you’ll see when you’re both free, if she shares her calendar. Pick a time and it’s held. When an invite comes in, you answer it without leaving the thread.
+Your calendar sits right next to your email, in the same window. No switching apps. The thread you’re in shapes the calendar: who you’re meeting, when they’re free, the times you’ve already offered. Finding a time takes a glance instead of a dozen messages. Your inbox and your calendar, finally making sense together.
 
 - Who is this again?: Everyone you email has a page: your last threads, what’s still open between you, and what time it is for them.
 - Where’s that PDF from last month?: Files keeps every attachment with who sent it, and you can search what’s inside.

@@ -519,7 +519,7 @@ def feature_tabs(phone):
 
 
 
-def story():
+def story(head=''):
     """1. The Margins scroll story (Ben, Dec 2): pinned on tablets and up while you scroll; on phones it plays once in view.
     js/site.js sets data-n (0-5) and the s1-s5 classes; without JS, or with Reduce Motion, it shows the end state."""
     d = C.STORY
@@ -530,7 +530,8 @@ def story():
     check = ('<svg class="st-chk" viewBox="0 0 20 20"><path d="M4 10.5L8.2 14.5L16 5.5" pathLength="1" fill="none" stroke="#C2531F" '
              'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
     caps = ''.join(f'<span>{esc(x)}</span>' for x in d['caps'])
-    return (f'<div class="story" data-n="5"><p class="vh">{esc(d["sr"])}</p><div class="st-stage" aria-hidden="true">'
+    # Ben, Dec 2: the pinned unit is the section's head (label, headline, lead, note) plus the two cards.
+    return (f'<div class="story" data-n="5"><div class="st-pin">{head}<p class="vh">{esc(d["sr"])}</p><div class="st-stage" aria-hidden="true">'
             '<div class="st-mail"><div class="st-head">'
             f'<span class="st-av">KN</span><div><b>{esc(d["from_"])}</b><span>to you · {esc(d["time"])}</span></div></div>'
             f'<p class="st-subj">{esc(d["subject"])}</p><p>{esc(d["before"])}</p>'
@@ -541,7 +542,7 @@ def story():
             f'<div class="st-list"><p class="st-lh">Margins</p><p class="st-sec">{esc(d["list_h"])}</p><ul>{others}'
             f'<li class="st-new"><b>{esc(a)}</b><span>{esc(b)}</span><em>{esc(c)}</em>'
             f'<p class="st-done">{check}{esc(d["done"])}</p></li></ul></div>'
-            f'<p class="st-cap">{caps}</p></div></div>')
+            f'<p class="st-cap">{caps}</p></div></div></div>')
 
 
 def hold_widget():
@@ -606,8 +607,8 @@ def home():
     rows += (f'<li class="quiet"><p class="mr-k">{k}</p><p class="mr-w">{w}</p><p class="mr-s">{s_}</p>'
              f'<button class="letgo" type="button">{lg["ask"]}</button>'
              f'<p class="letgo-toast" role="status"><span>{lg["gone"]}</span> · <button type="button" class="letgo-undo">{lg["undo"]}</button></p></li>')
-    P.append('<section class="sec alt" id="margins"><div class="in">' + sec_head(d, 640)
-             + story() +
+    P.append('<section class="sec alt" id="margins"><div class="in">'
+             + story(sec_head(d, 640)) +
              f'<ul class="mrows" data-seen>{rows}</ul><p class="body after">{d["below"]}</p></div></section>')
 
     # ---- Pillar 2: the visual layer for your own AI and tools (in beta)
