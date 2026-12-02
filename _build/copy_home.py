@@ -16,32 +16,59 @@ HERO_PRICE = ''  # held until launch (Ben, Dec 2); the empty slot keeps the A/B 
 HERO_TAG = 'Margins · in beta'
 
 # The feature tabs in the hero (Ben, Dec 2: bring back the tabs/slideshow; Margins, mail + calendar, the CRM, Files, your own AI).
-# (id, tab label, in beta?, one line, image key, alt, clip). clip: an MP4 under /motion/video/ that plays while its tab is open,
-# with the still as poster. Every clip from October shows the old interface (capsule top bar, old Compose), so all five tabs use
-# current stills until new clips are recorded; set clip to the file name to switch a tab over.
+# (id, tab label, in beta?, one line, image key, alt, clip). clip: a name under /motion/video/ (<name>.webm, .mp4 and the .jpg
+# poster, made by assets/motion/clips/export.sh) that plays while its tab is open; None keeps the still. The October clips show
+# the old interface (capsule top bar, old Compose) and stay retired. Ben, Dec 2: "can we make animated gifs that show some of
+# the features in action".
 TABS = [
     ('margins', 'Margins', True, 'The things you said you’d do, and the things you’re waiting on, next to your calendar.',
      'marginmail-margins-you-owe-waiting-on',
      'Margins in MarginMail on a Mac, in beta: You owe lists Priya Raman’s venue contract, Leo Park’s 2027 renewal pricing, Maya Chen’s '
      'deck notes and Dana Ortiz’s vendor approval; Waiting on lists Sam Okafor, Erin Shaw and Keith Norris; Coming up runs the next '
-     'days of meetings and time offers beside Wednesday’s calendar.', None),
+     'days of meetings and time offers beside Wednesday’s calendar.', 'marginmail-margins-reader-beta'),
     ('mail', 'Mail + calendar', False, 'Setting up one meeting shouldn’t take three tabs. Your calendar sits beside your mail.',
      'marginmail-mac-email-calendar-split-view',
      'MarginMail on a Mac: Mail, People, Files and Calendar across the top; the sidebar with Inbox, Margins, Later, Done and the bundles; the inbox; Imogen Hale’s message from Kiln & Co. with her ask '
-     'highlighted and a note in the reply bar, “Wants 30 min next week on scope”, with Find a time; today’s calendar on the right.', None),
+     'highlighted and a note in the reply bar, “Wants 30 min next week on scope”, with Find a time; today’s calendar on the right.',
+     'marginmail-mail-calendar-find-a-time'),
     ('people', 'People', False, 'Who is this again? Their page has your last threads and what’s still open between you.',
      'marginmail-people-person-page',
      'Ava Lindqvist’s person page in MarginMail: Head of Brand at Saltmarsh Coffee, how you met, notes and anecdotes, a timeline of '
-     'mail and meetings, contact details with her local time, tasks, and shared files.', None),
+     'mail and meetings, contact details with her local time, tasks, and shared files.', 'marginmail-people-linked'),
     ('files', 'Files', False, 'That PDF from last month is in Files, with who sent it and the thread it came in.',
      'marginmail-files-view',
      'The Files view in MarginMail: attachments grouped by day, filtered by Receipts, Invoices, Travel, Photos, Scans and Documents, each '
-     'with who sent it and the trip it belongs to.', None),
+     'with who sent it and the trip it belongs to.', 'marginmail-files-austin-trip'),
     ('ai', 'Your own AI', True, 'Your agent does the legwork in the margins. You decide what happens. It never sends.',
      'marginmail-margins-meeting-prep',
      'Meeting prep in MarginMail’s Margins, in beta: Offsite planning in 25 minutes, with the invite, the agenda, who’s coming, and for '
      'each person what you owe them and what you’re waiting on.', None),
 ]
+# Each clip's own description (what happens in it) and its length in ms: the strip holds a clip's tab that long.
+CLIP_ALT = {
+    'marginmail-margins-reader-beta': (
+        'Margins in the reader, in beta: in Keith Norris’s message about the QBR deck, his second ask is selected and marked; a '
+        'highlighter wash and a pencil bracket appear, clicking the bracket slides the Margins drawer out with “You owe Keith” for '
+        'the churn numbers and the renewal count, Not this removes the second, and the drawer slides back.'),
+    'marginmail-mail-calendar-find-a-time': (
+        'MarginMail on a Mac: Imogen Hale’s message asking for 30 minutes next week, today’s calendar beside it. The divider '
+        'between them is dragged left to widen the calendar and back; Find a time in the reply bar shows next week’s free times '
+        'for all three, Tuesday 1:00 PM is picked, and the reply starts with the time and a hold on the calendar.'),
+    'marginmail-files-austin-trip': (
+        'Files in MarginMail on a Mac: the Travel filter groups files by trip; Show trip on the Austin trip gathers its hotel '
+        'folio and eight receipts from different emails, then the cards view lays them out with each amount.'),
+    'marginmail-people-linked': (
+        'People in MarginMail on a Mac: from Everyone, Priya Natarajan’s page with her notes, timeline and contact details; her '
+        '“Re: Renewal: 2027 portfolio pricing” opens the thread in Mail; clicking her name there opens her card beside it with '
+        'her open tasks, recent conversations and the files she sent; closing it brings the calendar back.'),
+}
+CLIP_MS = {'marginmail-people-linked': 10800, 'marginmail-margins-reader-beta': 11000, 'marginmail-mail-calendar-find-a-time': 13000, 'marginmail-files-austin-trip': 11000}
+# After a tab's clip plays, the same feature on iPhone slides in beside it for a few seconds (Ben, Dec 2: choreograph the
+# phone, never over the Mac clip). The first tab has its Now screen already; others by tab id, (image key, alt). Tabs with
+# no iPhone picture of their feature (People, Files, Your own AI) have none.
+TAB_PHONES = {
+    'mail': ('marginmail-iphone-inbox', 'MarginMail’s inbox on iPhone, grouped by Today, Yesterday, This week and Earlier.'),
+}
 TABS_LABEL = 'MarginMail features'
 PRIV_LINE = 'Just your email. No tracking.'
 SMALL_LINE = 'Free during the beta · Mac and iPhone · Google and Microsoft accounts'

@@ -330,6 +330,12 @@ code{font:.92em/1 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--s
 .hero-mac{position:relative}
 .hero-img{display:block;width:100%;border-radius:14px;box-shadow:0 0 0 1px rgba(60,40,20,.10),0 2px 6px rgba(60,40,20,.06),0 30px 70px -20px rgba(60,40,20,.28)}
 .hero-phone{position:absolute;right:-36px;bottom:-56px;width:21%;max-width:250px}
+/* Feature-tab clips (assets/motion/clips): the first tab's clip lies over its still and fades in once it plays; a phone
+   or narrow screen never loads it (js/site.js). Other tabs' clips fill the picture box like the stills. */
+.hero-clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;border-radius:14px;opacity:0;transition:opacity .5s ease-out;pointer-events:none}
+.hero-clip.playing{opacity:1}
+@media (max-width:767px){.hero-clip{display:none}}
+@media (prefers-reduced-motion:reduce){.hero-clip{display:none}}
 .hero-phone-img{box-shadow:0 24px 44px -16px rgba(60,40,20,.4)}
 .hero-phone-img{display:block;width:100%;border-radius:13.3%/6.3%}  /* the board's 56 px bezel radius on a 422 x 894 frame */
 @media (max-width:1199px){.hero-phone{right:-10px;bottom:-36px;width:24%}}
@@ -385,7 +391,7 @@ dl.can dd{margin:0;font-size:16px;line-height:24px;color:var(--graphite)}
 .ftab-beta{font:600 10.5px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--clayink)}
 .ftab i{position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:2px;background:var(--clay);transform:scaleX(0);transform-origin:left}
 .ftab[aria-selected=true] i{transform:none}
-.ftabs.auto .ftab[aria-selected=true] i{animation:ftab-fill 7s linear both}
+.ftabs.auto .ftab[aria-selected=true] i{animation:ftab-fill var(--dwell,7s) linear both}
 @keyframes ftab-fill{from{transform:scaleX(0)}to{transform:none}}
 .ftab:focus-visible{outline:2px solid var(--clay);outline-offset:2px;border-radius:4px}
 .fpanel:focus-visible{outline:2px solid var(--clay);outline-offset:6px;border-radius:16px}
@@ -882,3 +888,13 @@ html.vm-on{overflow:hidden}
   .vm-frame{border-radius:0;box-shadow:none}
   .vm-play{width:68px;height:68px;margin:-34px 0 0 -34px}.vm-play svg{width:30px;height:30px}
 }
+
+/* A tab clip owns the frame (Ben Dec 2): while it plays the iPhone steps aside to the right; when it ends the phone slides
+   back in beside it with the same feature (js/site.js .clip-run, .phone-in). Before a clip plays, and with Reduce Motion,
+   the still or poster and the phone sit side by side. */
+.js .fpanel.has-clip .hero-phone{transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.js .fpanel.clip-run .hero-phone{opacity:0;transform:translateX(64px);visibility:hidden;transition:opacity .3s ease,transform .4s ease-in,visibility 0s .4s}
+.fpanel.has-clip:not(.has-phone) .hero-phone{display:none}
+.tab-phone .phone-img{border-radius:13.3%/6.3%}
+@media (max-width:767px){.tab-phone{display:none}}
+@media (prefers-reduced-motion:reduce){.js .fpanel.clip-run .hero-phone{opacity:1;transform:none;visibility:visible}}

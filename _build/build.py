@@ -491,11 +491,28 @@ def bracket_mark():
             'c0 2.6 1.4 3.8 4.9 3.5" fill="none" stroke="#C2531F" stroke-width="1.8" stroke-linecap="round"/></svg>')
 
 
+CLIP_EXTS = ('webm', 'mp4', 'jpg')
+
+
+def clip_video(clip, alt, cls, w=1280, h=800):
+    """A feature tab's clip: muted, played once per turn (js/site.js replays it), no controls, nothing fetched until its tab opens (js/site.js moves each
+    <source data-src> to src then), paused for Reduce Motion, the loop's first frame as the poster. WebM (VP9) first,
+    MP4 (H.264) for Safari and older browsers."""
+    base = '/motion/video/' + clip
+    return (f'<video class="{cls}" muted playsinline preload="none" disablepictureinpicture width="{w}" height="{h}" '
+            f'poster="{v(base + ".jpg")}" aria-label="{esc(alt)}">'
+            f'<source data-src="{v(base + ".webm")}" type="video/webm"><source data-src="{v(base + ".mp4")}" type="video/mp4"></video>')
+
+
 def feature_tabs(phone):
     """The hero's feature tabs (Ben, Dec 2): real tab semantics, arrow keys, Home/End. Without JS every panel shows, stacked.
     js/site.js rotates the tabs every 7 s while the strip is in view, stops for good on any touch, and never rotates with
     Reduce Motion. Only the first picture loads eagerly; the rest are lazy (hidden panels don't load until opened). A tab with a
-    clip gets a muted, looping <video preload="none"> with the still as its poster; it starts when its tab opens."""
+    clip gets a muted, looping <video preload="none"> (clip_video) whose poster is the loop's first frame; nothing is fetched
+    until its tab opens, and with Reduce Motion it never plays. The first tab keeps its still and lays the clip over it.
+    A tab with a clip plays it once, then its iPhone (C.TAB_PHONES; the first tab's Now screen) slides in beside it for
+    PHONE_MS before the strip moves on (data-dwell holds the clip's length; js/site.js adds the phone's turn). With Reduce
+    Motion the poster and the phone simply sit side by side."""
     sizes = '(min-width: 1200px) min(1140px, 100vw - 300px), calc(100vw - 112px)'
     tabs, panels = '', ''
     for i, (tid, label, beta, line, key, alt, clip) in enumerate(C.TABS):
@@ -504,14 +521,21 @@ def feature_tabs(phone):
                  f'aria-selected="{"true" if on else "false"}" tabindex="{0 if on else -1}">{esc(label)}'
                  + ('<span class="ftab-beta">in beta</span>' if beta else '') + '<i aria-hidden="true"></i></button>')
         if i == 0:
+            # The still stays the LCP; on tablets and up the clip fades in over it once it plays (css .hero-clip).
+            over = clip_video(clip, C.CLIP_ALT.get(clip, alt), 'hero-clip') if clip else ''
             media = ('<div class="hero-mac">' + pic(key, 'marginmail-margins-now-iphone', alt, sizes, 'min(300px, 100vw - 32px)', cls='hero-img', eager=True)
-                     + f'</div><div class="hero-phone t-up">{phone}</div>')
+                     + over + f'</div><div class="hero-phone t-up">{phone}</div>')
         else:
-            media = '<div class="fp-pic">' + pic(key, None, alt, sizes, '', cls='fp-img') + '</div>'
-            if clip:
-                media = (f'<div class="fp-pic"><video class="fp-img" muted loop playsinline preload="none" data-clip="{v("/motion/video/" + clip)}" '
-                         f'poster="{v(IMG[key]["srcs"][0][2])}" aria-label="{esc(alt)}"></video></div>')
-        panels += (f'<div class="fpanel{" on" if on else ""}" role="tabpanel" id="fpanel-{tid}" aria-labelledby="ftab-{tid}" tabindex="0">'
+            media = ('<div class="fp-pic">' + (clip_video(clip, C.CLIP_ALT.get(clip, alt), 'fp-img fp-clip') if clip
+                                               else pic(key, None, alt, sizes, '', cls='fp-img')) + '</div>')
+            if tid in C.TAB_PHONES:
+                pk, palt = C.TAB_PHONES[tid]
+                media += '<div class="hero-phone tab-phone">' + pic(pk, None, palt, '(min-width: 1200px) 250px, 22vw', '', cls='phone-img') + '</div>'
+        has_phone = i == 0 or tid in C.TAB_PHONES
+        dwell = f' data-dwell="{C.CLIP_MS[clip]}"' if clip else ''
+        cls = ' has-clip' if clip else ''
+        cls += ' has-phone' if clip and has_phone else ''
+        panels += (f'<div class="fpanel{" on" if on else ""}{cls}" role="tabpanel" id="fpanel-{tid}" aria-labelledby="ftab-{tid}" tabindex="0"{dwell}>'
                    f'<figure class="hero-shot">{media}</figure><p class="fp-line">'
                    + (beta_tag('In beta') if beta else '') + f'{esc(line)}</p></div>')
     return (f'<div class="ftabs" data-seen><div class="ftab-list" role="tablist" aria-label="{esc(C.TABS_LABEL)}">{tabs}</div>'
@@ -1174,6 +1198,15 @@ def brand_files():
     for n in ('stack', 'live-words', 'write-it', 'tour'):
         for ext in ('css', 'js'):
             shutil.copyfile(os.path.join(ROOT, f'assets/motion/{n}.{ext}'), os.path.join(ROOT, f'motion/{n}.{ext}'))
+    # The feature tabs' clips (assets/motion/clips/export.sh): each tab's MP4, WebM and poster, copied only when changed.
+    os.makedirs(os.path.join(ROOT, 'motion/video'), exist_ok=True)
+    for clip in [t[6] for t in C.TABS if t[6]]:
+        for ext in CLIP_EXTS:
+            a, b = os.path.join(ROOT, f'assets/motion/video/{clip}.{ext}'), os.path.join(ROOT, f'motion/video/{clip}.{ext}')
+            if not os.path.exists(a):
+                raise SystemExit(f'feature tab clip: missing {a} (assets/motion/clips/export.sh)')
+            if not os.path.exists(b) or open(a, 'rb').read() != open(b, 'rb').read():
+                shutil.copyfile(a, b)
     if C.VIDEO_TOUR:
         os.makedirs(os.path.join(ROOT, 'video'), exist_ok=True)
         for src, dst in VIDEO_FILES.items():
